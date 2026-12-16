@@ -23,6 +23,26 @@ export function Navbar() {
   const [scrollY, setScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileBarRef = useRef<HTMLDivElement>(null);
+  const leftPillRef = useRef<HTMLDivElement>(null);
+  const rightPillRef = useRef<HTMLDivElement>(null);
+  const [pillMetrics, setPillMetrics] = useState({ barW: 358, leftW: 148, rightW: 108 });
+
+  useEffect(() => {
+    const measure = () => {
+      const barW = mobileBarRef.current?.offsetWidth || 358;
+      const leftW = leftPillRef.current?.offsetWidth || 148;
+      const rightW = rightPillRef.current?.offsetWidth || 108;
+      setPillMetrics((prev) =>
+        prev.barW === barW && prev.leftW === leftW && prev.rightW === rightW
+          ? prev
+          : { barW, leftW, rightW }
+      );
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [totalCount]);
 
   useEffect(() => {
     const update = () => {
@@ -146,36 +166,66 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Split Sticky Pills -> Connect into One Pill on Open */}
+      {/* Mobile Split Sticky Pills -> Extend & Connect into One Pill on Open */}
       <div className="md:hidden fixed top-4 inset-x-4 z-[100]">
-        <div className="relative flex h-14 w-full items-center justify-between">
-          {/* Bridging Pill Background connecting Left & Right seamlessly when menu opens */}
+        <div
+          ref={mobileBarRef}
+          className="relative flex h-14 w-full items-center justify-between"
+        >
+          {/* Left Pill Shell extending rightward toward center */}
           <motion.div
             aria-hidden="true"
             initial={false}
-            animate={
-              mobileOpen
-                ? { opacity: 1, scaleX: 1 }
-                : { opacity: 0, scaleX: 0.92 }
-            }
+            animate={{
+              width: mobileOpen
+                ? Math.ceil(pillMetrics.barW / 2) + 18
+                : pillMetrics.leftW,
+            }}
             transition={
               prefersReducedMotion
                 ? { duration: 0.14 }
                 : mobileOpen
-                  ? { duration: 0.42, ease: [0.34, 1.38, 0.64, 1] }
-                  : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+                  ? { duration: 0.4, ease: [0.32, 1.15, 0.6, 1] }
+                  : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
             }
-            style={{ transformOrigin: 'right center' }}
-            className="pointer-events-none absolute inset-0 rounded-full border border-[#DCE4F0] bg-white/95 shadow-[0_14px_34px_rgba(11,30,69,0.16)] backdrop-blur-xl"
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[#DCE4F0] bg-white/94 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl"
           />
 
-          {/* Left Sticky Logo Pill */}
+          {/* Right Pill Shell extending leftward toward center */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              width: mobileOpen
+                ? Math.ceil(pillMetrics.barW / 2) + 18
+                : pillMetrics.rightW,
+            }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0.14 }
+                : mobileOpen
+                  ? { duration: 0.4, ease: [0.32, 1.15, 0.6, 1] }
+                  : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="pointer-events-none absolute inset-y-0 right-0 rounded-full border border-[#DCE4F0] bg-white/94 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl"
+          />
+
+          {/* Unified Seamless Pill Frame once both sides connect */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{ opacity: mobileOpen ? 1 : 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.1 : 0.16,
+              delay: mobileOpen && !prefersReducedMotion ? 0.2 : 0,
+            }}
+            className="pointer-events-none absolute inset-0 rounded-full border border-[#DCE4F0] bg-white/98 shadow-[0_14px_34px_rgba(11,30,69,0.16)] backdrop-blur-xl"
+          />
+
+          {/* Left Sticky Logo Content */}
           <div
-            className={`relative z-10 flex h-14 items-center rounded-full px-3 transition-colors duration-200 ${
-              mobileOpen
-                ? 'border border-transparent bg-transparent shadow-none'
-                : 'border border-[#DCE4F0] bg-white/92 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl'
-            }`}
+            ref={leftPillRef}
+            className="relative z-10 flex h-14 items-center rounded-full px-3"
           >
             <Link
               to="/"
@@ -201,13 +251,10 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Right Action Pill (Quote List + Morphing Menu Button) */}
+          {/* Right Action Content (Quote List + Morphing Menu Button) */}
           <div
-            className={`relative z-10 flex h-14 items-center gap-1.5 rounded-full p-1.5 transition-colors duration-200 ${
-              mobileOpen
-                ? 'border border-transparent bg-transparent shadow-none'
-                : 'border border-[#DCE4F0] bg-white/92 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl'
-            }`}
+            ref={rightPillRef}
+            className="relative z-10 flex h-14 items-center gap-1.5 rounded-full p-1.5"
           >
             <button
               type="button"
@@ -324,7 +371,7 @@ export function Navbar() {
               transition={
                 prefersReducedMotion
                   ? { duration: 0.14 }
-                  : { duration: 0.48, ease: [0.34, 1.38, 0.64, 1] }
+                  : { duration: 0.44, delay: 0.16, ease: [0.34, 1.25, 0.64, 1] }
               }
               style={{ transformOrigin: 'top center' }}
               className="fixed top-[5.25rem] inset-x-4 mx-auto max-w-md rounded-2xl border border-[#DCE4F0] bg-white p-2 shadow-[0_24px_56px_rgba(11,30,69,0.2)]"
