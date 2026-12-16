@@ -124,7 +124,7 @@ export function FeaturedProduceSection({
       id="featured-catalog"
       className="bg-[#F6F8FB] py-18 sm:py-24 border-t border-[#DCE4F0]"
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
         <div className="max-w-xl">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1E45]">
             Featured Wholesale Produce

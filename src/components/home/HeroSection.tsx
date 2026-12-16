@@ -20,6 +20,7 @@ interface HeroCardData {
   id: string;
   image: string;
   alt: string;
+  pillTitle: string;
   title: string;
   subtitle?: string;
   summary: string;
@@ -37,6 +38,7 @@ const HERO_CARDS: HeroCardData[] = [
     id: 'fruits-collection',
     image: '/assets/editorial/hero-fruits-calm.webp',
     alt: 'Peaceful studio arrangement of Alphonso mangoes, Gala apples, and green grapes',
+    pillTitle: 'Fresh Fruits',
     title: 'Fresh Orchard & Tropical Fruits',
     subtitle: '9 Export & Table Lines',
     summary:
@@ -57,6 +59,7 @@ const HERO_CARDS: HeroCardData[] = [
     id: 'vegetables-collection',
     image: '/assets/editorial/hero-veg-calm.webp',
     alt: 'Calm studio arrangement of emerald broccoli, Hass avocado, and vine tomatoes',
+    pillTitle: 'Fresh Vegetables',
     title: 'Fresh Field & Hydrocooled Vegetables',
     subtitle: '9 Chilled & Bulk Lines',
     summary:
@@ -77,6 +80,7 @@ const HERO_CARDS: HeroCardData[] = [
     id: 'harvest-mixed',
     image: '/assets/editorial/hero-harvest-calm.webp',
     alt: 'Clean studio arrangement of Valencia oranges, ruby pomegranate, and strawberries',
+    pillTitle: 'Crate & Carton Packs',
     title: 'Graded Crate & Carton Supply',
     subtitle: 'Mixed HoReCa & Retail Runs',
     summary:
@@ -183,7 +187,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Wholesale fresh produce overview"
-      className="relative overflow-x-clip bg-gradient-to-b from-[#F6F9FF] via-white to-white pt-28 pb-16 sm:pt-32 sm:pb-24"
+      className="relative flex min-h-[100svh] items-center overflow-x-clip bg-gradient-to-b from-[#F6F9FF] via-white to-white pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* Left: Concise 1-2 Line Heading + 1-2 Sentences + Ghost Scroll CTA + WhatsApp CTA */}
@@ -281,7 +285,7 @@ export function HeroSection() {
                   <img
                     src={card.image}
                     alt={card.alt}
-                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="h-full w-full object-cover object-center transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
 
                   <div
@@ -300,7 +304,7 @@ export function HeroSection() {
                           isMain ? 'text-xs sm:text-sm' : 'text-[11px]'
                         }`}
                       >
-                        {card.title}
+                        {card.pillTitle}
                       </span>
                     </div>
                     {isMain && card.subtitle && (

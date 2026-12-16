@@ -7,11 +7,11 @@ import type { PackUnit, ProduceItem } from '../data/produce';
 export const BUSINESS_CONFIG = {
   brandShort: 'KN Produce',
   legalName: 'Kanhaiya Nishad Veg. & Fruits',
-  // TODO: Replace with client's live WhatsApp Business number (country code + digits, no '+' or spaces)
+  // TODO: Update bay/city and live WhatsApp Business details once finalized with client
   whatsappNumber: '971500000000',
   phoneDisplay: '+971 50 000 0000',
   email: 'sales@knproduce-wholesale.example',
-  marketAddress: 'Central Wholesale Produce Market — Update Bay & City in src/config/business.ts',
+  marketAddress: 'Central Wholesale Produce Market',
   dispatchHours: 'Daily · 04:00 AM – 08:00 PM',
   serviceSectors: 'HoReCa, Supermarkets, Catering Kitchens & Wholesale Trade',
   responseNote: 'Direct wholesale rate desk responds across morning & evening buying windows',

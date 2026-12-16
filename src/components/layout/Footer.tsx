@@ -86,7 +86,7 @@ export function Footer() {
               href={buildWhatsAppUrl(formatGeneralInquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#153A8A] px-5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0B1E45]"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#153A8A] px-5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0B1E45]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Request Daily Rate via WhatsApp</span>
