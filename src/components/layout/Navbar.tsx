@@ -19,9 +19,10 @@ const NAV_LINKS = [
 export function Navbar() {
   const { pathname } = useLocation();
   const prefersReducedMotion = useReducedMotion();
-  const { totalCount, openDrawer } = useQuoteList();
+  const { totalCount, isDrawerOpen, openDrawer, closeDrawer } = useQuoteList();
   const [scrollY, setScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pillExpanded = mobileOpen || isDrawerOpen;
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobileBarRef = useRef<HTMLDivElement>(null);
   const leftPillRef = useRef<HTMLDivElement>(null);
@@ -177,14 +178,14 @@ export function Navbar() {
             aria-hidden="true"
             initial={false}
             animate={{
-              width: mobileOpen
+              width: pillExpanded
                 ? Math.ceil(pillMetrics.barW / 2) + 18
                 : pillMetrics.leftW,
             }}
             transition={
               prefersReducedMotion
                 ? { duration: 0.14 }
-                : mobileOpen
+                : pillExpanded
                   ? { duration: 0.4, ease: [0.32, 1.15, 0.6, 1] }
                   : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
             }
@@ -196,14 +197,14 @@ export function Navbar() {
             aria-hidden="true"
             initial={false}
             animate={{
-              width: mobileOpen
+              width: pillExpanded
                 ? Math.ceil(pillMetrics.barW / 2) + 18
                 : pillMetrics.rightW,
             }}
             transition={
               prefersReducedMotion
                 ? { duration: 0.14 }
-                : mobileOpen
+                : pillExpanded
                   ? { duration: 0.4, ease: [0.32, 1.15, 0.6, 1] }
                   : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
             }
@@ -214,10 +215,10 @@ export function Navbar() {
           <motion.div
             aria-hidden="true"
             initial={false}
-            animate={{ opacity: mobileOpen ? 1 : 0 }}
+            animate={{ opacity: pillExpanded ? 1 : 0 }}
             transition={{
               duration: prefersReducedMotion ? 0.1 : 0.16,
-              delay: mobileOpen && !prefersReducedMotion ? 0.2 : 0,
+              delay: pillExpanded && !prefersReducedMotion ? 0.2 : 0,
             }}
             className="pointer-events-none absolute inset-0 rounded-full border border-[#DCE4F0] bg-white/98 shadow-[0_14px_34px_rgba(11,30,69,0.16)] backdrop-blur-xl"
           />
@@ -229,7 +230,10 @@ export function Navbar() {
           >
             <Link
               to="/"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                setMobileOpen(false);
+                closeDrawer();
+              }}
               className="flex min-h-11 items-center gap-2 pr-1 rounded-full focus-visible:outline-2 focus-visible:outline-[#153A8A]"
             >
               <motion.img
@@ -240,7 +244,7 @@ export function Navbar() {
                 animate={
                   prefersReducedMotion
                     ? undefined
-                    : { rotate: mobileOpen ? 10 : 0, scale: mobileOpen ? 1.05 : 1 }
+                    : { rotate: pillExpanded ? 10 : 0, scale: pillExpanded ? 1.05 : 1 }
                 }
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="h-7 w-auto"
@@ -251,7 +255,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Right Action Content (Quote List + Morphing Menu Button) */}
+          {/* Right Action Content (Quote List + Morphing Menu/Close Button) */}
           <div
             ref={rightPillRef}
             className="relative z-10 flex h-14 items-center gap-1.5 rounded-full p-1.5"
@@ -260,10 +264,23 @@ export function Navbar() {
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                openDrawer();
+                if (isDrawerOpen) {
+                  closeDrawer();
+                } else {
+                  openDrawer();
+                }
               }}
-              aria-label={`Open Quote List (${totalCount} items)`}
-              className="relative inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-[#EEF3FB] px-2.5 text-[#0B1E45] transition-colors hover:bg-[#DCE6F7] cursor-pointer"
+              aria-label={
+                isDrawerOpen
+                  ? 'Close Quote List'
+                  : `Open Quote List (${totalCount} items)`
+              }
+              aria-pressed={isDrawerOpen}
+              className={`relative inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2.5 transition-colors cursor-pointer ${
+                isDrawerOpen
+                  ? 'bg-[#153A8A] text-white'
+                  : 'bg-[#EEF3FB] text-[#0B1E45] hover:bg-[#DCE6F7]'
+              }`}
             >
               <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
               {totalCount > 0 && (
@@ -277,10 +294,22 @@ export function Navbar() {
               ref={mobileToggleRef}
               id="mobileMenuToggle"
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu-overlay"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => {
+                if (isDrawerOpen) {
+                  closeDrawer();
+                } else {
+                  setMobileOpen((prev) => !prev);
+                }
+              }}
+              aria-expanded={pillExpanded}
+              aria-controls={isDrawerOpen ? undefined : 'mobile-menu-overlay'}
+              aria-label={
+                isDrawerOpen
+                  ? 'Close Quote List'
+                  : mobileOpen
+                    ? 'Close navigation menu'
+                    : 'Open navigation menu'
+              }
               className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1E45] text-white transition-colors hover:bg-[#153A8A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153A8A]"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -293,7 +322,7 @@ export function Navbar() {
                   strokeWidth="1.6"
                   strokeLinecap="round"
                   animate={
-                    mobileOpen
+                    pillExpanded
                       ? { x1: 3, y1: 3, x2: 13, y2: 13 }
                       : { x1: 2, y1: 5, x2: 14, y2: 5 }
                   }
@@ -307,7 +336,7 @@ export function Navbar() {
                   stroke="currentColor"
                   strokeWidth="1.6"
                   strokeLinecap="round"
-                  animate={{ opacity: mobileOpen ? 0 : 1 }}
+                  animate={{ opacity: pillExpanded ? 0 : 1 }}
                   transition={{ duration: 0.14 }}
                 />
                 <motion.line
@@ -319,7 +348,7 @@ export function Navbar() {
                   strokeWidth="1.6"
                   strokeLinecap="round"
                   animate={
-                    mobileOpen
+                    pillExpanded
                       ? { x1: 13, y1: 3, x2: 3, y2: 13 }
                       : { x1: 2, y1: 11, x2: 14, y2: 11 }
                   }

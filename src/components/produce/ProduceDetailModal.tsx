@@ -96,7 +96,7 @@ export function ProduceDetailModal({
     <AnimatePresence>
       {item && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-start md:items-center justify-center pt-[5.25rem] pb-4 px-3.5 md:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${item.name} wholesale specifications`}
@@ -137,7 +137,7 @@ export function ProduceDetailModal({
               duration: prefersReducedMotion ? 0.14 : 0.34,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="no-scrollbar relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#DCE4F0]"
+            className="no-scrollbar relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#DCE4F0]"
           >
             <button
               ref={closeRef}

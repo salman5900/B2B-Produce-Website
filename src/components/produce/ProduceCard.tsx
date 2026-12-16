@@ -45,7 +45,7 @@ export function ProduceCard({
         className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153A8A] cursor-pointer"
       />
 
-      <div className="flex flex-1 flex-col">
+      <div className="pointer-events-none flex flex-1 flex-col">
         <div
           className={`relative flex h-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl p-4 transition-colors duration-200 ${
             isFruit

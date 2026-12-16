@@ -47,7 +47,7 @@ export function QuoteListDrawer() {
     <AnimatePresence>
       {isDrawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-start"
+          className="fixed inset-0 z-[90] md:z-50 flex justify-start"
           role="dialog"
           aria-modal="true"
           aria-label="Wholesale Quote List"
@@ -58,21 +58,33 @@ export function QuoteListDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
             onClick={closeDrawer}
-            className="fixed inset-0 bg-[#0B1E45]/55"
+            className="fixed inset-0 bg-[#0B1E45]/45 backdrop-blur-[3px] md:backdrop-blur-none md:bg-[#0B1E45]/55"
             aria-hidden="true"
           />
 
           <motion.aside
-            initial={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { x: '0%' }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -12, scale: 0.96 }
+            }
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, scale: 1 }
+            }
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -8, scale: 0.97 }
+            }
             transition={{
               duration: prefersReducedMotion ? 0.14 : 0.34,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl border-r border-[#DCE4F0]"
+            className="fixed top-[5.25rem] inset-x-3 bottom-3 md:static md:inset-auto z-10 flex md:h-full md:w-full md:max-w-md flex-col rounded-3xl md:rounded-none border border-[#DCE4F0] md:border-y-0 md:border-l-0 md:border-r bg-white shadow-[0_24px_56px_rgba(11,30,69,0.22)] md:shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-[#DCE4F0] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#DCE4F0] px-5 py-4 md:px-6 md:py-5">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="h-5 w-5 text-[#153A8A]" aria-hidden="true" />
                 <h2 className="font-display text-lg font-extrabold text-[#0B1E45]">
@@ -83,7 +95,7 @@ export function QuoteListDrawer() {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close Quote List"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F8FB] text-[#0B1E45] hover:bg-[#DCE4F0] cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FB] text-[#0B1E45] hover:bg-[#DCE4F0] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
