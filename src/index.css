@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Raleway Variable", "Raleway", sans-serif;
+  --font-sans: "Figtree Variable", "Figtree", sans-serif;
+
+  --color-cobalt-deep: #0b1e45;
+  --color-cobalt: #153a8a;
+  --color-cobalt-soft: #eef3fb;
+
+  --color-fruit-gold: #f9b618;
+  --color-fruit-gold-bright: #ffd046;
+  --color-fruit-amber: #d96b08;
+
+  --color-veg-emerald: #1a9647;
+  --color-veg-emerald-bright: #25b358;
+  --color-veg-deep: #146c34;
+
+  --color-surface: #ffffff;
+  --color-surface-mist: #f6f8fb;
+  --color-ink: #0b1e45;
+  --color-ink-muted: #4a5e82;
+  --color-line: #dce4f0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt);
+    color: #ffffff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Multi-layer progressive bottom-fading refractive blur for scrolled Navbar.
+ * Stronger optical refraction at top, fading cleanly into zero edge with no hard bottom border.
+ */
+.nav-refraction-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 112px;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.nav-refraction-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nav-refraction-layer-1 {
+  backdrop-filter: blur(24px) saturate(1.5) contrast(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5) contrast(1.04);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.65) 58%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0, 0, 0, 0.65) 58%, transparent 80%);
+}
+
+.nav-refraction-layer-2 {
+  backdrop-filter: blur(11px) saturate(1.25);
+  -webkit-backdrop-filter: blur(11px) saturate(1.25);
+  mask-image: linear-gradient(to bottom, transparent 14%, #000 44%, rgba(0, 0, 0, 0.45) 74%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 14%, #000 44%, rgba(0, 0, 0, 0.45) 74%, transparent 94%);
+}
+
+.nav-refraction-layer-3 {
+  backdrop-filter: blur(4px) saturate(1.12);
+  -webkit-backdrop-filter: blur(4px) saturate(1.12);
+  mask-image: linear-gradient(to bottom, transparent 36%, #000 66%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 36%, #000 66%, transparent 100%);
+}
+
+.nav-refraction-tint-light {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(246, 248, 251, 0.62) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.nav-refraction-tint-gold {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 214, 79, 0.88) 0%,
+    rgba(249, 182, 24, 0.48) 50%,
+    rgba(249, 182, 24, 0) 100%
+  );
+}
+
+.nav-refraction-tint-dark {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 30, 69, 0.56) 0%,
+    rgba(11, 30, 69, 0.24) 52%,
+    rgba(11, 30, 69, 0) 100%
+  );
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+}
+
+.marquee-paused,
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:focus-within .animate-marquee-left {
+  animation-play-state: paused !important;
+}
+
+/* Hover fill controls kept outside @layer components for guaranteed ink contrast */
+.btn-wipe-cobalt {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b1e45;
+  color: #ffffff;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-wipe-cobalt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #153a8a;
+  transform: translateY(102%);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.btn-wipe-cobalt:hover::before,
+.btn-wipe-cobalt:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.btn-wipe-cobalt:hover,
+.btn-wipe-cobalt:focus-visible {
+  color: #ffffff;
+}
+
+.btn-wipe-cobalt > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-wipe-cobalt,
+  .btn-wipe-cobalt::before {
+    transition: none;
+  }
+  .animate-marquee-left {
+    animation: none !important;
+  }
+}
