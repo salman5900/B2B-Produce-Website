@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { MessageCircle, ShoppingBag } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   buildWhatsAppUrl,
@@ -10,10 +10,10 @@ import {
 import { useQuoteList } from '../../context/QuoteListContext';
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Products', to: '/products' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: '/', num: '01' },
+  { label: 'Products', to: '/products', num: '02' },
+  { label: 'About', to: '/about', num: '03' },
+  { label: 'Contact', to: '/contact', num: '04' },
 ];
 
 export function Navbar() {
@@ -22,6 +22,7 @@ export function Navbar() {
   const { totalCount, openDrawer } = useQuoteList();
   const [scrollY, setScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const update = () => {
@@ -41,7 +42,10 @@ export function Navbar() {
   useEffect(() => {
     if (!mobileOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        mobileToggleRef.current?.focus();
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -57,10 +61,10 @@ export function Navbar() {
 
   return (
     <>
-      {/* Progressive bottom-fading optical refraction backdrop */}
+      {/* Desktop Progressive Bottom-Fading Optical Refraction Backdrop */}
       <div
         aria-hidden="true"
-        className={`nav-refraction-shell transition-opacity duration-300 ${
+        className={`hidden md:block nav-refraction-shell transition-opacity duration-300 ${
           showRefraction ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -70,9 +74,9 @@ export function Navbar() {
         <div className="nav-refraction-layer nav-refraction-layer-3" />
       </div>
 
-      <header className="fixed top-0 left-0 right-0 z-50 h-20">
+      {/* Desktop & Tablet Header */}
+      <header className="hidden md:block fixed top-0 left-0 right-0 z-50 h-20">
         <div className="relative mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
-          {/* Left: Cleaned Transparent Emblem + Short Wordmark */}
           <Link
             to="/"
             className="flex min-h-11 items-center gap-2.5 rounded-md pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#153A8A]"
@@ -89,10 +93,9 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* True Viewport Center: Navigation Links (Desktop & Tablet) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center md:gap-6 lg:gap-7 xl:gap-10"
+            className="flex absolute left-1/2 -translate-x-1/2 items-center md:gap-6 lg:gap-7 xl:gap-10"
           >
             {NAV_LINKS.map((item) => (
               <NavLink
@@ -113,7 +116,6 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right: Quote List Button + WhatsApp Inquiry CTA + Mobile Menu Trigger */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -134,120 +136,231 @@ export function Navbar() {
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex min-h-11 items-center gap-2 rounded-full bg-[#153A8A] px-4 xl:px-5 py-2 font-display text-xs sm:text-sm font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#0B1E45] whitespace-nowrap"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#153A8A] px-4 xl:px-5 py-2 font-display text-xs sm:text-sm font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#0B1E45] whitespace-nowrap"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">WhatsApp Inquiry</span>
               <span className="xl:hidden">WhatsApp</span>
             </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-expanded={mobileOpen}
-              aria-label="Open navigation menu"
-              className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF3FB] text-[#0B1E45] transition-colors hover:bg-[#DCE6F7] cursor-pointer"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Left Slide-In Navigation Drawer (4-button stack animating cleanly from left) */}
+      {/* Mobile Floating Dynamic Island Bar (Orchestrated Asymmetric Expand/Collapse) */}
+      <div className="md:hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 flex justify-center">
+        <motion.div
+          initial={false}
+          animate={{
+            width: mobileOpen ? 'min(92vw, 396px)' : '268px',
+          }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0.14 }
+              : mobileOpen
+                ? { duration: 0.56, ease: [0.34, 1.42, 0.64, 1] }
+                : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="flex h-14 items-center justify-between overflow-hidden rounded-full border border-[#DCE4F0] bg-white/92 px-2.5 shadow-[0_12px_30px_rgba(11,30,69,0.12)] backdrop-blur-xl"
+        >
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="flex min-h-11 items-center gap-2 pl-1.5 pr-2 shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-[#153A8A]"
+          >
+            <motion.img
+              src="/assets/brand/kn-emblem.webp"
+              alt={BUSINESS_CONFIG.legalName}
+              width={36}
+              height={26}
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { rotate: mobileOpen ? 12 : 0, scale: mobileOpen ? 1.06 : 1 }
+              }
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="h-7 w-auto"
+            />
+            <span className="font-display text-sm font-extrabold tracking-tight text-[#0B1E45] whitespace-nowrap">
+              {BUSINESS_CONFIG.brandShort}
+            </span>
+          </Link>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openDrawer();
+              }}
+              aria-label={`Open Quote List (${totalCount} items)`}
+              className="relative inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full bg-[#EEF3FB] px-2.5 text-[#0B1E45] transition-colors hover:bg-[#DCE6F7] cursor-pointer"
+            >
+              <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {totalCount > 0 && (
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#15803D] px-1 text-[10px] font-bold text-white tabular-nums">
+                  {totalCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              ref={mobileToggleRef}
+              id="mobileMenuToggle"
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu-overlay"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1E45] text-white transition-colors hover:bg-[#153A8A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153A8A]"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <motion.line
+                  x1="2"
+                  y1="5"
+                  x2="14"
+                  y2="5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  animate={
+                    mobileOpen
+                      ? { x1: 3, y1: 3, x2: 13, y2: 13 }
+                      : { x1: 2, y1: 5, x2: 14, y2: 5 }
+                  }
+                  transition={{ duration: 0.24, ease: [0.42, 0, 0.58, 1] }}
+                />
+                <motion.line
+                  x1="2"
+                  y1="8"
+                  x2="14"
+                  y2="8"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  animate={{ opacity: mobileOpen ? 0 : 1 }}
+                  transition={{ duration: 0.14 }}
+                />
+                <motion.line
+                  x1="2"
+                  y1="11"
+                  x2="14"
+                  y2="11"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  animate={
+                    mobileOpen
+                      ? { x1: 13, y1: 3, x2: 3, y2: 13 }
+                      : { x1: 2, y1: 11, x2: 14, y2: 11 }
+                  }
+                  transition={{ duration: 0.24, ease: [0.42, 0, 0.58, 1] }}
+                />
+              </svg>
+            </button>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Mobile Menu Overlay & Floating Panel */}
       <AnimatePresence>
         {mobileOpen && (
           <div
-            className="fixed inset-0 z-50 flex justify-start md:hidden"
+            id="mobile-menu-overlay"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
+            className="fixed inset-0 z-40 md:hidden"
           >
+            {/* Translucent Cobalt Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#0B1E45]/55"
+              className="fixed inset-0 bg-[#0B1E45]/45 backdrop-blur-[3px]"
               aria-hidden="true"
             />
 
-            <motion.aside
-              initial={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
-              animate={prefersReducedMotion ? { opacity: 1 } : { x: '0%' }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { x: '-100%' }}
-              transition={{
-                duration: prefersReducedMotion ? 0.14 : 0.34,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative z-10 flex h-full w-full max-w-xs flex-col justify-between bg-white shadow-2xl border-r border-[#DCE4F0]"
+            {/* Floating Rounded Menu Panel with Asymmetric Enter (back.out) / Exit (power2.out) */}
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: -14, scale: 0.78 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : {
+                      opacity: 0,
+                      y: -8,
+                      scale: 0.9,
+                      transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                    }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.14 }
+                  : { duration: 0.54, ease: [0.34, 1.38, 0.64, 1] }
+              }
+              style={{ transformOrigin: 'top center' }}
+              className="fixed top-[5.25rem] left-1/2 -translate-x-1/2 w-[92vw] max-w-[396px] rounded-2xl border border-[#DCE4F0] bg-white p-2 shadow-[0_24px_56px_rgba(11,30,69,0.2)]"
             >
-              <div>
-                <div className="flex items-center justify-between border-b border-[#DCE4F0] px-5 py-4">
-                  <div className="flex items-center gap-2.5">
-                    <img
-                      src="/assets/brand/kn-emblem.webp"
-                      alt={BUSINESS_CONFIG.legalName}
-                      width={40}
-                      height={30}
-                      className="h-8 w-auto"
-                    />
-                    <span className="font-display text-lg font-extrabold text-[#0B1E45]">
-                      {BUSINESS_CONFIG.brandShort}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileOpen(false)}
-                    aria-label="Close navigation menu"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F6F8FB] text-[#0B1E45] hover:bg-[#DCE4F0] cursor-pointer"
+              <nav aria-label="Mobile navigation" className="flex flex-col">
+                {NAV_LINKS.map((item, idx) => (
+                  <motion.div
+                    key={item.to}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: 0, transition: { duration: 0.12 } }
+                    }
+                    transition={{
+                      duration: 0.28,
+                      delay: prefersReducedMotion ? 0 : 0.1 + idx * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={idx > 0 ? 'border-t border-[#DCE4F0]' : ''}
                   >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                {/* Clean 4-Button Navigation Stack */}
-                <nav
-                  aria-label="Mobile navigation"
-                  className="grid grid-cols-1 gap-2.5 p-5"
-                >
-                  {NAV_LINKS.map((item) => (
                     <NavLink
-                      key={item.to}
                       to={item.to}
                       end={item.to === '/'}
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
-                        `flex min-h-12 items-center justify-between rounded-2xl border px-4 py-3 font-display text-base font-bold transition-colors ${
+                        `group flex min-h-12 items-center justify-between px-4 py-3 font-display text-base font-bold transition-colors ${
+                          idx === 0 ? 'rounded-t-xl' : ''
+                        } ${idx === NAV_LINKS.length - 1 ? 'rounded-b-xl' : ''} ${
                           isActive
-                            ? 'border-[#153A8A]/25 bg-[#EEF3FB] text-[#153A8A]'
-                            : 'border-[#DCE4F0] bg-[#F6F8FB] text-[#0B1E45] hover:bg-[#EEF3FB]'
+                            ? 'bg-[#EEF3FB] text-[#153A8A]'
+                            : 'text-[#0B1E45] hover:bg-[#F6F8FB] hover:text-[#153A8A]'
                         }`
                       }
                     >
                       <span>{item.label}</span>
-                      <ArrowRight className="h-4 w-4 opacity-70" aria-hidden="true" />
+                      <span className="font-sans text-xs font-semibold tabular-nums text-[#4A5E82] group-hover:text-[#153A8A]">
+                        {item.num}
+                      </span>
                     </NavLink>
-                  ))}
-                </nav>
-              </div>
+                  </motion.div>
+                ))}
+              </nav>
 
-              <div className="border-t border-[#DCE4F0] bg-[#F6F8FB] p-5 space-y-3">
+              <div className="mt-2 border-t border-[#DCE4F0] pt-2.5 px-1 pb-1">
                 <a
                   href={generalWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-wipe-cobalt flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-sm font-bold shadow-md"
+                  className="btn-wipe-cobalt flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-display text-sm font-bold shadow-xs"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>WhatsApp Inquiry</span>
                 </a>
-                <p className="text-center text-xs text-[#4A5E82]">
-                  {BUSINESS_CONFIG.dispatchHours}
-                </p>
               </div>
-            </motion.aside>
+            </motion.div>
           </div>
         )}
       </AnimatePresence>
