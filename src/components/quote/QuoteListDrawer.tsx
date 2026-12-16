@@ -66,22 +66,25 @@ export function QuoteListDrawer() {
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: -12, scale: 0.96 }
+                : { opacity: 0, y: -16, scale: 0.86 }
             }
-            animate={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 1, y: 0, scale: 1 }
-            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: -8, scale: 0.97 }
+                : {
+                    opacity: 0,
+                    y: 28,
+                    scale: 0.94,
+                    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                  }
             }
-            transition={{
-              duration: prefersReducedMotion ? 0.14 : 0.34,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0.14 }
+                : { duration: 0.44, delay: 0.16, ease: [0.34, 1.25, 0.64, 1] }
+            }
+            style={{ transformOrigin: 'top center' }}
             className="fixed top-[5.25rem] inset-x-3 bottom-3 md:static md:inset-auto z-10 flex md:h-full md:w-full md:max-w-md flex-col rounded-3xl md:rounded-none border border-[#DCE4F0] md:border-y-0 md:border-l-0 md:border-r bg-white shadow-[0_24px_56px_rgba(11,30,69,0.22)] md:shadow-2xl overflow-hidden"
           >
             <div className="flex items-center justify-between border-b border-[#DCE4F0] px-5 py-4 md:px-6 md:py-5">
@@ -95,7 +98,7 @@ export function QuoteListDrawer() {
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close Quote List"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FB] text-[#0B1E45] hover:bg-[#DCE4F0] cursor-pointer"
+                className="hidden md:inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF3FB] text-[#0B1E45] hover:bg-[#DCE4F0] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
