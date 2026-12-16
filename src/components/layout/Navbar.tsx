@@ -146,46 +146,69 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Floating Dynamic Island Bar (Orchestrated Asymmetric Expand/Collapse) */}
-      <div className="md:hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 flex justify-center">
-        <motion.div
-          initial={false}
-          animate={{
-            width: mobileOpen ? 'min(92vw, 396px)' : '268px',
-          }}
-          transition={
-            prefersReducedMotion
-              ? { duration: 0.14 }
-              : mobileOpen
-                ? { duration: 0.56, ease: [0.34, 1.42, 0.64, 1] }
-                : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="flex h-14 items-center justify-between overflow-hidden rounded-full border border-[#DCE4F0] bg-white/92 px-2.5 shadow-[0_12px_30px_rgba(11,30,69,0.12)] backdrop-blur-xl"
-        >
-          <Link
-            to="/"
-            onClick={() => setMobileOpen(false)}
-            className="flex min-h-11 items-center gap-2 pl-1.5 pr-2 shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-[#153A8A]"
-          >
-            <motion.img
-              src="/assets/brand/kn-emblem.webp"
-              alt={BUSINESS_CONFIG.legalName}
-              width={36}
-              height={26}
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { rotate: mobileOpen ? 12 : 0, scale: mobileOpen ? 1.06 : 1 }
-              }
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="h-7 w-auto"
-            />
-            <span className="font-display text-sm font-extrabold tracking-tight text-[#0B1E45] whitespace-nowrap">
-              {BUSINESS_CONFIG.brandShort}
-            </span>
-          </Link>
+      {/* Mobile Split Sticky Pills -> Connect into One Pill on Open */}
+      <div className="md:hidden fixed top-4 inset-x-4 z-[100]">
+        <div className="relative flex h-14 w-full items-center justify-between">
+          {/* Bridging Pill Background connecting Left & Right seamlessly when menu opens */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={
+              mobileOpen
+                ? { opacity: 1, scaleX: 1 }
+                : { opacity: 0, scaleX: 0.92 }
+            }
+            transition={
+              prefersReducedMotion
+                ? { duration: 0.14 }
+                : mobileOpen
+                  ? { duration: 0.42, ease: [0.34, 1.38, 0.64, 1] }
+                  : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
+            }
+            style={{ transformOrigin: 'right center' }}
+            className="pointer-events-none absolute inset-0 rounded-full border border-[#DCE4F0] bg-white/95 shadow-[0_14px_34px_rgba(11,30,69,0.16)] backdrop-blur-xl"
+          />
 
-          <div className="flex items-center gap-1 shrink-0">
+          {/* Left Sticky Logo Pill */}
+          <div
+            className={`relative z-10 flex h-14 items-center rounded-full px-3 transition-colors duration-200 ${
+              mobileOpen
+                ? 'border border-transparent bg-transparent shadow-none'
+                : 'border border-[#DCE4F0] bg-white/92 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl'
+            }`}
+          >
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-11 items-center gap-2 pr-1 rounded-full focus-visible:outline-2 focus-visible:outline-[#153A8A]"
+            >
+              <motion.img
+                src="/assets/brand/kn-emblem.webp"
+                alt={BUSINESS_CONFIG.legalName}
+                width={36}
+                height={26}
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { rotate: mobileOpen ? 10 : 0, scale: mobileOpen ? 1.05 : 1 }
+                }
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="h-7 w-auto"
+              />
+              <span className="font-display text-sm font-extrabold tracking-tight text-[#0B1E45] whitespace-nowrap">
+                {BUSINESS_CONFIG.brandShort}
+              </span>
+            </Link>
+          </div>
+
+          {/* Right Action Pill (Quote List + Morphing Menu Button) */}
+          <div
+            className={`relative z-10 flex h-14 items-center gap-1.5 rounded-full p-1.5 transition-colors duration-200 ${
+              mobileOpen
+                ? 'border border-transparent bg-transparent shadow-none'
+                : 'border border-[#DCE4F0] bg-white/92 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl'
+            }`}
+          >
             <button
               type="button"
               onClick={() => {
@@ -258,7 +281,7 @@ export function Navbar() {
               </svg>
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Mobile Menu Overlay & Floating Panel */}
@@ -269,9 +292,8 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            className="fixed inset-0 z-40 md:hidden"
+            className="fixed inset-0 z-[90] md:hidden"
           >
-            {/* Translucent Cobalt Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -282,12 +304,11 @@ export function Navbar() {
               aria-hidden="true"
             />
 
-            {/* Floating Rounded Menu Panel with Asymmetric Enter (back.out) / Exit (power2.out) */}
             <motion.div
               initial={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, y: -14, scale: 0.78 }
+                  : { opacity: 0, y: -12, scale: 0.85 }
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
@@ -296,17 +317,17 @@ export function Navbar() {
                   : {
                       opacity: 0,
                       y: -8,
-                      scale: 0.9,
-                      transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                      scale: 0.92,
+                      transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
                     }
               }
               transition={
                 prefersReducedMotion
                   ? { duration: 0.14 }
-                  : { duration: 0.54, ease: [0.34, 1.38, 0.64, 1] }
+                  : { duration: 0.48, ease: [0.34, 1.38, 0.64, 1] }
               }
               style={{ transformOrigin: 'top center' }}
-              className="fixed top-[5.25rem] left-1/2 -translate-x-1/2 w-[92vw] max-w-[396px] rounded-2xl border border-[#DCE4F0] bg-white p-2 shadow-[0_24px_56px_rgba(11,30,69,0.2)]"
+              className="fixed top-[5.25rem] inset-x-4 mx-auto max-w-md rounded-2xl border border-[#DCE4F0] bg-white p-2 shadow-[0_24px_56px_rgba(11,30,69,0.2)]"
             >
               <nav aria-label="Mobile navigation" className="flex flex-col">
                 {NAV_LINKS.map((item, idx) => (
@@ -317,11 +338,11 @@ export function Navbar() {
                     exit={
                       prefersReducedMotion
                         ? undefined
-                        : { opacity: 0, transition: { duration: 0.12 } }
+                        : { opacity: 0, transition: { duration: 0.1 } }
                     }
                     transition={{
-                      duration: 0.28,
-                      delay: prefersReducedMotion ? 0 : 0.1 + idx * 0.045,
+                      duration: 0.26,
+                      delay: prefersReducedMotion ? 0 : 0.08 + idx * 0.04,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={idx > 0 ? 'border-t border-[#DCE4F0]' : ''}
