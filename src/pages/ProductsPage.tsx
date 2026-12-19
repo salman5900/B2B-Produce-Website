@@ -76,13 +76,13 @@ export function ProductsPage() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-6 border-b border-[#E5DDFB] pb-8 md:flex-row md:items-end md:justify-between"
+          className="flex flex-col gap-6 border-b border-[#CBE5B0] pb-8 md:flex-row md:items-end md:justify-between"
         >
           <div>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#16301B]">
               Wholesale Produce Catalog
             </h1>
-            <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#475569]">
+            <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#3E5C44]">
               All 19 active fruit, vegetable, and farm fresh egg lines with verified origin, commercial grade, standard pack unit, and minimum order reference. Daily Market Rates are quoted live over WhatsApp.
             </p>
           </div>
@@ -90,7 +90,7 @@ export function ProductsPage() {
           <button
             type="button"
             onClick={openDrawer}
-            className="inline-flex min-h-11 self-start items-center gap-2 rounded-full bg-[#5A27E5] px-5 py-3 font-display text-sm font-bold text-white shadow-sm hover:bg-[#0A0A0A] transition-colors cursor-pointer"
+            className="inline-flex min-h-11 self-start items-center gap-2 rounded-full bg-[#457A4C] px-5 py-3 font-display text-sm font-bold text-white shadow-sm hover:bg-[#16301B] transition-colors cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             <span>Open Quote List ({totalCount})</span>
@@ -120,13 +120,13 @@ export function ProductsPage() {
                 className={`min-h-11 rounded-full px-4 py-2 font-display text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   category === key
                     ? key === 'fruits'
-                      ? 'bg-[#F59E0B] text-[#0A0A0A]'
+                      ? 'bg-[#F59E0B] text-[#16301B]'
                       : key === 'eggs'
                         ? 'bg-[#D97706] text-white'
                         : key === 'vegetables'
                           ? 'bg-[#10B981] text-white'
-                          : 'bg-[#5A27E5] text-white'
-                    : 'border border-[#E5DDFB] bg-white text-[#475569] hover:text-[#0A0A0A]'
+                          : 'bg-[#457A4C] text-white'
+                    : 'border border-[#CBE5B0] bg-white text-[#3E5C44] hover:text-[#16301B]'
                 }`}
               >
                 {label}
@@ -137,7 +137,7 @@ export function ProductsPage() {
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#475569]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E5C44]"
                 aria-hidden="true"
               />
               <input
@@ -146,7 +146,7 @@ export function ProductsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search produce or origin..."
-                className="min-h-11 w-full sm:w-64 rounded-full border border-[#E5DDFB] bg-white py-2.5 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-[#475569]/70"
+                className="min-h-11 w-full sm:w-64 rounded-full border border-[#CBE5B0] bg-white py-2.5 pl-10 pr-4 text-sm text-[#16301B] placeholder:text-[#3E5C44]/70"
               />
             </div>
 
@@ -156,8 +156,8 @@ export function ProductsPage() {
                 onClick={() => setPackUnit('all')}
                 className={`min-h-11 rounded-full px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
                   packUnit === 'all'
-                    ? 'bg-[#0A0A0A] text-white'
-                    : 'border border-[#E5DDFB] bg-white text-[#475569] hover:text-[#0A0A0A]'
+                    ? 'bg-[#16301B] text-white'
+                    : 'border border-[#CBE5B0] bg-white text-[#3E5C44] hover:text-[#16301B]'
                 }`}
               >
                 All Units
@@ -169,8 +169,8 @@ export function ProductsPage() {
                   onClick={() => setPackUnit(unit)}
                   className={`min-h-11 rounded-full px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
                     packUnit === unit
-                      ? 'bg-[#0A0A0A] text-white'
-                      : 'border border-[#E5DDFB] bg-white text-[#475569] hover:text-[#0A0A0A]'
+                      ? 'bg-[#16301B] text-white'
+                      : 'border border-[#CBE5B0] bg-white text-[#3E5C44] hover:text-[#16301B]'
                   }`}
                 >
                   {unit}
@@ -181,23 +181,23 @@ export function ProductsPage() {
         </motion.div>
 
         {/* Active Count */}
-        <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#475569] tabular-nums">
+        <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#3E5C44] tabular-nums">
           Showing {filteredItems.length} of {PRODUCE_ITEMS.length} Produce Items
         </p>
 
         {/* Grid or Empty State */}
         {filteredItems.length === 0 ? (
-          <div className="mt-8 rounded-3xl border border-[#E5DDFB] bg-white px-6 py-16 text-center">
-            <h2 className="font-display text-xl font-extrabold text-[#0A0A0A]">
+          <div className="mt-8 rounded-3xl border border-[#CBE5B0] bg-white px-6 py-16 text-center">
+            <h2 className="font-display text-xl font-extrabold text-[#16301B]">
               No matching Produce Items found
             </h2>
-            <p className="mt-2 text-sm text-[#475569]">
+            <p className="mt-2 text-sm text-[#3E5C44]">
               Adjust your search keyword or reset category and Pack Unit filters to see all 18 lines.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#5A27E5] px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-[#0A0A0A] cursor-pointer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#457A4C] px-5 py-2.5 font-display text-sm font-bold text-white hover:bg-[#16301B] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
               <span>Clear Filters</span>

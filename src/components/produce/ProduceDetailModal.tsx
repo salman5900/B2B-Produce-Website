@@ -109,7 +109,7 @@ export function ProduceDetailModal({
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0A0A0A]/60"
+            className="fixed inset-0 bg-[#16301B]/60"
             aria-hidden="true"
           />
 
@@ -138,14 +138,14 @@ export function ProduceDetailModal({
               duration: prefersReducedMotion ? 0.14 : 0.34,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="no-scrollbar relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#E5DDFB]"
+            className="no-scrollbar relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#CBE5B0]"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-md border border-[#E5DDFB] hover:bg-[#F3EFFF] transition-colors cursor-pointer"
+              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-[#EEF7E1] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -164,7 +164,7 @@ export function ProduceDetailModal({
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(10,10,10,0.18)]"
+                  className="max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(22,48,27,0.18)]"
                 />
                 <span
                   className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ${
@@ -178,36 +178,36 @@ export function ProduceDetailModal({
               {/* Right Wholesale Specs & Actions */}
               <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-6">
                 <div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A0A0A] pr-8">
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16301B] pr-8">
                     {item.name}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
                     {item.summary}
                   </p>
 
-                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#E5DDFB] py-4 text-xs sm:text-sm">
+                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#CBE5B0] py-4 text-xs sm:text-sm">
                     <div>
-                      <dt className="font-medium text-[#475569]">Origin</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0A0A0A]">{item.origin}</dd>
+                      <dt className="font-medium text-[#3E5C44]">Origin</dt>
+                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.origin}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#475569]">Commercial Grade</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0A0A0A]">{item.grade}</dd>
+                      <dt className="font-medium text-[#3E5C44]">Commercial Grade</dt>
+                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.grade}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#475569]">Standard Pack</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0A0A0A]">{item.packSpec}</dd>
+                      <dt className="font-medium text-[#3E5C44]">Standard Pack</dt>
+                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.packSpec}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#475569]">MOQ Reference</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0A0A0A] tabular-nums">{item.moq}</dd>
+                      <dt className="font-medium text-[#3E5C44]">MOQ Reference</dt>
+                      <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.moq}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#475569]">Seasonality</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0A0A0A]">{item.seasonality}</dd>
+                      <dt className="font-medium text-[#3E5C44]">Seasonality</dt>
+                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.seasonality}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#475569] inline-flex items-center gap-1">
+                      <dt className="font-medium text-[#3E5C44] inline-flex items-center gap-1">
                         {item.storageTemp.includes('Ambient') ? (
                           <Thermometer className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
@@ -215,7 +215,7 @@ export function ProduceDetailModal({
                         )}
                         Cold Storage
                       </dt>
-                      <dd className="mt-0.5 font-semibold text-[#0A0A0A] tabular-nums">{item.storageTemp}</dd>
+                      <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.storageTemp}</dd>
                     </div>
                   </dl>
 
@@ -223,7 +223,7 @@ export function ProduceDetailModal({
                   <div className="mt-5 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
                           Pack Unit
                         </span>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -234,8 +234,8 @@ export function ProduceDetailModal({
                               onClick={() => setPackUnit(unit)}
                               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
                                 packUnit === unit
-                                  ? 'bg-[#0A0A0A] text-white'
-                                  : 'bg-[#FAF8FF] text-[#0A0A0A] hover:bg-[#E5DDFB]'
+                                  ? 'bg-[#16301B] text-white'
+                                  : 'bg-[#F6FBF0] text-[#16301B] hover:bg-[#CBE5B0]'
                               }`}
                             >
                               {unit}
@@ -245,26 +245,26 @@ export function ProduceDetailModal({
                       </div>
 
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
                           Quantity
                         </span>
-                        <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#E5DDFB] bg-[#FAF8FF]">
+                        <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#CBE5B0] bg-[#F6FBF0]">
                           <button
                             type="button"
                             aria-label="Decrease quantity"
                             onClick={() => setQuantity((q) => Math.max(1, q - 5))}
-                            className="p-2 text-[#0A0A0A] hover:bg-[#E5DDFB] rounded-l-lg cursor-pointer"
+                            className="p-2 text-[#16301B] hover:bg-[#CBE5B0] rounded-l-lg cursor-pointer"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="min-w-12 px-2 text-center text-sm font-bold text-[#0A0A0A] tabular-nums">
+                          <span className="min-w-12 px-2 text-center text-sm font-bold text-[#16301B] tabular-nums">
                             {quantity}
                           </span>
                           <button
                             type="button"
                             aria-label="Increase quantity"
                             onClick={() => setQuantity((q) => q + 5)}
-                            className="p-2 text-[#0A0A0A] hover:bg-[#E5DDFB] rounded-r-lg cursor-pointer"
+                            className="p-2 text-[#16301B] hover:bg-[#CBE5B0] rounded-r-lg cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -272,7 +272,7 @@ export function ProduceDetailModal({
                       </div>
                     </div>
 
-                    <p className="text-xs font-medium text-[#475569]">
+                    <p className="text-xs font-medium text-[#3E5C44]">
                       Daily Market Rate — Quoted live upon WhatsApp Inquiry
                     </p>
                   </div>
@@ -301,7 +301,7 @@ export function ProduceDetailModal({
                     className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-3 font-display text-sm font-bold transition-colors cursor-pointer ${
                       addedFeedback || isInList(item.id)
                         ? 'border-[#10B981] bg-[#E7F7ED] text-[#146C34]'
-                        : 'border-[#E5DDFB] bg-[#FAF8FF] text-[#0A0A0A] hover:bg-[#E5DDFB]'
+                        : 'border-[#CBE5B0] bg-[#F6FBF0] text-[#16301B] hover:bg-[#CBE5B0]'
                     }`}
                   >
                     {(addedFeedback || isInList(item.id)) && (
@@ -324,7 +324,7 @@ export function ProduceDetailModal({
                       onClose();
                       openDrawer();
                     }}
-                    className="self-end text-xs font-bold text-[#5A27E5] underline underline-offset-4 hover:text-[#0A0A0A] cursor-pointer"
+                    className="self-end text-xs font-bold text-[#457A4C] underline underline-offset-4 hover:text-[#16301B] cursor-pointer"
                   >
                     Review Quote List & Send Consolidated Inquiry →
                   </button>

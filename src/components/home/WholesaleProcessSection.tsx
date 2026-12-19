@@ -33,13 +33,13 @@ export function WholesaleProcessSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <ScrollBlurSection className="bg-lagoon-band py-20 sm:py-28 border-t border-[#D5C8FA]">
+    <ScrollBlurSection className="bg-lagoon-band py-20 sm:py-28 border-t border-[#93D486]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0A]">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B]">
             How Daily Wholesale Dispatch Works
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#475569]">
+          <p className="mt-3 text-sm sm:text-base text-[#3E5C44]">
             Designed around fast morning procurement with zero login gates or stale catalog rates.
           </p>
         </div>
@@ -58,19 +58,19 @@ export function WholesaleProcessSection() {
                   delay: idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-[#E5DDFB] transition-shadow duration-200 hover:shadow-md"
+                className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-[#CBE5B0] transition-shadow duration-200 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A0A0A] font-display text-sm font-extrabold text-white tabular-nums">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#16301B] font-display text-sm font-extrabold text-white tabular-nums">
                       {item.step}
                     </span>
-                    <Icon className="h-5 w-5 text-[#5A27E5]" aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-[#457A4C]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-extrabold text-[#0A0A0A]">
+                  <h3 className="mt-5 font-display text-lg font-extrabold text-[#16301B]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
                     {item.copy}
                   </p>
                 </div>

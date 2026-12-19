@@ -52,7 +52,7 @@ const HERO_CARDS: HeroCardData[] = [
     ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#FFF6DC] text-[#9A4E04]',
     icon: PackageCheck,
-    iconColor: 'text-[#5A27E5]',
+    iconColor: 'text-[#457A4C]',
     bgClass: 'bg-[#FFF9E8]',
   },
   {
@@ -92,9 +92,9 @@ const HERO_CARDS: HeroCardData[] = [
     ],
     ctaLabel: 'Open Full 18-Item Catalog',
     ctaTo: '/products',
-    badgeColor: 'bg-[#F3EFFF] text-[#5A27E5]',
+    badgeColor: 'bg-[#EEF7E1] text-[#457A4C]',
     icon: Truck,
-    iconColor: 'text-[#5A27E5]',
+    iconColor: 'text-[#457A4C]',
     bgClass: 'bg-[#EEF4FD]',
   },
 ];
@@ -198,11 +198,11 @@ export function HeroSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#0A0A0A] leading-[1.06]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#16301B] leading-[1.06]">
             Fresh Wholesale Produce, Packed Daily.
           </h1>
 
-          <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-[#475569]">
+          <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-[#3E5C44]">
             Graded fruits and vegetables supplied daily to hotels, restaurants, and retail shelves. Request live market rates in one tap over WhatsApp.
           </p>
 
@@ -214,17 +214,17 @@ export function HeroSection() {
                   .getElementById('wholesale-standards')
                   ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5DDFB] bg-white/85 px-6 py-2.5 font-display text-sm font-bold text-[#0A0A0A] transition-colors duration-200 hover:border-[#5A27E5]/40 hover:bg-[#F3EFFF] cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#CBE5B0] bg-white/85 px-6 py-2.5 font-display text-sm font-bold text-[#16301B] transition-colors duration-200 hover:border-[#457A4C]/40 hover:bg-[#EEF7E1] cursor-pointer"
             >
               <span>Start Exploring</span>
-              <ArrowDown className="h-4 w-4 text-[#5A27E5]" aria-hidden="true" />
+              <ArrowDown className="h-4 w-4 text-[#457A4C]" aria-hidden="true" />
             </button>
 
             <a
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-wipe-tangerine inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-sm sm:text-base font-bold shadow-md shadow-[#0A0A0A]/25"
+              className="btn-wipe-tangerine inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-sm sm:text-base font-bold shadow-md shadow-[#16301B]/25"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Start WhatsApp Inquiry</span>
@@ -281,7 +281,7 @@ export function HeroSection() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{ zIndex: slot.zIndex }}
-                  className={`group absolute overflow-hidden rounded-2xl sm:rounded-3xl ${card.bgClass} text-left shadow-[0_20px_44px_rgba(10,10,10,0.16)] ring-4 ring-white cursor-pointer focus-visible:outline-2 focus-visible:outline-[#5A27E5]`}
+                  className={`group absolute overflow-hidden rounded-2xl sm:rounded-3xl ${card.bgClass} text-left shadow-[0_20px_44px_rgba(22,48,27,0.16)] ring-4 ring-white cursor-pointer focus-visible:outline-2 focus-visible:outline-[#457A4C]`}
                 >
                   <img
                     src={card.image}
@@ -298,7 +298,7 @@ export function HeroSection() {
                           : 'inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#0A0A0A]">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#16301B]">
                       <Icon className={`h-3.5 w-3.5 shrink-0 ${card.iconColor}`} aria-hidden="true" />
                       <span
                         className={`truncate font-display font-extrabold ${
@@ -309,7 +309,7 @@ export function HeroSection() {
                       </span>
                     </div>
                     {isMain && card.subtitle && (
-                      <p className="mt-0.5 truncate text-[10px] sm:text-xs font-semibold text-[#5A27E5]">
+                      <p className="mt-0.5 truncate text-[10px] sm:text-xs font-semibold text-[#457A4C]">
                         {card.subtitle}
                       </p>
                     )}
@@ -336,7 +336,7 @@ export function HeroSection() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
               onClick={() => setInspected(null)}
-              className="fixed inset-0 bg-[#0A0A0A]/55"
+              className="fixed inset-0 bg-[#16301B]/55"
               aria-hidden="true"
             />
 
@@ -353,13 +353,13 @@ export function HeroSection() {
                   : { opacity: 0, x: originOffset.x * 0.8, y: originOffset.y * 0.8, scale: 0.86 }
               }
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.34, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-[#E5DDFB]"
+              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-[#CBE5B0]"
             >
               <button
                 type="button"
                 onClick={() => setInspected(null)}
                 aria-label="Close category overview"
-                className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0A0A0A] shadow-md border border-[#E5DDFB] hover:bg-[#F3EFFF] cursor-pointer"
+                className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-[#EEF7E1] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -381,17 +381,17 @@ export function HeroSection() {
                   </span>
                 )}
 
-                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#0A0A0A]">
+                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#16301B]">
                   {inspected.card.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#3E5C44]">
                   {inspected.card.summary}
                 </p>
 
-                <ul className="mt-5 space-y-2 border-t border-[#E5DDFB] pt-4 text-xs sm:text-sm font-medium text-[#0A0A0A]">
+                <ul className="mt-5 space-y-2 border-t border-[#CBE5B0] pt-4 text-xs sm:text-sm font-medium text-[#16301B]">
                   {inspected.card.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5A27E5]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#457A4C]" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -410,7 +410,7 @@ export function HeroSection() {
                     href={generalWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#E5DDFB] bg-[#FAF8FF] px-5 py-3 font-display text-sm font-bold text-[#0A0A0A] hover:bg-[#F3EFFF]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-5 py-3 font-display text-sm font-bold text-[#16301B] hover:bg-[#EEF7E1]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>WhatsApp</span>

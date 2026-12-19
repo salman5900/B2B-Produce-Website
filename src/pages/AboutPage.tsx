@@ -26,7 +26,7 @@ const COLD_ZONES = [
     temp: '4–7 °C',
     zone: 'Chilled Vine & Berry Room',
     items: 'Vine-ripened tomatoes, tri-color bell peppers, strawberries, Royal Gala apples, and table grapes.',
-    tint: 'bg-[#F3EFFF] text-[#5A27E5]',
+    tint: 'bg-[#EEF7E1] text-[#457A4C]',
   },
   {
     temp: '10–14 °C',
@@ -68,10 +68,10 @@ export function AboutPage() {
             transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0A0A0A] leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#16301B] leading-[1.08]">
               About {BUSINESS_CONFIG.legalName}
             </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#475569]">
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#3E5C44]">
               We operate as a dedicated B2B wholesale fresh produce supplier serving hotel kitchens, restaurants, supermarkets, and commercial caterers. Rather than publishing static markups, our team sources directly around peak seasonal harvests and quotes live Daily Market Rates over WhatsApp.
             </p>
 
@@ -87,7 +87,7 @@ export function AboutPage() {
               </a>
               <Link
                 to="/products"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#E5DDFB] bg-[#FAF8FF] px-6 py-3 font-display text-sm font-bold text-[#0A0A0A] transition-colors hover:bg-[#F3EFFF]"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-6 py-3 font-display text-sm font-bold text-[#16301B] transition-colors hover:bg-[#EEF7E1]"
               >
                 <span>Browse 18 Produce Lines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -102,7 +102,7 @@ export function AboutPage() {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="rounded-3xl border border-[#E5DDFB] bg-[#FAF8FF] p-4 sm:p-5 space-y-4">
+            <div className="rounded-3xl border border-[#CBE5B0] bg-[#F6FBF0] p-4 sm:p-5 space-y-4">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="overflow-hidden rounded-2xl bg-[#FFF9E8] border border-[#F59E0B]/25 aspect-[4/3]">
                   <img
@@ -120,20 +120,20 @@ export function AboutPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-2xl bg-white p-4 border border-[#E5DDFB] text-center">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl bg-white p-4 border border-[#CBE5B0] text-center">
                 <div>
-                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#0A0A0A] tabular-nums">
+                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#16301B] tabular-nums">
                     18+
                   </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#475569]">
+                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#3E5C44]">
                     Active Lines
                   </p>
                 </div>
-                <div className="border-x border-[#E5DDFB]">
-                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#5A27E5] tabular-nums">
+                <div className="border-x border-[#CBE5B0]">
+                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#457A4C] tabular-nums">
                     4 Units
                   </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#475569]">
+                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#3E5C44]">
                     kg · Crate · Carton · Pallet
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export function AboutPage() {
                   <p className="font-display text-lg sm:text-xl font-extrabold text-[#059669]">
                     Daily
                   </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#475569]">
+                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#3E5C44]">
                     Dock Dispatch
                   </p>
                 </div>
@@ -151,18 +151,18 @@ export function AboutPage() {
         </div>
 
         {/* Cold-Chain Storage Bands */}
-        <section className="mt-16 sm:mt-20 border-t border-[#E5DDFB] pt-14">
+        <section className="mt-16 sm:mt-20 border-t border-[#CBE5B0] pt-14">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0A0A]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#16301B]">
                 Calibrated Cold-Room Zones
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-[#475569]">
+              <p className="mt-1.5 text-sm sm:text-base text-[#3E5C44]">
                 Produce stays separated by respiration profile and ideal holding temperature prior to loading.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#475569]">
-              <Clock className="h-4 w-4 text-[#5A27E5]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#3E5C44]">
+              <Clock className="h-4 w-4 text-[#457A4C]" aria-hidden="true" />
               <span>{BUSINESS_CONFIG.dispatchHours}</span>
             </div>
           </div>
@@ -175,7 +175,7 @@ export function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.44, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-3xl border border-[#E5DDFB] bg-[#FAF8FF] p-6"
+                className="rounded-3xl border border-[#CBE5B0] bg-[#F6FBF0] p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
@@ -185,10 +185,10 @@ export function AboutPage() {
                     <span>{z.temp}</span>
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-lg font-extrabold text-[#0A0A0A]">
+                <h3 className="mt-4 font-display text-lg font-extrabold text-[#16301B]">
                   {z.zone}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
                   {z.items}
                 </p>
               </motion.div>
@@ -197,8 +197,8 @@ export function AboutPage() {
         </section>
 
         {/* Operational Grading Standards */}
-        <section className="mt-16 sm:mt-20 border-t border-[#E5DDFB] pt-14">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0A0A]">
+        <section className="mt-16 sm:mt-20 border-t border-[#CBE5B0] pt-14">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#16301B]">
             Handling, Grading &amp; Packing Discipline
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -215,15 +215,15 @@ export function AboutPage() {
                     delay: idx * 0.07,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="rounded-3xl border border-[#E5DDFB] bg-white p-6 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#5A27E5]/30 hover:shadow-md"
+                  className="rounded-3xl border border-[#CBE5B0] bg-white p-6 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#457A4C]/30 hover:shadow-md"
                 >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5A27E5] text-white">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#457A4C] text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-extrabold text-[#0A0A0A]">
+                  <h3 className="mt-4 font-display text-lg font-extrabold text-[#16301B]">
                     {std.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
                     {std.copy}
                   </p>
                 </motion.div>
@@ -233,7 +233,7 @@ export function AboutPage() {
         </section>
 
         {/* Closing Trade CTA */}
-        <section className="mt-16 rounded-3xl bg-[#0A0A0A] p-6 sm:p-10 text-white flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mt-16 rounded-3xl bg-[#16301B] p-6 sm:p-10 text-white flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
               Ready to schedule a recurring produce delivery?
@@ -244,7 +244,7 @@ export function AboutPage() {
           </div>
           <Link
             to="/contact"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-6 py-3 font-display text-sm font-extrabold text-[#0A0A0A] transition-colors hover:bg-[#FFD046]"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-6 py-3 font-display text-sm font-extrabold text-[#16301B] transition-colors hover:bg-[#FFD046]"
           >
             <span>Open Inquiry Builder</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

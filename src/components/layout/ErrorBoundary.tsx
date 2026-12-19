@@ -23,7 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-[#FAF8FF] px-6 text-center text-[#0A0A0A]">
+        <main className="flex min-h-screen flex-col items-center justify-center bg-[#F6FBF0] px-6 text-center text-[#16301B]">
           <img
             src="/assets/brand/kn-emblem.webp"
             alt={BUSINESS_CONFIG.legalName}
@@ -34,13 +34,13 @@ export class ErrorBoundary extends Component<Props, State> {
           <h1 className="mt-6 font-display text-2xl font-extrabold">
             Something interrupted this page
           </h1>
-          <p className="mt-2 max-w-md text-sm text-[#475569]">
+          <p className="mt-2 max-w-md text-sm text-[#3E5C44]">
             Reload the page to restore the wholesale produce catalog, or contact our dispatch desk directly.
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 rounded-full bg-[#5A27E5] px-6 py-2.5 font-display text-sm font-bold text-white cursor-pointer"
+            className="mt-6 rounded-full bg-[#457A4C] px-6 py-2.5 font-display text-sm font-bold text-white cursor-pointer"
           >
             Reload Page
           </button>

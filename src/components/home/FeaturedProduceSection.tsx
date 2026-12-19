@@ -122,14 +122,14 @@ export function FeaturedProduceSection({
   return (
     <ScrollBlurSection
       id="featured-catalog"
-      className="bg-lagoon-band py-18 sm:py-24 border-t border-[#D5C8FA]"
+      className="bg-lagoon-band py-18 sm:py-24 border-t border-[#93D486]"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
         <div className="max-w-xl">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0A]">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B]">
             Featured Wholesale Produce
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#475569]">
+          <p className="mt-2.5 text-sm sm:text-base text-[#3E5C44]">
             Swipe or hover any item to inspect specifications, or add lines directly to your Quote List.
           </p>
         </div>
@@ -140,16 +140,16 @@ export function FeaturedProduceSection({
             type="button"
             onClick={() => setUserPaused((prev) => !prev)}
             aria-pressed={userPaused}
-            className="hidden md:inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5DDFB] bg-white px-4 py-2 font-display text-xs sm:text-sm font-bold text-[#0A0A0A] shadow-xs transition-colors hover:bg-[#F3EFFF] cursor-pointer"
+            className="hidden md:inline-flex min-h-11 items-center gap-2 rounded-full border border-[#CBE5B0] bg-white px-4 py-2 font-display text-xs sm:text-sm font-bold text-[#16301B] shadow-xs transition-colors hover:bg-[#EEF7E1] cursor-pointer"
           >
             {userPaused ? (
               <>
-                <Play className="h-3.5 w-3.5 text-[#5A27E5]" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5 text-[#457A4C]" aria-hidden="true" />
                 <span>Resume Carousel</span>
               </>
             ) : (
               <>
-                <Pause className="h-3.5 w-3.5 text-[#5A27E5]" aria-hidden="true" />
+                <Pause className="h-3.5 w-3.5 text-[#457A4C]" aria-hidden="true" />
                 <span>Pause Carousel</span>
               </>
             )}
@@ -172,11 +172,11 @@ export function FeaturedProduceSection({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#F3EFFF] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#DCEFC4] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#FFD9D8] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#CFEAB9] to-transparent"
         />
 
         <div
