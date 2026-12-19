@@ -52,7 +52,7 @@ const HERO_CARDS: HeroCardData[] = [
     ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#FFF6DC] text-[#9A4E04]',
     icon: PackageCheck,
-    iconColor: 'text-[#153A8A]',
+    iconColor: 'text-[#2563EB]',
     bgClass: 'bg-[#FFF9E8]',
   },
   {
@@ -73,7 +73,7 @@ const HERO_CARDS: HeroCardData[] = [
     ctaTo: '/products?category=vegetables',
     badgeColor: 'bg-[#E7F7ED] text-[#146C34]',
     icon: Sprout,
-    iconColor: 'text-[#15803D]',
+    iconColor: 'text-[#059669]',
     bgClass: 'bg-[#EAF7EE]',
   },
   {
@@ -92,9 +92,9 @@ const HERO_CARDS: HeroCardData[] = [
     ],
     ctaLabel: 'Open Full 18-Item Catalog',
     ctaTo: '/products',
-    badgeColor: 'bg-[#EEF3FB] text-[#153A8A]',
+    badgeColor: 'bg-[#EFF6FF] text-[#2563EB]',
     icon: Truck,
-    iconColor: 'text-[#153A8A]',
+    iconColor: 'text-[#2563EB]',
     bgClass: 'bg-[#EEF4FD]',
   },
 ];
@@ -188,7 +188,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Wholesale fresh produce overview"
-      className="relative flex min-h-[100svh] items-center overflow-x-clip bg-gradient-to-b from-[#F6F9FF] via-white to-white pt-24 pb-16 sm:pt-28 sm:pb-20"
+      className="relative flex min-h-[100svh] items-center overflow-x-clip bg-lagoon-hero pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
         {/* Left: Concise Heading + 2 Short Sentences + Ghost Scroll CTA + WhatsApp CTA */}
@@ -198,11 +198,11 @@ export function HeroSection() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#0B1E45] leading-[1.06]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#0F295C] leading-[1.06]">
             Fresh Wholesale Produce, Packed Daily.
           </h1>
 
-          <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-[#4A5E82]">
+          <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-[#475569]">
             Graded fruits and vegetables supplied daily to hotels, restaurants, and retail shelves. Request live market rates in one tap over WhatsApp.
           </p>
 
@@ -214,17 +214,17 @@ export function HeroSection() {
                   .getElementById('wholesale-standards')
                   ?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DCE4F0] bg-white/85 px-6 py-2.5 font-display text-sm font-bold text-[#0B1E45] transition-colors duration-200 hover:border-[#153A8A]/40 hover:bg-[#EEF3FB] cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DBEAFE] bg-white/85 px-6 py-2.5 font-display text-sm font-bold text-[#0F295C] transition-colors duration-200 hover:border-[#2563EB]/40 hover:bg-[#EFF6FF] cursor-pointer"
             >
               <span>Start Exploring</span>
-              <ArrowDown className="h-4 w-4 text-[#153A8A]" aria-hidden="true" />
+              <ArrowDown className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
             </button>
 
             <a
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-wipe-cobalt inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-sm sm:text-base font-bold shadow-md"
+              className="btn-wipe-tangerine inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-sm sm:text-base font-bold shadow-md shadow-[#F97316]/25"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Start WhatsApp Inquiry</span>
@@ -281,7 +281,7 @@ export function HeroSection() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{ zIndex: slot.zIndex }}
-                  className={`group absolute overflow-hidden rounded-2xl sm:rounded-3xl ${card.bgClass} text-left shadow-[0_20px_44px_rgba(11,30,69,0.16)] ring-4 ring-white cursor-pointer focus-visible:outline-2 focus-visible:outline-[#153A8A]`}
+                  className={`group absolute overflow-hidden rounded-2xl sm:rounded-3xl ${card.bgClass} text-left shadow-[0_20px_44px_rgba(15,41,92,0.16)] ring-4 ring-white cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]`}
                 >
                   <img
                     src={card.image}
@@ -298,7 +298,7 @@ export function HeroSection() {
                           : 'inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B1E45]">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F295C]">
                       <Icon className={`h-3.5 w-3.5 shrink-0 ${card.iconColor}`} aria-hidden="true" />
                       <span
                         className={`truncate font-display font-extrabold ${
@@ -309,7 +309,7 @@ export function HeroSection() {
                       </span>
                     </div>
                     {isMain && card.subtitle && (
-                      <p className="mt-0.5 truncate text-[10px] sm:text-xs font-semibold text-[#153A8A]">
+                      <p className="mt-0.5 truncate text-[10px] sm:text-xs font-semibold text-[#2563EB]">
                         {card.subtitle}
                       </p>
                     )}
@@ -336,7 +336,7 @@ export function HeroSection() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
               onClick={() => setInspected(null)}
-              className="fixed inset-0 bg-[#0B1E45]/55"
+              className="fixed inset-0 bg-[#0F295C]/55"
               aria-hidden="true"
             />
 
@@ -353,13 +353,13 @@ export function HeroSection() {
                   : { opacity: 0, x: originOffset.x * 0.8, y: originOffset.y * 0.8, scale: 0.86 }
               }
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.34, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-[#DCE4F0]"
+              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-[#DBEAFE]"
             >
               <button
                 type="button"
                 onClick={() => setInspected(null)}
                 aria-label="Close category overview"
-                className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0B1E45] shadow-md border border-[#DCE4F0] hover:bg-[#EEF3FB] cursor-pointer"
+                className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0F295C] shadow-md border border-[#DBEAFE] hover:bg-[#EFF6FF] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -381,17 +381,17 @@ export function HeroSection() {
                   </span>
                 )}
 
-                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#0B1E45]">
+                <h2 className="mt-3 font-display text-2xl font-extrabold text-[#0F295C]">
                   {inspected.card.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4A5E82]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                   {inspected.card.summary}
                 </p>
 
-                <ul className="mt-5 space-y-2 border-t border-[#DCE4F0] pt-4 text-xs sm:text-sm font-medium text-[#0B1E45]">
+                <ul className="mt-5 space-y-2 border-t border-[#DBEAFE] pt-4 text-xs sm:text-sm font-medium text-[#0F295C]">
                   {inspected.card.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#153A8A]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -410,7 +410,7 @@ export function HeroSection() {
                     href={generalWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#DCE4F0] bg-[#F6F8FB] px-5 py-3 font-display text-sm font-bold text-[#0B1E45] hover:bg-[#EEF3FB]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#DBEAFE] bg-[#F8FBFF] px-5 py-3 font-display text-sm font-bold text-[#0F295C] hover:bg-[#EFF6FF]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>WhatsApp</span>

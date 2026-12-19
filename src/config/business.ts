@@ -11,7 +11,9 @@ export const BUSINESS_CONFIG = {
   whatsappNumber: '971500000000',
   phoneDisplay: '+971 50 000 0000',
   email: 'sales@knproduce-wholesale.example',
-  marketAddress: 'Central Wholesale Produce Market',
+  marketAddress: 'Shop No. 158, Block No. 4, Central Fruit & Vegetable Market, Al Aweer, Dubai, UAE',
+  googleMapsUrl:
+    "https://www.google.com/maps/place/25%C2%B010'39.4%22N+55%C2%B023'24.4%22E/@25.177599,55.3875466,17z/data=!3m1!4b1!4m4!3m3!8m2!3d25.177599!4d55.3901215?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
   dispatchHours: 'Daily · 04:00 AM – 08:00 PM',
   serviceSectors: 'HoReCa, Supermarkets, Catering Kitchens & Wholesale Trade',
   responseNote: 'Direct wholesale rate desk responds across morning & evening buying windows',

@@ -1,4 +1,4 @@
-export type ProduceCategory = 'fruits' | 'vegetables';
+export type ProduceCategory = 'fruits' | 'vegetables' | 'eggs';
 
 export type PackUnit = 'kg' | 'Crate' | 'Carton' | 'Pallet';
 
@@ -328,5 +328,22 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     summary: 'Deep-violet glossy teardrop aubergines selected for tender low-seed flesh and intact fresh green caps.',
     image: '/assets/produce/purple-eggplant.webp',
     featured: false,
+  },
+  {
+    id: 'eg-01',
+    slug: 'farm-fresh-eggs',
+    name: 'Farm Fresh Table Eggs',
+    category: 'eggs',
+    origin: 'UAE / Regional Certified Farms',
+    grade: 'Grade A · 30-Egg Pulp Tray',
+    defaultPackUnit: 'Carton',
+    packSpec: '360-Egg Master Carton (12 Trays)',
+    moq: '10 Cartons',
+    moqNumeric: 10,
+    seasonality: 'Daily Fresh Farm Dispatch',
+    storageTemp: '4–8 °C',
+    summary: 'Clean, candled white and brown Grade A table eggs packed in cushioned 30-egg pulp trays inside 360-egg master cartons for hotels, bakeries, and supermarkets.',
+    image: '/assets/produce/farm-fresh-eggs.webp',
+    featured: true,
   },
 ];

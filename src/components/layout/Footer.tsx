@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   buildWhatsAppUrl,
@@ -10,7 +10,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#DCE4F0] bg-[#FFFFFF] text-[#0B1E45]">
+    <footer className="border-t border-[#DBEAFE] bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF]/85 to-[#FFEDD5]/80 text-[#0F295C]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -23,41 +23,41 @@ export function Footer() {
                 className="h-11 w-auto"
               />
               <div>
-                <p className="font-display text-lg font-extrabold tracking-tight text-[#0B1E45]">
+                <p className="font-display text-lg font-extrabold tracking-tight text-[#0F295C]">
                   {BUSINESS_CONFIG.legalName}
                 </p>
-                <p className="text-xs font-medium text-[#4A5E82]">
+                <p className="text-xs font-medium text-[#475569]">
                   {BUSINESS_CONFIG.serviceSectors}
                 </p>
               </div>
             </Link>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4A5E82]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#475569]">
               Wholesale fresh fruits and vegetables supplied in commercial crates, cartons, and pallets with daily market rate quotes dispatched directly over WhatsApp.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#153A8A]">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#2563EB]">
               Explore
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#0B1E45]/85">
+            <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#0F295C]/85">
               <li>
-                <Link to="/" className="hover:text-[#153A8A] transition-colors">
+                <Link to="/" className="hover:text-[#2563EB] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-[#153A8A] transition-colors">
-                  Produce Catalog (18 Items)
+                <Link to="/products" className="hover:text-[#2563EB] transition-colors">
+                  Produce Catalog (19 Items)
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#153A8A] transition-colors">
+                <Link to="/about" className="hover:text-[#2563EB] transition-colors">
                   About & Grading Standards
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#153A8A] transition-colors">
+                <Link to="/contact" className="hover:text-[#2563EB] transition-colors">
                   Contact & Quick Inquiry
                 </Link>
               </li>
@@ -65,20 +65,31 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#153A8A]">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#2563EB]">
               Wholesale Desk
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-[#4A5E82]">
+            <ul className="mt-4 space-y-3 text-sm text-[#475569]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#153A8A]" aria-hidden="true" />
-                <span>{BUSINESS_CONFIG.marketAddress}</span>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                <a
+                  href={BUSINESS_CONFIG.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex flex-col gap-1 hover:text-[#2563EB] transition-colors"
+                >
+                  <span>{BUSINESS_CONFIG.marketAddress}</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] group-hover:underline">
+                    <span>View on Google Maps</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#153A8A]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
                 <span className="tabular-nums">{BUSINESS_CONFIG.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#153A8A]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
                 <span>{BUSINESS_CONFIG.email}</span>
               </li>
             </ul>
@@ -86,7 +97,7 @@ export function Footer() {
               href={buildWhatsAppUrl(formatGeneralInquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#153A8A] px-5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0B1E45]"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0F295C]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Request Daily Rate via WhatsApp</span>
@@ -94,7 +105,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#DCE4F0] pt-6 text-xs text-[#4A5E82] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#DBEAFE] pt-6 text-xs text-[#475569] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {BUSINESS_CONFIG.legalName}. B2B Wholesale Produce Supply.
           </p>

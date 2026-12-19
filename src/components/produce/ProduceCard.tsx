@@ -22,6 +22,7 @@ export function ProduceCard({
   const { addItem, isInList } = useQuoteList();
   const inList = isInList(item.id);
   const isFruit = item.category === 'fruits';
+  const isEgg = item.category === 'eggs';
 
   const handleOpen = (event: MouseEvent<HTMLElement>) => {
     onInspect(item, rectFromEvent(event));
@@ -33,7 +34,7 @@ export function ProduceCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col justify-between rounded-3xl border border-[#DCE4F0] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#153A8A]/35 hover:shadow-md ${
+      className={`group relative flex h-full flex-col justify-between rounded-3xl border border-[#DBEAFE] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#2563EB]/35 hover:shadow-md ${
         isSelected ? 'opacity-45 pointer-events-none' : ''
       }`}
     >
@@ -42,15 +43,17 @@ export function ProduceCard({
         type="button"
         onClick={handleOpen}
         aria-label={`Inspect ${item.name} wholesale specifications`}
-        className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153A8A] cursor-pointer"
+        className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] cursor-pointer"
       />
 
       <div className="pointer-events-none flex flex-1 flex-col">
         <div
           className={`relative flex h-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl p-4 transition-colors duration-200 ${
             isFruit
-              ? 'bg-[#FFF8E6] group-hover:bg-[#FFF0C2]'
-              : 'bg-[#EEF9F2] group-hover:bg-[#DAF3E3]'
+              ? 'bg-[#FEF3C7] group-hover:bg-[#FDE68A]'
+              : isEgg
+                ? 'bg-[#FFFBEB] group-hover:bg-[#FEF3C7]'
+                : 'bg-[#ECFDF5] group-hover:bg-[#D1FAE5]'
           }`}
         >
           <img
@@ -61,30 +64,30 @@ export function ProduceCard({
           />
           <span
             className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white ${
-              isFruit ? 'bg-[#B45309]' : 'bg-[#15803D]'
+              isFruit ? 'bg-[#D97706]' : isEgg ? 'bg-[#B45309]' : 'bg-[#059669]'
             }`}
           >
-            {isFruit ? 'Fruit' : 'Vegetable'}
+            {isFruit ? 'Fruit' : isEgg ? 'Eggs' : 'Vegetable'}
           </span>
         </div>
 
         <div className="mt-4 flex flex-1 flex-col">
-          <h3 className="font-display text-lg font-extrabold tracking-tight text-[#0B1E45]">
+          <h3 className="font-display text-lg font-extrabold tracking-tight text-[#0F295C]">
             {item.name}
           </h3>
-          <p className="mt-1 text-xs font-medium text-[#4A5E82]">
+          <p className="mt-1 text-xs font-medium text-[#475569]">
             {item.origin} · {item.grade}
           </p>
 
           <div className="mt-auto pt-3.5">
-            <dl className="grid grid-cols-2 gap-2 border-t border-[#DCE4F0] pt-3 text-xs">
+            <dl className="grid grid-cols-2 gap-2 border-t border-[#DBEAFE] pt-3 text-xs">
               <div>
-                <dt className="text-[#4A5E82]">Pack Unit</dt>
-                <dd className="font-bold text-[#0B1E45]">{item.packSpec}</dd>
+                <dt className="text-[#475569]">Pack Unit</dt>
+                <dd className="font-bold text-[#0F295C]">{item.packSpec}</dd>
               </div>
               <div>
-                <dt className="text-[#4A5E82]">MOQ</dt>
-                <dd className="font-bold text-[#0B1E45] tabular-nums">{item.moq}</dd>
+                <dt className="text-[#475569]">MOQ</dt>
+                <dd className="font-bold text-[#0F295C] tabular-nums">{item.moq}</dd>
               </div>
             </dl>
           </div>
@@ -98,7 +101,7 @@ export function ProduceCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B1E45] px-3.5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#153A8A]"
+          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0F295C] px-3.5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#2563EB]"
         >
           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Inquire</span>
@@ -113,8 +116,8 @@ export function ProduceCard({
           aria-label={inList ? `${item.name} added to Quote List` : `Add ${item.name} to Quote List`}
           className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-full border px-3.5 py-2.5 font-display text-xs font-bold transition-colors cursor-pointer ${
             inList
-              ? 'border-[#1A9647] bg-[#E7F7ED] text-[#146C34]'
-              : 'border-[#DCE4F0] bg-[#F6F8FB] text-[#0B1E45] hover:bg-[#DCE4F0]'
+              ? 'border-[#10B981] bg-[#E7F7ED] text-[#146C34]'
+              : 'border-[#DBEAFE] bg-[#F8FBFF] text-[#0F295C] hover:bg-[#DBEAFE]'
           }`}
         >
           {inList ? (

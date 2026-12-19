@@ -31,16 +31,16 @@ export function AboutStorySection() {
   return (
     <ScrollBlurSection
       id="wholesale-standards"
-      className="scroll-mt-20 bg-white py-16 sm:py-24 border-t border-[#DCE4F0]"
+      className="scroll-mt-20 bg-lagoon-mist py-16 sm:py-24 border-t border-[#BFDBFE]"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         {/* Left: Template-style Editorial Copy */}
         <div className="lg:col-span-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1E45] leading-[1.1]">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F295C] leading-[1.1]">
             Wholesale fresh produce built around kitchen and shelf reality.
           </h2>
 
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#4A5E82]">
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#475569]">
             {BUSINESS_CONFIG.legalName} supplies hotels, restaurants, catering kitchens, and retail supermarkets with consistent daily harvests. Because wholesale produce markets move hour by hour, we skip static price sheets and quote live rates directly over WhatsApp.
           </p>
 
@@ -48,10 +48,10 @@ export function AboutStorySection() {
             {PILLARS.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 text-sm sm:text-base font-medium text-[#0B1E45]"
+                className="flex items-start gap-3 text-sm sm:text-base font-medium text-[#0F295C]"
               >
                 <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#15803D]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#059669]"
                   aria-hidden="true"
                 />
                 <span>{point}</span>
@@ -69,7 +69,7 @@ export function AboutStorySection() {
             </Link>
             <Link
               to="/products"
-              className="inline-flex min-h-11 items-center px-2 font-display text-sm font-bold text-[#153A8A] underline underline-offset-4 hover:text-[#0B1E45]"
+              className="inline-flex min-h-11 items-center px-2 font-display text-sm font-bold text-[#2563EB] underline underline-offset-4 hover:text-[#0F295C]"
             >
               View Full 18-Item Catalog
             </Link>
@@ -83,16 +83,16 @@ export function AboutStorySection() {
             return (
               <div
                 key={cap.title}
-                className="flex items-start gap-4 rounded-2xl border border-[#DCE4F0] bg-[#F6F8FB] p-5 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#153A8A]/25 hover:bg-[#EEF3FB] hover:shadow-sm"
+                className="flex items-start gap-4 rounded-2xl border border-[#DBEAFE] bg-[#F8FBFF] p-5 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#2563EB]/25 hover:bg-[#EFF6FF] hover:shadow-sm"
               >
-                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#153A8A] text-white">
+                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-extrabold text-[#0B1E45]">
+                  <h3 className="font-display text-lg font-extrabold text-[#0F295C]">
                     {cap.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4A5E82]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
                     {cap.copy}
                   </p>
                 </div>

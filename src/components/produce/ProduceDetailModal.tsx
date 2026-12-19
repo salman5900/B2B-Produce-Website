@@ -91,6 +91,7 @@ export function ProduceDetailModal({
   })();
 
   const isFruit = item?.category === 'fruits';
+  const isEgg = item?.category === 'eggs';
 
   return (
     <AnimatePresence>
@@ -108,7 +109,7 @@ export function ProduceDetailModal({
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0B1E45]/60"
+            className="fixed inset-0 bg-[#0F295C]/60"
             aria-hidden="true"
           />
 
@@ -137,14 +138,14 @@ export function ProduceDetailModal({
               duration: prefersReducedMotion ? 0.14 : 0.34,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="no-scrollbar relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#DCE4F0]"
+            className="no-scrollbar relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#DBEAFE]"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0B1E45] shadow-md border border-[#DCE4F0] hover:bg-[#EEF3FB] transition-colors cursor-pointer"
+              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0F295C] shadow-md border border-[#DBEAFE] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -154,57 +155,59 @@ export function ProduceDetailModal({
               <div
                 className={`md:col-span-5 flex flex-col items-center justify-center p-7 ${
                   isFruit
-                    ? 'bg-gradient-to-br from-[#FFF6DC] to-[#FDE7A4]'
-                    : 'bg-gradient-to-br from-[#E7F7ED] to-[#C8EED6]'
+                    ? 'bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A]'
+                    : isEgg
+                      ? 'bg-gradient-to-br from-[#FFFBEB] to-[#FEF3C7]'
+                      : 'bg-gradient-to-br from-[#ECFDF5] to-[#A7F3D0]'
                 }`}
               >
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(11,30,69,0.2)]"
+                  className="max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,41,92,0.18)]"
                 />
                 <span
                   className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ${
-                    isFruit ? 'bg-[#D96B08]' : 'bg-[#1A9647]'
+                    isFruit ? 'bg-[#D97706]' : isEgg ? 'bg-[#B45309]' : 'bg-[#059669]'
                   }`}
                 >
-                  {isFruit ? 'Fresh Fruits' : 'Fresh Vegetables'}
+                  {isFruit ? 'Fresh Fruits' : isEgg ? 'Farm Fresh Eggs' : 'Fresh Vegetables'}
                 </span>
               </div>
 
               {/* Right Wholesale Specs & Actions */}
               <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-6">
                 <div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1E45] pr-8">
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F295C] pr-8">
                     {item.name}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4A5E82]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                     {item.summary}
                   </p>
 
-                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#DCE4F0] py-4 text-xs sm:text-sm">
+                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#DBEAFE] py-4 text-xs sm:text-sm">
                     <div>
-                      <dt className="font-medium text-[#4A5E82]">Origin</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0B1E45]">{item.origin}</dd>
+                      <dt className="font-medium text-[#475569]">Origin</dt>
+                      <dd className="mt-0.5 font-semibold text-[#0F295C]">{item.origin}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#4A5E82]">Commercial Grade</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0B1E45]">{item.grade}</dd>
+                      <dt className="font-medium text-[#475569]">Commercial Grade</dt>
+                      <dd className="mt-0.5 font-semibold text-[#0F295C]">{item.grade}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#4A5E82]">Standard Pack</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0B1E45]">{item.packSpec}</dd>
+                      <dt className="font-medium text-[#475569]">Standard Pack</dt>
+                      <dd className="mt-0.5 font-semibold text-[#0F295C]">{item.packSpec}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#4A5E82]">MOQ Reference</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0B1E45] tabular-nums">{item.moq}</dd>
+                      <dt className="font-medium text-[#475569]">MOQ Reference</dt>
+                      <dd className="mt-0.5 font-semibold text-[#0F295C] tabular-nums">{item.moq}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#4A5E82]">Seasonality</dt>
-                      <dd className="mt-0.5 font-semibold text-[#0B1E45]">{item.seasonality}</dd>
+                      <dt className="font-medium text-[#475569]">Seasonality</dt>
+                      <dd className="mt-0.5 font-semibold text-[#0F295C]">{item.seasonality}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#4A5E82] inline-flex items-center gap-1">
+                      <dt className="font-medium text-[#475569] inline-flex items-center gap-1">
                         {item.storageTemp.includes('Ambient') ? (
                           <Thermometer className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
@@ -212,7 +215,7 @@ export function ProduceDetailModal({
                         )}
                         Cold Storage
                       </dt>
-                      <dd className="mt-0.5 font-semibold text-[#0B1E45] tabular-nums">{item.storageTemp}</dd>
+                      <dd className="mt-0.5 font-semibold text-[#0F295C] tabular-nums">{item.storageTemp}</dd>
                     </div>
                   </dl>
 
@@ -220,7 +223,7 @@ export function ProduceDetailModal({
                   <div className="mt-5 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#4A5E82]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
                           Pack Unit
                         </span>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -231,8 +234,8 @@ export function ProduceDetailModal({
                               onClick={() => setPackUnit(unit)}
                               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
                                 packUnit === unit
-                                  ? 'bg-[#0B1E45] text-white'
-                                  : 'bg-[#F6F8FB] text-[#0B1E45] hover:bg-[#DCE4F0]'
+                                  ? 'bg-[#0F295C] text-white'
+                                  : 'bg-[#F8FBFF] text-[#0F295C] hover:bg-[#DBEAFE]'
                               }`}
                             >
                               {unit}
@@ -242,26 +245,26 @@ export function ProduceDetailModal({
                       </div>
 
                       <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#4A5E82]">
+                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
                           Quantity
                         </span>
-                        <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#DCE4F0] bg-[#F6F8FB]">
+                        <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#DBEAFE] bg-[#F8FBFF]">
                           <button
                             type="button"
                             aria-label="Decrease quantity"
                             onClick={() => setQuantity((q) => Math.max(1, q - 5))}
-                            className="p-2 text-[#0B1E45] hover:bg-[#DCE4F0] rounded-l-lg cursor-pointer"
+                            className="p-2 text-[#0F295C] hover:bg-[#DBEAFE] rounded-l-lg cursor-pointer"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="min-w-12 px-2 text-center text-sm font-bold text-[#0B1E45] tabular-nums">
+                          <span className="min-w-12 px-2 text-center text-sm font-bold text-[#0F295C] tabular-nums">
                             {quantity}
                           </span>
                           <button
                             type="button"
                             aria-label="Increase quantity"
                             onClick={() => setQuantity((q) => q + 5)}
-                            className="p-2 text-[#0B1E45] hover:bg-[#DCE4F0] rounded-r-lg cursor-pointer"
+                            className="p-2 text-[#0F295C] hover:bg-[#DBEAFE] rounded-r-lg cursor-pointer"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -269,7 +272,7 @@ export function ProduceDetailModal({
                       </div>
                     </div>
 
-                    <p className="text-xs font-medium text-[#4A5E82]">
+                    <p className="text-xs font-medium text-[#475569]">
                       Daily Market Rate — Quoted live upon WhatsApp Inquiry
                     </p>
                   </div>
@@ -297,8 +300,8 @@ export function ProduceDetailModal({
                     }}
                     className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-3 font-display text-sm font-bold transition-colors cursor-pointer ${
                       addedFeedback || isInList(item.id)
-                        ? 'border-[#1A9647] bg-[#E7F7ED] text-[#146C34]'
-                        : 'border-[#DCE4F0] bg-[#F6F8FB] text-[#0B1E45] hover:bg-[#DCE4F0]'
+                        ? 'border-[#10B981] bg-[#E7F7ED] text-[#146C34]'
+                        : 'border-[#DBEAFE] bg-[#F8FBFF] text-[#0F295C] hover:bg-[#DBEAFE]'
                     }`}
                   >
                     {(addedFeedback || isInList(item.id)) && (
@@ -321,7 +324,7 @@ export function ProduceDetailModal({
                       onClose();
                       openDrawer();
                     }}
-                    className="self-end text-xs font-bold text-[#153A8A] underline underline-offset-4 hover:text-[#0B1E45] cursor-pointer"
+                    className="self-end text-xs font-bold text-[#2563EB] underline underline-offset-4 hover:text-[#0F295C] cursor-pointer"
                   >
                     Review Quote List & Send Consolidated Inquiry →
                   </button>

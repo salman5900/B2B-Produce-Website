@@ -100,16 +100,16 @@ export function Navbar() {
         <div className="relative mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
           <Link
             to="/"
-            className="flex min-h-11 items-center gap-2.5 rounded-md pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#153A8A]"
+            className="flex min-h-11 items-center gap-2.5 rounded-md pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
           >
             <img
               src="/assets/brand/kn-emblem.webp"
               alt={BUSINESS_CONFIG.legalName}
               width={48}
               height={35}
-              className="h-9 sm:h-10 w-auto drop-shadow-[0_2px_6px_rgba(11,30,69,0.16)]"
+              className="h-9 sm:h-10 w-auto drop-shadow-[0_2px_6px_rgba(15,41,92,0.16)]"
             />
-            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#0B1E45]">
+            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#0F295C]">
               {BUSINESS_CONFIG.brandShort}
             </span>
           </Link>
@@ -127,8 +127,8 @@ export function Navbar() {
                   [
                     'inline-flex min-h-11 items-center font-display text-sm xl:text-[15px] font-bold tracking-wide transition-colors duration-200 relative whitespace-nowrap',
                     isActive
-                      ? 'text-[#153A8A] after:absolute after:inset-x-0 after:bottom-2 after:h-0.5 after:bg-[#153A8A]'
-                      : 'text-[#0B1E45]/85 hover:text-[#153A8A]',
+                      ? 'text-[#2563EB] after:absolute after:inset-x-0 after:bottom-2 after:h-0.5 after:bg-[#2563EB]'
+                      : 'text-[#0F295C]/85 hover:text-[#2563EB]',
                   ].join(' ')
                 }
               >
@@ -142,12 +142,12 @@ export function Navbar() {
               type="button"
               onClick={openDrawer}
               aria-label={`Open Quote List (${totalCount} items)`}
-              className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#EEF3FB] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0B1E45] transition-colors duration-200 hover:bg-[#DCE6F7] cursor-pointer"
+              className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#EFF6FF] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0F295C] transition-colors duration-200 hover:bg-[#DCE6F7] cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">Quote List</span>
               {totalCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#15803D] px-1.5 text-[11px] font-bold text-white tabular-nums">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#059669] px-1.5 text-[11px] font-bold text-white tabular-nums">
                   {totalCount}
                 </span>
               )}
@@ -157,7 +157,7 @@ export function Navbar() {
               href={generalWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#153A8A] px-4 xl:px-5 py-2 font-display text-xs sm:text-sm font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#0B1E45] whitespace-nowrap"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2563EB] px-4 xl:px-5 py-2 font-display text-xs sm:text-sm font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#0F295C] whitespace-nowrap"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">WhatsApp Inquiry</span>
@@ -189,7 +189,7 @@ export function Navbar() {
                   ? { duration: 0.4, ease: [0.32, 1.15, 0.6, 1] }
                   : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
             }
-            className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[#DCE4F0] bg-white/94 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl"
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-[#DBEAFE] bg-white/94 shadow-[0_8px_24px_rgba(15,41,92,0.1)] backdrop-blur-xl"
           />
 
           {/* Right Pill Shell extending leftward toward center */}
@@ -208,7 +208,7 @@ export function Navbar() {
                   ? { duration: 0.4, ease: [0.32, 1.15, 0.6, 1] }
                   : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
             }
-            className="pointer-events-none absolute inset-y-0 right-0 rounded-full border border-[#DCE4F0] bg-white/94 shadow-[0_8px_24px_rgba(11,30,69,0.1)] backdrop-blur-xl"
+            className="pointer-events-none absolute inset-y-0 right-0 rounded-full border border-[#DBEAFE] bg-white/94 shadow-[0_8px_24px_rgba(15,41,92,0.1)] backdrop-blur-xl"
           />
 
           {/* Unified Seamless Pill Frame once both sides connect */}
@@ -220,7 +220,7 @@ export function Navbar() {
               duration: prefersReducedMotion ? 0.1 : 0.16,
               delay: pillExpanded && !prefersReducedMotion ? 0.2 : 0,
             }}
-            className="pointer-events-none absolute inset-0 rounded-full border border-[#DCE4F0] bg-white/98 shadow-[0_14px_34px_rgba(11,30,69,0.16)] backdrop-blur-xl"
+            className="pointer-events-none absolute inset-0 rounded-full border border-[#DBEAFE] bg-white/98 shadow-[0_14px_34px_rgba(15,41,92,0.16)] backdrop-blur-xl"
           />
 
           {/* Left Sticky Logo Content */}
@@ -234,7 +234,7 @@ export function Navbar() {
                 setMobileOpen(false);
                 closeDrawer();
               }}
-              className="flex min-h-11 items-center gap-2 pr-1 rounded-full focus-visible:outline-2 focus-visible:outline-[#153A8A]"
+              className="flex min-h-11 items-center gap-2 pr-1 rounded-full focus-visible:outline-2 focus-visible:outline-[#2563EB]"
             >
               <motion.img
                 src="/assets/brand/kn-emblem.webp"
@@ -249,7 +249,7 @@ export function Navbar() {
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="h-7 w-auto"
               />
-              <span className="font-display text-sm font-extrabold tracking-tight text-[#0B1E45] whitespace-nowrap">
+              <span className="font-display text-sm font-extrabold tracking-tight text-[#0F295C] whitespace-nowrap">
                 {BUSINESS_CONFIG.brandShort}
               </span>
             </Link>
@@ -278,13 +278,13 @@ export function Navbar() {
               aria-pressed={isDrawerOpen}
               className={`relative inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2.5 transition-colors cursor-pointer ${
                 isDrawerOpen
-                  ? 'bg-[#153A8A] text-white'
-                  : 'bg-[#EEF3FB] text-[#0B1E45] hover:bg-[#DCE6F7]'
+                  ? 'bg-[#2563EB] text-white'
+                  : 'bg-[#EFF6FF] text-[#0F295C] hover:bg-[#DCE6F7]'
               }`}
             >
               <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
               {totalCount > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#15803D] px-1 text-[10px] font-bold text-white tabular-nums">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#059669] px-1 text-[10px] font-bold text-white tabular-nums">
                   {totalCount}
                 </span>
               )}
@@ -310,7 +310,7 @@ export function Navbar() {
                     ? 'Close navigation menu'
                     : 'Open navigation menu'
               }
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1E45] text-white transition-colors hover:bg-[#153A8A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#153A8A]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2563EB] text-white transition-colors hover:bg-[#1D4ED8] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <motion.line
@@ -376,7 +376,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#0B1E45]/45 backdrop-blur-[3px]"
+              className="fixed inset-0 bg-[#0F295C]/45 backdrop-blur-[3px]"
               aria-hidden="true"
             />
 
@@ -403,7 +403,7 @@ export function Navbar() {
                   : { duration: 0.44, delay: 0.16, ease: [0.34, 1.25, 0.64, 1] }
               }
               style={{ transformOrigin: 'top center' }}
-              className="fixed top-[5.25rem] inset-x-4 mx-auto max-w-md rounded-2xl border border-[#DCE4F0] bg-white p-2 shadow-[0_24px_56px_rgba(11,30,69,0.2)]"
+              className="fixed top-[5.25rem] inset-x-4 mx-auto max-w-md rounded-2xl border border-[#DBEAFE] bg-white p-2 shadow-[0_24px_56px_rgba(15,41,92,0.2)]"
             >
               <nav aria-label="Mobile navigation" className="flex flex-col">
                 {NAV_LINKS.map((item, idx) => (
@@ -421,7 +421,7 @@ export function Navbar() {
                       delay: prefersReducedMotion ? 0 : 0.08 + idx * 0.04,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={idx > 0 ? 'border-t border-[#DCE4F0]' : ''}
+                    className={idx > 0 ? 'border-t border-[#DBEAFE]' : ''}
                   >
                     <NavLink
                       to={item.to}
@@ -432,13 +432,13 @@ export function Navbar() {
                           idx === 0 ? 'rounded-t-xl' : ''
                         } ${idx === NAV_LINKS.length - 1 ? 'rounded-b-xl' : ''} ${
                           isActive
-                            ? 'bg-[#EEF3FB] text-[#153A8A]'
-                            : 'text-[#0B1E45] hover:bg-[#F6F8FB] hover:text-[#153A8A]'
+                            ? 'bg-[#EFF6FF] text-[#2563EB]'
+                            : 'text-[#0F295C] hover:bg-[#F8FBFF] hover:text-[#2563EB]'
                         }`
                       }
                     >
                       <span>{item.label}</span>
-                      <span className="font-sans text-xs font-semibold tabular-nums text-[#4A5E82] group-hover:text-[#153A8A]">
+                      <span className="font-sans text-xs font-semibold tabular-nums text-[#475569] group-hover:text-[#2563EB]">
                         {item.num}
                       </span>
                     </NavLink>
@@ -446,7 +446,7 @@ export function Navbar() {
                 ))}
               </nav>
 
-              <div className="mt-2 border-t border-[#DCE4F0] pt-2.5 px-1 pb-1">
+              <div className="mt-2 border-t border-[#DBEAFE] pt-2.5 px-1 pb-1">
                 <a
                   href={generalWaUrl}
                   target="_blank"
