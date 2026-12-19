@@ -83,7 +83,7 @@ export function ProductsPage() {
               Wholesale Produce Catalog
             </h1>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#3E5C44]">
-              All 19 active fruit, vegetable, and farm fresh egg lines with verified origin, commercial grade, standard pack unit, and minimum order reference. Daily Market Rates are quoted live over WhatsApp.
+              All 20 active fruit, vegetable, and farm fresh egg lines with verified origin, commercial grade, standard pack unit, and minimum order reference. Daily Market Rates are quoted live over WhatsApp.
             </p>
           </div>
 
@@ -107,8 +107,8 @@ export function ProductsPage() {
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                ['all', 'All Produce (19)'],
-                ['fruits', 'Fresh Fruits (9)'],
+                ['all', 'All Produce (20)'],
+                ['fruits', 'Fresh Fruits (10)'],
                 ['vegetables', 'Fresh Vegetables (9)'],
                 ['eggs', 'Eggs (1)'],
               ] as const

@@ -48,7 +48,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/products" className="hover:text-[#457A4C] transition-colors">
-                  Produce Catalog (19 Items)
+                  Produce Catalog (20 Items)
                 </Link>
               </li>
               <li>
