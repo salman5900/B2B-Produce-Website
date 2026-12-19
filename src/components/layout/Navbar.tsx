@@ -142,7 +142,7 @@ export function Navbar() {
               type="button"
               onClick={openDrawer}
               aria-label={`Open Quote List (${totalCount} items)`}
-              className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#EEF7E1] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#16301B] transition-colors duration-200 hover:bg-[#DCE6F7] cursor-pointer"
+              className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#EEF7E1] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#16301B] transition-colors duration-200 hover:bg-[#DCEFC4] cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">Quote List</span>
@@ -279,7 +279,7 @@ export function Navbar() {
               className={`relative inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2.5 transition-colors cursor-pointer ${
                 isDrawerOpen
                   ? 'bg-[#457A4C] text-white'
-                  : 'bg-[#EEF7E1] text-[#16301B] hover:bg-[#DCE6F7]'
+                  : 'bg-[#EEF7E1] text-[#16301B] hover:bg-[#DCEFC4]'
               }`}
             >
               <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
