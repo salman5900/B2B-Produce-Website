@@ -7,10 +7,13 @@ import {
   formatQuoteListInquiry,
 } from '../../config/business';
 import { useQuoteList } from '../../context/QuoteListContext';
-import { PACK_UNITS, type PackUnit } from '../../data/produce';
+import { PACK_UNITS, PRODUCE_ITEMS, type PackUnit } from '../../data/produce';
 
 export function QuoteListDrawer() {
   const prefersReducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
+  );
   const {
     entries,
     isDrawerOpen,
@@ -21,6 +24,14 @@ export function QuoteListDrawer() {
     clearList,
   } = useQuoteList();
   const [buyerNote, setBuyerNote] = useState('');
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (!isDrawerOpen) return;
@@ -47,7 +58,7 @@ export function QuoteListDrawer() {
     <AnimatePresence>
       {isDrawerOpen && (
         <div
-          className="fixed inset-0 z-[90] md:z-50 flex justify-start"
+          className="fixed inset-0 z-[90] md:z-[70] flex justify-start md:items-center md:justify-center md:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Wholesale Quote List"
@@ -58,7 +69,7 @@ export function QuoteListDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
             onClick={closeDrawer}
-            className="fixed inset-0 bg-[#16301B]/45 backdrop-blur-[3px] md:backdrop-blur-none md:bg-[#16301B]/55"
+            className="fixed inset-0 bg-[#16301B]/45 backdrop-blur-[3px] md:bg-[#16301B]/55"
             aria-hidden="true"
           />
 
@@ -66,26 +77,41 @@ export function QuoteListDrawer() {
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: -16, scale: 0.86 }
+                : isDesktop
+                  ? { opacity: 0, x: '-65vw', scale: 0.94 }
+                  : { opacity: 0, y: -16, scale: 0.86 }
             }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            animate={
+              isDesktop
+                ? { opacity: 1, x: 0, scale: 1 }
+                : { opacity: 1, y: 0, scale: 1 }
+            }
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : {
-                    opacity: 0,
-                    y: 28,
-                    scale: 0.94,
-                    transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
-                  }
+                : isDesktop
+                  ? {
+                      opacity: 0,
+                      x: '45vw',
+                      scale: 0.94,
+                      transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+                    }
+                  : {
+                      opacity: 0,
+                      y: 28,
+                      scale: 0.94,
+                      transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                    }
             }
             transition={
               prefersReducedMotion
                 ? { duration: 0.14 }
-                : { duration: 0.44, delay: 0.16, ease: [0.34, 1.25, 0.64, 1] }
+                : isDesktop
+                  ? { duration: 0.48, ease: [0.16, 1, 0.3, 1] }
+                  : { duration: 0.44, delay: 0.16, ease: [0.34, 1.25, 0.64, 1] }
             }
-            style={{ transformOrigin: 'top center' }}
-            className="fixed top-[5.25rem] inset-x-3 bottom-3 md:static md:inset-auto z-10 flex md:h-full md:w-full md:max-w-md flex-col rounded-3xl md:rounded-none border border-[#CBE5B0] md:border-y-0 md:border-l-0 md:border-r bg-white shadow-[0_24px_56px_rgba(22,48,27,0.22)] md:shadow-2xl overflow-hidden"
+            style={{ transformOrigin: isDesktop ? 'center center' : 'top center' }}
+            className="fixed top-[5.25rem] inset-x-3 bottom-3 md:static md:inset-auto z-10 flex md:h-auto md:max-h-[85vh] md:min-h-[420px] md:w-full md:max-w-lg flex-col rounded-3xl border border-[#CBE5B0] bg-white shadow-[0_24px_56px_rgba(22,48,27,0.22)] md:shadow-2xl overflow-hidden"
           >
             <div className="flex items-center justify-between border-b border-[#CBE5B0] px-5 py-4 md:px-6 md:py-5">
               <div className="flex items-center gap-2.5">
@@ -120,7 +146,7 @@ export function QuoteListDrawer() {
                   onClick={closeDrawer}
                   className="mt-6 rounded-full bg-[#457A4C] px-6 py-2.5 font-display text-sm font-bold text-white hover:bg-[#16301B]"
                 >
-                  Browse 18 Produce Items
+                  Browse {PRODUCE_ITEMS.length} Produce Items
                 </Link>
               </div>
             ) : (
