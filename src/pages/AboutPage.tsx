@@ -4,6 +4,7 @@ import {
   Clock,
   MessageCircle,
   Package,
+  Scale,
   ShieldCheck,
   Snowflake,
   ThermometerSnowflake,
@@ -102,47 +103,58 @@ export function AboutPage() {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="rounded-3xl border border-[#CBE5B0] bg-[#F6FBF0] p-4 sm:p-5 space-y-4">
-              <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="overflow-hidden rounded-2xl bg-[#FFF9E8] border border-[#F59E0B]/25 aspect-[4/3]">
-                  <img
-                    src="/assets/editorial/hero-fruits-calm.webp"
-                    alt="Graded fresh fruit selection"
-                    className="h-full w-full object-cover object-center"
-                  />
+            <div className="rounded-3xl border border-[#CBE5B0] bg-white p-6 sm:p-8 shadow-[0_18px_42px_rgba(22,48,27,0.08)] space-y-5">
+              <div className="flex items-start gap-4 rounded-2xl bg-[#F6FBF0] border border-[#CBE5B0] p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#457A4C] text-white">
+                  <ThermometerSnowflake className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="overflow-hidden rounded-2xl bg-[#EAF7EE] border border-[#059669]/20 aspect-[4/3]">
-                  <img
-                    src="/assets/editorial/hero-veg-fresh.webp"
-                    alt="Fresh hydrocooled vegetables"
-                    className="h-full w-full object-cover object-center"
-                  />
+                <div>
+                  <h2 className="font-display text-base font-extrabold text-[#16301B]">
+                    Calibrated Cold-Chain Storage
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3E5C44]">
+                    Three dedicated temperature bands (0–2 °C, 4–7 °C, and 10–14 °C) keep delicate greens, citrus, and tropicals at peak freshness.
+                  </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 divide-y divide-[#CBE5B0] rounded-2xl bg-white border border-[#CBE5B0] text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                <div className="px-4 py-3.5 sm:py-4">
-                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#16301B] tabular-nums">
+              <div className="flex items-start gap-4 rounded-2xl bg-[#F6FBF0] border border-[#CBE5B0] p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#64B37C] text-white">
+                  <Scale className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h2 className="font-display text-base font-extrabold text-[#16301B]">
+                    Manual Grade &amp; Weight Inspection
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3E5C44]">
+                    Every crate, carton, and egg tray is checked for uniform count, skin condition, and ripeness stage prior to bay dispatch.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 divide-y divide-[#CBE5B0] rounded-2xl bg-[#EEF7E1]/60 border border-[#CBE5B0] text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="px-4 py-3.5">
+                  <p className="font-display text-lg font-extrabold text-[#16301B] tabular-nums">
                     20+
                   </p>
                   <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
                     Active Lines
                   </p>
                 </div>
-                <div className="px-4 py-3.5 sm:py-4">
-                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#457A4C] tabular-nums">
+                <div className="px-4 py-3.5">
+                  <p className="font-display text-lg font-extrabold text-[#457A4C] tabular-nums">
                     4 Units
                   </p>
                   <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
                     kg · Crate · Carton · Pallet
                   </p>
                 </div>
-                <div className="px-4 py-3.5 sm:py-4">
-                  <p className="font-display text-lg sm:text-xl font-extrabold text-[#059669]">
+                <div className="px-4 py-3.5">
+                  <p className="font-display text-lg font-extrabold text-[#059669]">
                     Daily
                   </p>
                   <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
-                    Dock Dispatch
+                    Bay Dispatch
                   </p>
                 </div>
               </div>

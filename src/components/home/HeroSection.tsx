@@ -57,13 +57,13 @@ const HERO_CARDS: HeroCardData[] = [
   },
   {
     id: 'vegetables-collection',
-    image: '/assets/editorial/hero-veg-fresh.webp',
-    alt: 'Overhead culinary arrangement of fresh heirloom vegetables, broccoli, and greens',
-    pillTitle: 'Fresh Vegetables',
-    title: 'Fresh Field & Hydrocooled Vegetables',
-    subtitle: '9 Chilled & Bulk Lines',
+    image: '/assets/editorial/storefront-shop158.webp',
+    alt: 'Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai',
+    pillTitle: 'Shop 158 · Al Aweer',
+    title: 'Kanhaiya Nishad Wholesale Bay 158',
+    subtitle: 'Al Aweer Central Market · Dubai',
     summary:
-      'Hydrocooled broccoli crowns, conditioned Hass avocados, vine-ripened tomatoes, crisp Romaine hearts, tri-color bell peppers, and bulk root staples staged across calibrated cold zones.',
+      'Visit or order directly from Shop No. 158, Block No. 4 at Central Fruit & Vegetable Market, Al Aweer — staging hydrocooled greens, bulk root staples, fruits, and eggs daily.',
     highlights: [
       '0–2 °C leafy greens & brassicas; 4–7 °C conditioned vine & salad crops',
       'Packed in perforated crates, 20 kg bulk mesh sacks, or loose prep cartons',
