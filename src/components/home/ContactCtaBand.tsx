@@ -6,7 +6,7 @@ import {
   formatGeneralInquiryMessage,
 } from '../../config/business';
 import { useQuoteList } from '../../context/QuoteListContext';
-import { ScrollBlurSection } from '../motion/ScrollBlurSection';
+import { RevealItem, ScrollBlurSection } from '../motion/ScrollBlurSection';
 
 export function ContactCtaBand() {
   const { totalCount, openDrawer } = useQuoteList();
@@ -16,15 +16,17 @@ export function ContactCtaBand() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         {/* Left: Wide, Clean Open Typography + Dispatch & Market Info */}
         <div className="lg:col-span-7">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#16301B] leading-[1.08]">
-            Need today’s wholesale rate sheet?
-          </h2>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#3E5C44]">
-            Reach the {BUSINESS_CONFIG.legalName} dispatch desk directly on WhatsApp or review your assembled Quote List for a single consolidated trade quote.
-          </p>
+          <RevealItem delay={0}>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#16301B] leading-[1.08]">
+              Need today’s wholesale rate sheet?
+            </h2>
+            <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#3E5C44]">
+              Reach the {BUSINESS_CONFIG.legalName} dispatch desk directly on WhatsApp or review your assembled Quote List for a single consolidated trade quote.
+            </p>
+          </RevealItem>
 
           <dl className="mt-9 grid gap-5 sm:grid-cols-2">
-            <div className="flex items-start gap-3.5 rounded-2xl border border-[#CBE5B0] bg-white/90 p-5 shadow-xs">
+            <RevealItem delay={0.06} className="flex items-start gap-3.5 rounded-2xl border border-[#CBE5B0] bg-white/90 p-5 shadow-xs">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF7E1] text-[#457A4C]">
                 <Clock className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -36,32 +38,34 @@ export function ContactCtaBand() {
                   {BUSINESS_CONFIG.dispatchHours}
                 </dd>
               </div>
-            </div>
+            </RevealItem>
 
-            <a
-              href={BUSINESS_CONFIG.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-3.5 rounded-2xl border border-[#CBE5B0] bg-white/90 p-5 shadow-xs transition-colors hover:border-[#457A4C]/40"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3FAE9] text-[#16301B]">
-                <MapPin className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <dt className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#16301B]">
-                  <span>Market Bay</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#457A4C]" aria-hidden="true" />
-                </dt>
-                <dd className="mt-1 text-sm font-medium text-[#3E5C44] leading-snug group-hover:text-[#457A4C] transition-colors">
-                  {BUSINESS_CONFIG.marketAddress}
-                </dd>
-              </div>
-            </a>
+            <RevealItem delay={0.11}>
+              <a
+                href={BUSINESS_CONFIG.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full items-start gap-3.5 rounded-2xl border border-[#CBE5B0] bg-white/90 p-5 shadow-xs transition-colors hover:border-[#457A4C]/40"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3FAE9] text-[#16301B]">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <dt className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#16301B]">
+                    <span>Market Bay</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[#457A4C]" aria-hidden="true" />
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-[#3E5C44] leading-snug group-hover:text-[#457A4C] transition-colors">
+                    {BUSINESS_CONFIG.marketAddress}
+                  </dd>
+                </div>
+              </a>
+            </RevealItem>
           </dl>
         </div>
 
         {/* Right: Standalone Direct Wholesale Desk Card */}
-        <div className="lg:col-span-5">
+        <RevealItem delay={0.08} className="lg:col-span-5">
           <div className="rounded-3xl border border-[#CBE5B0] bg-white p-7 sm:p-8 shadow-[0_18px_40px_rgba(22,48,27,0.08)]">
             <p className="font-display text-xl font-extrabold text-[#16301B]">
               Direct Wholesale Desk
@@ -99,7 +103,7 @@ export function ContactCtaBand() {
               </Link>
             </div>
           </div>
-        </div>
+        </RevealItem>
       </div>
     </ScrollBlurSection>
   );

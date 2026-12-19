@@ -15,29 +15,26 @@ interface ProduceCardProps {
   onInspect: (item: ProduceItem, rect: OriginRect) => void;
 }
 
-const FULL_BLEED_IMAGES = new Set([
-  '/assets/produce/navel-orange.webp',
-  '/assets/produce/farm-fresh-eggs.webp',
-  '/assets/produce/green-apple.webp',
-  '/assets/produce/coconut-tender.webp',
-  '/assets/produce/lemon-lime.webp',
-  '/assets/produce/green-lime.webp',
-  '/assets/produce/grapefruit.webp',
-  '/assets/produce/watermelon.webp',
-  '/assets/produce/potato.webp',
-  '/assets/produce/mushrooms.webp',
-  '/assets/produce/ginger-garlic.webp',
-  '/assets/produce/cauliflower-cabbage.webp',
-  '/assets/produce/sweet-corn.webp',
-  '/assets/produce/papaya.webp',
-  '/assets/produce/cantaloupe-melon.webp',
-  '/assets/produce/fresh-herbs.webp',
-  '/assets/produce/beetroot-radish.webp',
-  '/assets/produce/dragon-fruit.webp',
-  '/assets/produce/figs.webp',
-  '/assets/produce/red-grapes.webp',
-  '/assets/produce/mandarin.webp',
-  '/assets/produce/cherry-tomato.webp',
+const CUTOUT_IMAGES = new Set([
+  '/assets/produce/red-gala-apple.webp',
+  '/assets/produce/hass-avocado.webp',
+  '/assets/produce/cavendish-banana.webp',
+  '/assets/produce/green-grapes.webp',
+  '/assets/produce/green-kiwi.webp',
+  '/assets/produce/valencia-orange.webp',
+  '/assets/produce/alphonso-mango.webp',
+  '/assets/produce/sweet-pineapple.webp',
+  '/assets/produce/ruby-pomegranate.webp',
+  '/assets/produce/fresh-strawberry.webp',
+  '/assets/produce/red-onion.webp',
+  '/assets/produce/fresh-carrot.webp',
+  '/assets/produce/hero-tri-peppers.webp',
+  '/assets/produce/bell-pepper.webp',
+  '/assets/produce/vine-tomato.webp',
+  '/assets/produce/dutch-cucumber.webp',
+  '/assets/produce/purple-eggplant.webp',
+  '/assets/produce/crisp-romaine.webp',
+  '/assets/produce/emerald-broccoli.webp',
 ]);
 
 export function ProduceCard({
@@ -51,7 +48,8 @@ export function ProduceCard({
   const inList = isInList(item.id);
   const isFruit = item.category === 'fruits';
   const isEgg = item.category === 'eggs';
-  const isFullBleed = FULL_BLEED_IMAGES.has(item.image);
+  const isFullBleed = !CUTOUT_IMAGES.has(item.image);
+  const variantCount = item.variantItems?.length ?? 0;
 
   const handleOpen = (event: MouseEvent<HTMLElement>) => {
     onInspect(item, rectFromEvent(event));
@@ -105,6 +103,11 @@ export function ProduceCard({
           >
             {isFruit ? 'Fruit' : isEgg ? 'Eggs' : 'Vegetable'}
           </span>
+          {variantCount > 1 && (
+            <span className="absolute right-3 top-3 rounded-full bg-white/92 px-2.5 py-0.5 text-[11px] font-bold text-[#16301B] shadow-xs backdrop-blur-sm">
+              {variantCount} variants
+            </span>
+          )}
         </div>
 
         <div className="mt-4 flex flex-1 flex-col">

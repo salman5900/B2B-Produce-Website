@@ -1,7 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Building2, ChefHat, ShoppingCart, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ScrollBlurSection } from '../motion/ScrollBlurSection';
+import { RevealItem, ScrollBlurSection } from '../motion/ScrollBlurSection';
 
 const FEATURE_SHOTS = [
   {
@@ -48,39 +47,36 @@ const SECTORS = [
 ];
 
 export function SectorsSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <ScrollBlurSection className="bg-gradient-to-b from-[#F6FBF0] via-[#FFFFFF] to-[#EEF7E1] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
+          <RevealItem delay={0} className="max-w-2xl">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B]">
               Built for Commercial Buyers
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#3E5C44]">
               From five-star hospitality kitchens to supermarket aisles, every order is packed for how you handle stock.
             </p>
-          </div>
+          </RevealItem>
 
-          <Link
-            to="/products"
-            className="inline-flex min-h-11 self-start md:self-auto items-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-5 py-2.5 font-display text-xs sm:text-sm font-bold text-[#16301B] transition-colors hover:bg-[#EEF7E1]"
-          >
-            <span>Explore Bulk Pack Formats</span>
-            <ArrowRight className="h-4 w-4 text-[#457A4C]" aria-hidden="true" />
-          </Link>
+          <RevealItem delay={0.05}>
+            <Link
+              to="/products"
+              className="inline-flex min-h-11 self-start md:self-auto items-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-5 py-2.5 font-display text-xs sm:text-sm font-bold text-[#16301B] transition-colors hover:bg-[#EEF7E1]"
+            >
+              <span>Explore Bulk Pack Formats</span>
+              <ArrowRight className="h-4 w-4 text-[#457A4C]" aria-hidden="true" />
+            </Link>
+          </RevealItem>
         </div>
 
         {/* 2-Column Landscape Facility Feature Photos */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {FEATURE_SHOTS.map((shot, idx) => (
-            <motion.div
+            <RevealItem
               key={shot.title}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some', margin: '0px 0px 80px 0px' }}
-              transition={{ duration: 0.38, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              delay={0.04 + idx * 0.06}
               className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[#16301B]/10 bg-[#EEF7E1] shadow-sm"
             >
               <img
@@ -102,17 +98,18 @@ export function SectorsSection() {
                   {shot.subtitle}
                 </p>
               </div>
-            </motion.div>
+            </RevealItem>
           ))}
         </div>
 
         {/* Clean 2x2 Buyer-Sector Text Grid (No Duplicated Thumbnails) */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-          {SECTORS.map((sector) => {
+          {SECTORS.map((sector, idx) => {
             const Icon = sector.icon;
             return (
-              <div
+              <RevealItem
                 key={sector.title}
+                delay={0.04 + idx * 0.05}
                 className="flex flex-col justify-between rounded-3xl border border-[#CBE5B0] bg-[#F6FBF0] p-6 transition-[background-color,border-color] duration-200 hover:border-[#457A4C]/35 hover:bg-white"
               >
                 <div className="flex items-start gap-4">
@@ -138,7 +135,7 @@ export function SectorsSection() {
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
-              </div>
+              </RevealItem>
             );
           })}
         </div>

@@ -1,6 +1,24 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, MessageCircle, Minus, Plus, Snowflake, Thermometer, X } from 'lucide-react';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  Minus,
+  Plus,
+  Snowflake,
+  Thermometer,
+  X,
+} from 'lucide-react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type TouchEvent,
+} from 'react';
 import {
   buildWhatsAppUrl,
   formatSingleItemInquiry,
@@ -25,6 +43,28 @@ export function rectFromEvent(event: MouseEvent<HTMLElement>): OriginRect {
   };
 }
 
+const CUTOUT_IMAGES = new Set([
+  '/assets/produce/red-gala-apple.webp',
+  '/assets/produce/hass-avocado.webp',
+  '/assets/produce/cavendish-banana.webp',
+  '/assets/produce/green-grapes.webp',
+  '/assets/produce/green-kiwi.webp',
+  '/assets/produce/valencia-orange.webp',
+  '/assets/produce/alphonso-mango.webp',
+  '/assets/produce/sweet-pineapple.webp',
+  '/assets/produce/ruby-pomegranate.webp',
+  '/assets/produce/fresh-strawberry.webp',
+  '/assets/produce/red-onion.webp',
+  '/assets/produce/fresh-carrot.webp',
+  '/assets/produce/hero-tri-peppers.webp',
+  '/assets/produce/bell-pepper.webp',
+  '/assets/produce/vine-tomato.webp',
+  '/assets/produce/dutch-cucumber.webp',
+  '/assets/produce/purple-eggplant.webp',
+  '/assets/produce/crisp-romaine.webp',
+  '/assets/produce/emerald-broccoli.webp',
+]);
+
 interface ProduceDetailModalProps {
   item: ProduceItem | null;
   originRect: OriginRect | null;
@@ -39,17 +79,53 @@ export function ProduceDetailModal({
   const prefersReducedMotion = useReducedMotion();
   const { addItem, isInList, openDrawer } = useQuoteList();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const [packUnit, setPackUnit] = useState<PackUnit>('Carton');
   const [quantity, setQuantity] = useState(15);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [variantIdx, setVariantIdx] = useState(0);
+  const [slideDir, setSlideDir] = useState(1);
+
+  const variants = useMemo(() => {
+    if (!item) return [];
+    if (item.variantItems && item.variantItems.length > 0) return item.variantItems;
+    return [];
+  }, [item]);
+
+  const hasVariants = variants.length > 1;
+  const activeVariant = hasVariants ? variants[variantIdx] ?? variants[0] : null;
+
+  const displayName = activeVariant?.name ?? item?.name ?? '';
+  const displayOrigin = activeVariant?.origin ?? item?.origin ?? '';
+  const displayGrade = activeVariant?.grade ?? item?.grade ?? '';
+  const displaySummary = activeVariant?.summary ?? item?.summary ?? '';
+  const displayImage = activeVariant?.image ?? item?.image ?? '';
+  const isFullBleed = !CUTOUT_IMAGES.has(displayImage);
 
   useEffect(() => {
     if (!item) return;
     setPackUnit(item.defaultPackUnit);
     setQuantity(item.moqNumeric);
     setAddedFeedback(false);
+    setVariantIdx(0);
+    setSlideDir(1);
   }, [item]);
+
+  const stepVariant = useCallback(
+    (dir: 1 | -1) => {
+      if (!hasVariants) return;
+      setSlideDir(dir);
+      setVariantIdx((prev) => (prev + dir + variants.length) % variants.length);
+    },
+    [hasVariants, variants.length],
+  );
+
+  const selectVariant = (idx: number) => {
+    if (idx === variantIdx) return;
+    setSlideDir(idx > variantIdx ? 1 : -1);
+    setVariantIdx(idx);
+  };
 
   useEffect(() => {
     if (!item) return;
@@ -65,6 +141,8 @@ export function ProduceDetailModal({
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      if (event.key === 'ArrowRight') stepVariant(1);
+      if (event.key === 'ArrowLeft') stepVariant(-1);
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -74,7 +152,21 @@ export function ProduceDetailModal({
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
     };
-  }, [item, onClose]);
+  }, [item, onClose, stepVariant]);
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (!hasVariants || touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const dx = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) > 45) {
+      stepVariant(dx < 0 ? 1 : -1);
+    }
+  };
 
   const originOffset = (() => {
     if (prefersReducedMotion || typeof window === 'undefined' || !originRect) {
@@ -91,16 +183,26 @@ export function ProduceDetailModal({
   const isFruit = item?.category === 'fruits';
   const isEgg = item?.category === 'eggs';
 
+  const inquiryItem: ProduceItem | null = item
+    ? {
+        ...item,
+        name: displayName,
+        origin: displayOrigin,
+        grade: displayGrade,
+        summary: displaySummary,
+        image: displayImage,
+      }
+    : null;
+
   return (
     <AnimatePresence>
-      {item && (
+      {item && inquiryItem && (
         <div
           className="fixed inset-0 z-50 flex items-start md:items-center justify-center pt-[5.25rem] pb-4 px-3.5 md:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={`${item.name} wholesale specifications`}
+          aria-label={`${displayName} wholesale specifications`}
         >
-          {/* Lightweight translucent scrim (no full-screen animated backdrop-blur) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -136,22 +238,24 @@ export function ProduceDetailModal({
               duration: prefersReducedMotion ? 0.14 : 0.24,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="no-scrollbar transform-gpu will-change-transform relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-xl border border-[#CBE5B0]"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="no-scrollbar transform-gpu relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto overflow-x-hidden rounded-3xl bg-white shadow-xl border border-[#CBE5B0]"
           >
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-[#EEF7E1] transition-colors cursor-pointer"
+              className="absolute right-4 top-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-[#EEF7E1] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
             <div className="grid md:grid-cols-12">
-              {/* Left Produce Stage */}
+              {/* Left Produce Stage (Swipeable & Arrow-Navigable when variants exist) */}
               <div
-                className={`md:col-span-5 flex flex-col items-center justify-center p-7 ${
+                className={`relative md:col-span-5 flex flex-col items-center justify-center p-6 sm:p-7 overflow-hidden ${
                   isFruit
                     ? 'bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A]'
                     : isEgg
@@ -159,210 +263,286 @@ export function ProduceDetailModal({
                       : 'bg-gradient-to-br from-[#ECFDF5] to-[#A7F3D0]'
                 }`}
               >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  decoding="async"
-                  className={
-                    item.image.includes('navel-orange') ||
-                    item.image.includes('farm-fresh-eggs') ||
-                    item.image.includes('green-apple') ||
-                    item.image.includes('coconut') ||
-                    item.image.includes('lemon-lime') ||
-                    item.image.includes('green-lime') ||
-                    item.image.includes('grapefruit') ||
-                    item.image.includes('watermelon') ||
-                    item.image.includes('potato') ||
-                    item.image.includes('mushrooms') ||
-                    item.image.includes('ginger-garlic') ||
-                    item.image.includes('cauliflower') ||
-                    item.image.includes('sweet-corn') ||
-                    item.image.includes('papaya') ||
-                    item.image.includes('cantaloupe') ||
-                    item.image.includes('fresh-herbs') ||
-                    item.image.includes('beetroot') ||
-                    item.image.includes('dragon-fruit') ||
-                    item.image.includes('figs') ||
-                    item.image.includes('red-grapes') ||
-                    item.image.includes('mandarin') ||
-                    item.image.includes('cherry-tomato')
-                      ? 'h-56 w-full rounded-2xl object-cover shadow-md'
-                      : 'max-h-56 w-auto object-contain'
-                  }
-                />
-                <span
-                  className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ${
-                    isFruit ? 'bg-[#D97706]' : isEgg ? 'bg-[#B45309]' : 'bg-[#059669]'
-                  }`}
-                >
-                  {isFruit ? 'Fresh Fruits' : isEgg ? 'Farm Fresh Eggs' : 'Fresh Vegetables'}
-                </span>
+                {hasVariants && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => stepVariant(-1)}
+                      aria-label="Previous variant"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-white cursor-pointer"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepVariant(1)}
+                      aria-label="Next variant"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-white cursor-pointer"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
+
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${item.id}-img-${variantIdx}`}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: slideDir * 44 }
+                    }
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: slideDir * -44 }
+                    }
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex w-full items-center justify-center"
+                  >
+                    <img
+                      src={displayImage}
+                      alt={displayName}
+                      decoding="async"
+                      className={
+                        isFullBleed
+                          ? 'h-56 w-full rounded-2xl object-cover shadow-md'
+                          : 'max-h-56 w-auto object-contain'
+                      }
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ${
+                      isFruit ? 'bg-[#D97706]' : isEgg ? 'bg-[#B45309]' : 'bg-[#059669]'
+                    }`}
+                  >
+                    {isFruit ? 'Fresh Fruits' : isEgg ? 'Farm Fresh Eggs' : 'Fresh Vegetables'}
+                  </span>
+                  {hasVariants && (
+                    <span className="inline-flex items-center rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[#16301B] tabular-nums shadow-xs">
+                      {variantIdx + 1} / {variants.length}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Right Wholesale Specs & Actions */}
-              <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5 overflow-hidden">
                 <div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16301B] pr-8">
-                    {item.name}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
-                    {item.summary}
-                  </p>
-
-                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#CBE5B0] py-4 text-xs sm:text-sm">
-                    <div>
-                      <dt className="font-medium text-[#3E5C44]">Origin</dt>
-                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.origin}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-[#3E5C44]">Commercial Grade</dt>
-                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.grade}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-[#3E5C44]">Seasonality</dt>
-                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.seasonality}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-[#3E5C44] inline-flex items-center gap-1">
-                        {item.storageTemp.includes('Ambient') ? (
-                          <Thermometer className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        Cold Storage
-                      </dt>
-                      <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.storageTemp}</dd>
-                    </div>
-                  </dl>
-
-                  {item.variations && item.variations.length > 0 && (
-                    <div className="mt-4">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
-                        Available Variations
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={`${item.id}-meta-${variantIdx}`}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, x: slideDir * 28 }
+                      }
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, x: slideDir * -28 }
+                      }
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#16301B] pr-10">
+                        {displayName}
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
+                        {displaySummary}
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {item.variations.map((variant) => (
-                          <span
-                            key={variant}
-                            className="rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-3 py-1 text-xs font-semibold text-[#16301B]"
+
+                      <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[#CBE5B0] py-4 text-xs sm:text-sm">
+                        <div>
+                          <dt className="font-medium text-[#3E5C44]">Origin</dt>
+                          <dd className="mt-0.5 font-semibold text-[#16301B]">
+                            {displayOrigin}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-medium text-[#3E5C44]">Commercial Grade</dt>
+                          <dd className="mt-0.5 font-semibold text-[#16301B]">
+                            {displayGrade}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-medium text-[#3E5C44]">Seasonality</dt>
+                          <dd className="mt-0.5 font-semibold text-[#16301B]">
+                            {item.seasonality}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-medium text-[#3E5C44] inline-flex items-center gap-1">
+                            {item.storageTemp.includes('Ambient') ? (
+                              <Thermometer className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : (
+                              <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                            )}
+                            Cold Storage
+                          </dt>
+                          <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">
+                            {item.storageTemp}
+                          </dd>
+                        </div>
+                      </dl>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {hasVariants && (
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
+                          Switch Variant ({variants.length})
+                        </p>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => stepVariant(-1)}
+                            aria-label="Previous variant"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#CBE5B0] bg-[#F6FBF0] text-[#16301B] hover:bg-[#DCEFC4] cursor-pointer"
                           >
-                            {variant}
-                          </span>
+                            <ChevronLeft className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => stepVariant(1)}
+                            aria-label="Next variant"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#CBE5B0] bg-[#F6FBF0] text-[#16301B] hover:bg-[#DCEFC4] cursor-pointer"
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
+                        {variants.map((variant, idx) => (
+                          <button
+                            key={`${variant.name}-${idx}`}
+                            type="button"
+                            onClick={() => selectVariant(idx)}
+                            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                              idx === variantIdx
+                                ? 'bg-[#16301B] text-white'
+                                : 'border border-[#CBE5B0] bg-[#F6FBF0] text-[#16301B] hover:bg-[#EEF7E1]'
+                            }`}
+                          >
+                            {variant.name}
+                          </button>
                         ))}
                       </div>
                     </div>
                   )}
 
                   {/* Pack Unit & Volume Selector */}
-                  <div className="mt-5 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
-                          Pack Unit
-                        </span>
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {PACK_UNITS.map((unit) => (
-                            <button
-                              key={unit}
-                              type="button"
-                              onClick={() => setPackUnit(unit)}
-                              className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                                packUnit === unit
-                                  ? 'bg-[#16301B] text-white'
-                                  : 'bg-[#F6FBF0] text-[#16301B] hover:bg-[#CBE5B0]'
-                              }`}
-                            >
-                              {unit}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
-                          Quantity
-                        </span>
-                        <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#CBE5B0] bg-[#F6FBF0]">
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
+                        Pack Unit
+                      </span>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {PACK_UNITS.map((unit) => (
                           <button
+                            key={unit}
                             type="button"
-                            aria-label="Decrease quantity"
-                            onClick={() => setQuantity((q) => Math.max(1, q - 5))}
-                            className="p-2 text-[#16301B] hover:bg-[#CBE5B0] rounded-l-lg cursor-pointer"
+                            onClick={() => setPackUnit(unit)}
+                            className={`min-h-9 rounded-full px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                              packUnit === unit
+                                ? 'bg-[#16301B] text-white'
+                                : 'bg-[#EEF7E1] text-[#16301B] hover:bg-[#CBE5B0]'
+                            }`}
                           >
-                            <Minus className="h-3.5 w-3.5" />
+                            {unit}
                           </button>
-                          <span className="min-w-12 px-2 text-center text-sm font-bold text-[#16301B] tabular-nums">
-                            {quantity}
-                          </span>
-                          <button
-                            type="button"
-                            aria-label="Increase quantity"
-                            onClick={() => setQuantity((q) => q + 5)}
-                            className="p-2 text-[#16301B] hover:bg-[#CBE5B0] rounded-r-lg cursor-pointer"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
+                        ))}
                       </div>
                     </div>
 
-                    <p className="text-xs font-medium text-[#3E5C44]">
-                      Daily Market Rate — Quoted live upon WhatsApp Inquiry
-                    </p>
+                    <div>
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
+                        Quantity
+                      </span>
+                      <div className="mt-2 inline-flex items-center rounded-full border border-[#CBE5B0] bg-[#F6FBF0] p-1">
+                        <button
+                          type="button"
+                          aria-label="Decrease quantity"
+                          onClick={() => setQuantity((q) => Math.max(1, q - 5))}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#16301B] hover:bg-white cursor-pointer"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="min-w-12 text-center text-sm font-bold text-[#16301B] tabular-nums">
+                          {quantity}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Increase quantity"
+                          onClick={() => setQuantity((q) => q + 5)}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#16301B] hover:bg-white cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Primary & Secondary Actions */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <a
-                    href={buildWhatsAppUrl(
-                      formatSingleItemInquiry(item, quantity, packUnit),
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-wipe-cobalt inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 font-display text-sm font-bold shadow-sm"
-                  >
-                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>WhatsApp Inquiry</span>
-                  </a>
+                {/* Pricing note + Dual Flow Actions */}
+                <div className="space-y-3 pt-1">
+                  <p className="text-xs font-medium text-[#3E5C44]">
+                    Daily Market Rate — Quoted live upon WhatsApp Inquiry
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href={buildWhatsAppUrl(
+                        formatSingleItemInquiry(inquiryItem, quantity, packUnit),
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-wipe-tangerine inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-sm font-bold shadow-sm"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>WhatsApp Inquiry</span>
+                    </a>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addItem(item, quantity, packUnit);
-                      setAddedFeedback(true);
-                    }}
-                    className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-3 font-display text-sm font-bold transition-colors cursor-pointer ${
-                      addedFeedback || isInList(item.id)
-                        ? 'border-[#10B981] bg-[#E7F7ED] text-[#146C34]'
-                        : 'border-[#CBE5B0] bg-[#F6FBF0] text-[#16301B] hover:bg-[#CBE5B0]'
-                    }`}
-                  >
-                    {(addedFeedback || isInList(item.id)) && (
-                      <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    )}
-                    <span>
-                      {addedFeedback
-                        ? 'Added to Quote'
-                        : isInList(item.id)
-                          ? 'Update Quote'
-                          : 'Add to Quote'}
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addItem(inquiryItem, quantity, packUnit);
+                        setAddedFeedback(true);
+                        window.setTimeout(() => setAddedFeedback(false), 1800);
+                      }}
+                      className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-5 py-3 font-display text-sm font-bold text-[#16301B] transition-colors hover:bg-[#CBE5B0] cursor-pointer"
+                    >
+                      {addedFeedback || isInList(item.id) ? (
+                        <>
+                          <Check className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+                          <span>{addedFeedback ? 'Added!' : 'Update Quote'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                          <span>Add to Quote</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {addedFeedback && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        openDrawer();
+                      }}
+                      className="w-full text-center text-xs font-bold text-[#457A4C] hover:text-[#16301B] underline underline-offset-4 cursor-pointer"
+                    >
+                      Open Quote List to review &amp; send consolidated inquiry
+                    </button>
+                  )}
                 </div>
-
-                {addedFeedback && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      openDrawer();
-                    }}
-                    className="self-end text-xs font-bold text-[#457A4C] underline underline-offset-4 hover:text-[#16301B] cursor-pointer"
-                  >
-                    Review Quote List & Send Consolidated Inquiry →
-                  </button>
-                )}
               </div>
             </div>
           </motion.div>

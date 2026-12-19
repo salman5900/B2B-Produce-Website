@@ -2,6 +2,14 @@ export type ProduceCategory = 'fruits' | 'vegetables' | 'eggs';
 
 export type PackUnit = 'kg' | 'Crate' | 'Carton' | 'Pallet';
 
+export interface ProduceVariant {
+  name: string;
+  origin?: string;
+  grade?: string;
+  summary?: string;
+  image?: string;
+}
+
 export interface ProduceItem {
   id: string;
   itemNumber?: string | null;
@@ -20,7 +28,7 @@ export interface ProduceItem {
   summary: string;
   image: string;
   featured: boolean;
-  variations?: string[];
+  variantItems?: ProduceVariant[];
 }
 
 export const PACK_UNITS: PackUnit[] = ['Carton', 'Crate', 'kg', 'Pallet'];
@@ -29,8 +37,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "fr-10",
     "itemNumber": "347-Q",
-    "slug": "navel-orange-size-80",
-    "name": "Navel Orange",
+    "slug": "oranges",
+    "name": "Oranges",
     "category": "fruits",
     "origin": "Egypt",
     "grade": "Class 2 · Size 80 Count",
@@ -44,17 +52,27 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Navel Orange supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/navel-orange.webp",
     "featured": true,
-    "variations": [
-      "15 kg Open-Top Carton",
-      "400-500 g",
-      "900-1000 g",
-      "1 kg"
+    "variantItems": [
+      {
+        "name": "Navel Orange",
+        "origin": "Egypt",
+        "grade": "Class 2 · Size 80 Count",
+        "summary": "Navel Orange supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/navel-orange.webp"
+      },
+      {
+        "name": "Orange Valencia",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Orange Valencia supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/valencia-orange.webp"
+      }
     ]
   },
   {
     "id": "eg-01",
     "itemNumber": "EGG-360",
-    "slug": "farm-fresh-eggs",
+    "slug": "farm-fresh-table-eggs",
     "name": "Farm Fresh Table Eggs",
     "category": "eggs",
     "origin": "UAE / Regional Certified Farms",
@@ -73,8 +91,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-002",
     "itemNumber": "407600",
-    "slug": "apple-green-400-500-g",
-    "name": "Apple Green",
+    "slug": "apples",
+    "name": "Apples",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -88,40 +106,77 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Apple Green supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/green-apple.webp",
     "featured": true,
-    "variations": [
-      "400-500 g",
-      "150 g (1 pc)",
-      "900-1000 g"
+    "variantItems": [
+      {
+        "name": "Apple Green",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Apple Green supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-apple.webp"
+      },
+      {
+        "name": "Apple Royal Gala",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Apple Royal Gala supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-gala-apple.webp"
+      },
+      {
+        "name": "Apple Red",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Apple Red 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-gala-apple.webp"
+      }
     ]
   },
   {
-    "id": "kn-005",
-    "itemNumber": "407013",
-    "slug": "apple-royal-gala-400-500-g",
-    "name": "Apple Royal Gala",
+    "id": "kn-pine-01",
+    "itemNumber": null,
+    "slug": "pineapples",
+    "name": "Pineapples",
     "category": "fruits",
-    "origin": "Al Aweer Wholesale",
+    "origin": "Philippines",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": 3.55,
-    "moq": "10 Packs",
+    "packSpec": "Standard Carton",
+    "unitPriceAed": null,
+    "moq": "10 Cartons",
     "moqNumeric": 10,
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
-    "summary": "Apple Royal Gala supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/red-gala-apple.webp",
+    "summary": "Sweet golden pineapples supplied fresh from Al Aweer Central Market in whole and peeled wholesale variations.",
+    "image": "/assets/produce/sweet-pineapple.webp",
     "featured": true,
-    "variations": [
-      "400-500 g",
-      "900-1000 g"
+    "variantItems": [
+      {
+        "name": "Pineapple Philippines",
+        "origin": "Philippines",
+        "grade": "Wholesale Grade A",
+        "summary": "Pineapple Philippines 1-1.25 kg (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-pineapple.webp"
+      },
+      {
+        "name": "Baby Pineapple",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Baby Pineapple 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-pineapple.webp"
+      },
+      {
+        "name": "Pineapple Baby Peeled",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Pineapple Baby Peeled 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-pineapple.webp"
+      }
     ]
   },
   {
     "id": "kn-045",
     "itemNumber": "10120373",
-    "slug": "coconut-tender-1-pc",
-    "name": "Coconut Tender",
+    "slug": "coconuts",
+    "name": "Coconuts",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -134,12 +189,35 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Coconut Tender 1 pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/coconut-tender.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Coconut Tender",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Coconut Tender 1 pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/coconut-tender.webp"
+      },
+      {
+        "name": "Coco Thump Tender Coconut",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Coco Thump Tender Coconut 1 pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/coconut-tender.webp"
+      },
+      {
+        "name": "Coconut Dry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Coconut Dry (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/coconut-tender.webp"
+      }
+    ]
   },
   {
     "id": "kn-064",
     "itemNumber": "10120223",
-    "slug": "figs-160-g",
+    "slug": "figs",
     "name": "Figs",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -158,8 +236,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-068",
     "itemNumber": "407080",
-    "slug": "fresh-selects-banana-rasakadali-400-500-g",
-    "name": "Fresh Selects Banana Rasakadali",
+    "slug": "bananas",
+    "name": "Bananas",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -172,12 +250,35 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Fresh Selects Banana Rasakadali 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/cavendish-banana.webp",
-    "featured": true
+    "featured": true,
+    "variantItems": [
+      {
+        "name": "Fresh Selects Banana Rasakadali",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Fresh Selects Banana Rasakadali 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cavendish-banana.webp"
+      },
+      {
+        "name": "Banana",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Banana 130-150 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cavendish-banana.webp"
+      },
+      {
+        "name": "Banana Green India",
+        "origin": "India",
+        "grade": "Wholesale Grade A",
+        "summary": "Banana Green India 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cavendish-banana.webp"
+      }
+    ]
   },
   {
     "id": "kn-077",
     "itemNumber": "407234",
-    "slug": "grapefruit-400-500-g",
+    "slug": "grapefruit",
     "name": "Grapefruit",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -196,8 +297,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-079",
     "itemNumber": "504755",
-    "slug": "grapes-red-seedless-400-g-to-500-g",
-    "name": "Grapes Red Seedless",
+    "slug": "grapes",
+    "name": "Grapes",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -210,12 +311,42 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Grapes Red Seedless 400 g to 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/red-grapes.webp",
-    "featured": true
+    "featured": true,
+    "variantItems": [
+      {
+        "name": "Grapes Red Seedless",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Grapes Red Seedless 400 g to 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-grapes.webp"
+      },
+      {
+        "name": "Grape Mount White Grapes Premium",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Grape Mount White Grapes Premium 250-350 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      },
+      {
+        "name": "Grapes Green Seedless",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Grapes Green Seedless 450g to 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      },
+      {
+        "name": "Grapes White Seedless",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Grapes White Seedless 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      }
+    ]
   },
   {
     "id": "kn-085",
     "itemNumber": "504759",
-    "slug": "kiwi-500-600-g",
+    "slug": "kiwi",
     "name": "Kiwi",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -230,16 +361,35 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Kiwi supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/green-kiwi.webp",
     "featured": true,
-    "variations": [
-      "500-600 g",
-      "1 kg"
+    "variantItems": [
+      {
+        "name": "Kiwi",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Kiwi supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-kiwi.webp"
+      },
+      {
+        "name": "Kiwi Golden",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Kiwi Golden 3 pcs supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-kiwi.webp"
+      },
+      {
+        "name": "Kiwi Zespri Sungold",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Kiwi Zespri Sungold 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-kiwi.webp"
+      }
     ]
   },
   {
     "id": "kn-091",
     "itemNumber": "10120247",
-    "slug": "lemon-200-g-250-g",
-    "name": "Lemon",
+    "slug": "lemons",
+    "name": "Lemons",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -252,18 +402,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Lemon supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/lemon-lime.webp",
-    "featured": true,
-    "variations": [
-      "200 g",
-      "500 g",
-      "Big · 400-600 g"
-    ]
+    "featured": true
   },
   {
     "id": "kn-095",
     "itemNumber": "18201",
-    "slug": "lime-green-200-250-g",
-    "name": "Lime Green",
+    "slug": "limes",
+    "name": "Limes",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -276,31 +421,28 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Lime Green 200-250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/green-lime.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-096",
-    "itemNumber": "407312",
-    "slug": "lime-india-220-g-250-g",
-    "name": "Lime India",
-    "category": "fruits",
-    "origin": "India",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "220 g",
-    "unitPriceAed": 1.65,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Lime India 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/green-lime.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Lime Green",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Lime Green 200-250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-lime.webp"
+      },
+      {
+        "name": "Lime India",
+        "origin": "India",
+        "grade": "Wholesale Grade A",
+        "summary": "Lime India 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-lime.webp"
+      }
+    ]
   },
   {
     "id": "kn-098",
     "itemNumber": "407996",
-    "slug": "mandarin-400-500-g",
+    "slug": "mandarin",
     "name": "Mandarin",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -314,18 +456,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Mandarin supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/mandarin.webp",
-    "featured": true,
-    "variations": [
-      "400 - 500 g",
-      "900 -1000 g",
-      "900-1100 g"
-    ]
+    "featured": true
   },
   {
     "id": "kn-104",
     "itemNumber": "2509045790009",
-    "slug": "mango-raw-for-cooking-400-600-g",
-    "name": "Mango Raw for Cooking",
+    "slug": "mangoes",
+    "name": "Mangoes",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -338,13 +475,43 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Mango Raw for Cooking 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/alphonso-mango.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Mango Raw for Cooking",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mango Raw for Cooking 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/alphonso-mango.webp"
+      },
+      {
+        "name": "Mango Baby",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mango Baby 250 g (2-3 pcs) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/alphonso-mango.webp"
+      },
+      {
+        "name": "Mango Fruit Cuts",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mango Fruit Cuts 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/alphonso-mango.webp"
+      },
+      {
+        "name": "Mango Palmer",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mango Palmer 400-600 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/alphonso-mango.webp"
+      }
+    ]
   },
   {
     "id": "kn-106",
     "itemNumber": "407488",
-    "slug": "melon-rock-cantaloupe-approx-900-1100-g-1-pc",
-    "name": "Melon Rock/Cantaloupe",
+    "slug": "melons",
+    "name": "Melons",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -357,55 +524,36 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Melon Rock/Cantaloupe Approx. 900-1100 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/cantaloupe-melon.webp",
-    "featured": true
-  },
-  {
-    "id": "kn-107",
-    "itemNumber": "407771",
-    "slug": "melon-sweet-700-1100-g-1-pc",
-    "name": "Melon Sweet",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "700-1100 g (1 pc)",
-    "unitPriceAed": 7.9,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Melon Sweet 700-1100 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cantaloupe-melon.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-121",
-    "itemNumber": "407390",
-    "slug": "orange-valencia-700-900-g",
-    "name": "Orange Valencia",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "700 - 900 g",
-    "unitPriceAed": 3.15,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Orange Valencia supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/valencia-orange.webp",
     "featured": true,
-    "variations": [
-      "700 - 900 g",
-      "2.8-3 kg"
+    "variantItems": [
+      {
+        "name": "Melon Rock/Cantaloupe",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Melon Rock/Cantaloupe Approx. 900-1100 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cantaloupe-melon.webp"
+      },
+      {
+        "name": "Melon Sweet",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Melon Sweet 700-1100 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cantaloupe-melon.webp"
+      },
+      {
+        "name": "Elite Rock Melon",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Elite Rock Melon 900 - 1500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cantaloupe-melon.webp"
+      }
     ]
   },
   {
     "id": "kn-134",
     "itemNumber": "504830",
-    "slug": "papaya-solo-500-700-g-1-pc",
-    "name": "Papaya Solo",
+    "slug": "papaya",
+    "name": "Papaya",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -423,8 +571,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-138",
     "itemNumber": "408586",
-    "slug": "pears-rosemary-vermont-beauty-400-500-g",
-    "name": "Pears Rosemary/Vermont Beauty",
+    "slug": "pears",
+    "name": "Pears",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -436,33 +584,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Pears Rosemary/Vermont Beauty 400 - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
+    "image": "/assets/produce/pears.webp",
     "featured": false
-  },
-  {
-    "id": "kn-141",
-    "itemNumber": "112234613",
-    "slug": "pineapple-philippines-1-1-25-kg-1-pc",
-    "name": "Pineapple Philippines",
-    "category": "fruits",
-    "origin": "Philippines",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "kg",
-    "packSpec": "1-1.25 kg (1 pc)",
-    "unitPriceAed": 19.7,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Pineapple Philippines 1-1.25 kg (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/sweet-pineapple.webp",
-    "featured": true
   },
   {
     "id": "kn-169",
     "itemNumber": "407435",
-    "slug": "plums-red-black-400-500-g",
-    "name": "Plums Red/Black",
+    "slug": "plums",
+    "name": "Plums",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -474,15 +603,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Plums Red/Black 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
+    "image": "/assets/produce/plums.webp",
     "featured": false
   },
   {
     "id": "kn-147",
     "itemNumber": "504810",
-    "slug": "potato-sweet-orange-800-1000-g",
-    "name": "Potato Sweet Orange",
-    "category": "fruits",
+    "slug": "sweet-potato",
+    "name": "Sweet Potato",
+    "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -493,15 +622,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Potato Sweet Orange 800-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/valencia-orange.webp",
+    "image": "/assets/produce/sweet-potato.webp",
     "featured": false
   },
   {
     "id": "kn-162",
     "itemNumber": "6291106180404",
-    "slug": "tomato-cherry-red-250-g",
-    "name": "Tomato Cherry Red",
-    "category": "fruits",
+    "slug": "cherry-tomatoes",
+    "name": "Cherry Tomatoes",
+    "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -513,12 +642,28 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Tomato Cherry Red 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/cherry-tomato.webp",
-    "featured": true
+    "featured": true,
+    "variantItems": [
+      {
+        "name": "Tomato Cherry Red",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Tomato Cherry Red 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cherry-tomato.webp"
+      },
+      {
+        "name": "Organic Cherry Tomato",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Cherry Tomato 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cherry-tomato.webp"
+      }
+    ]
   },
   {
     "id": "kn-166",
     "itemNumber": "10120313",
-    "slug": "watermelon-6-8-kg-x-1-pc",
+    "slug": "watermelon",
     "name": "Watermelon",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -537,8 +682,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-016",
     "itemNumber": "35122",
-    "slug": "basil-fresh-20-g",
-    "name": "Basil Fresh",
+    "slug": "fresh-basil",
+    "name": "Fresh Basil",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -556,8 +701,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-017",
     "itemNumber": "407090",
-    "slug": "beans-green-220-g-250-g",
-    "name": "Beans Green",
+    "slug": "green-beans",
+    "name": "Green Beans",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -569,14 +714,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Beans Green 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/green-beans.webp",
     "featured": false
   },
   {
     "id": "kn-018",
     "itemNumber": "2509026460006",
-    "slug": "beetroots-800-1000-g",
-    "name": "Beetroots",
+    "slug": "beetroot",
+    "name": "Beetroot",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -589,12 +734,35 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Beetroots 800 - 1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/beetroot-radish.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Beetroots",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Beetroots 800 - 1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/beetroot-radish.webp"
+      },
+      {
+        "name": "Beetroots Cooked",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Beetroots Cooked 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/beetroot-radish.webp"
+      },
+      {
+        "name": "Organic Beetroot",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Beetroot 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/beetroot-radish.webp"
+      }
+    ]
   },
   {
     "id": "kn-020",
     "itemNumber": "10120347",
-    "slug": "bitter-gourd-400-500-g",
+    "slug": "bitter-gourd",
     "name": "Bitter Gourd",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -607,13 +775,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Bitter Gourd 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/bitter-gourd.webp",
     "featured": false
   },
   {
     "id": "kn-022",
     "itemNumber": "6297001575567",
-    "slug": "broccoli-200-300-g",
+    "slug": "broccoli",
     "name": "Broccoli",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -628,16 +796,28 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Broccoli supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/emerald-broccoli.webp",
     "featured": true,
-    "variations": [
-      "200 - 300 g",
-      "400-500 g (1 pc)"
+    "variantItems": [
+      {
+        "name": "Broccoli",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Broccoli supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/emerald-broccoli.webp"
+      },
+      {
+        "name": "Tenderstem Broccoli/Broccolini",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Tenderstem Broccoli/Broccolini 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/emerald-broccoli.webp"
+      }
     ]
   },
   {
     "id": "kn-025",
     "itemNumber": "10120079",
-    "slug": "cabbage-round-1000-1500-g",
-    "name": "Cabbage Round",
+    "slug": "cabbage",
+    "name": "Cabbage",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -655,8 +835,8 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
   {
     "id": "kn-026",
     "itemNumber": "6291106184440",
-    "slug": "capsicum-green-400-500-g",
-    "name": "Capsicum Green",
+    "slug": "capsicum--bell-peppers",
+    "name": "Capsicum (Bell Peppers)",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -669,70 +849,57 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Capsicum Green 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/hero-tri-peppers.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-027",
-    "itemNumber": "10120081",
-    "slug": "capsicum-mix-400-500-g",
-    "name": "Capsicum Mix",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": 5.3,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Capsicum Mix 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/hero-tri-peppers.webp",
-    "featured": true
-  },
-  {
-    "id": "kn-029",
-    "itemNumber": "6291106184419",
-    "slug": "capsicum-red-400-500-g",
-    "name": "Capsicum Red",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": 4.7,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Capsicum Red 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/hero-tri-peppers.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-030",
-    "itemNumber": "6291106184426",
-    "slug": "capsicum-yellow-400-500-g",
-    "name": "Capsicum Yellow",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": 5.9,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Capsicum Yellow 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/hero-tri-peppers.webp",
-    "featured": false
+    "featured": true,
+    "variantItems": [
+      {
+        "name": "Capsicum Green",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Capsicum Green 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/hero-tri-peppers.webp"
+      },
+      {
+        "name": "Capsicum Mix",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Capsicum Mix 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/hero-tri-peppers.webp"
+      },
+      {
+        "name": "Capsicum Red",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Capsicum Red 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/hero-tri-peppers.webp"
+      },
+      {
+        "name": "Capsicum Yellow",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Capsicum Yellow 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/hero-tri-peppers.webp"
+      },
+      {
+        "name": "Capsicum Peppers Mix Colour",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Capsicum Peppers Mix Colour 400 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/hero-tri-peppers.webp"
+      },
+      {
+        "name": "Organic Capsicum Green",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Capsicum Green 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/hero-tri-peppers.webp"
+      }
+    ]
   },
   {
     "id": "kn-031",
     "itemNumber": "2509077900079",
-    "slug": "carrot-australia-400-500-g",
-    "name": "Carrot Australia",
+    "slug": "carrots",
+    "name": "Carrots",
     "category": "vegetables",
     "origin": "Australia",
     "grade": "Wholesale Grade A",
@@ -746,15 +913,41 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Carrot Australia supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/fresh-carrot.webp",
     "featured": true,
-    "variations": [
-      "400 - 500 g",
-      "900 - 1000 g"
+    "variantItems": [
+      {
+        "name": "Carrot Australia",
+        "origin": "Australia",
+        "grade": "Wholesale Grade A",
+        "summary": "Carrot Australia supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-carrot.webp"
+      },
+      {
+        "name": "Baby Carrots Peeled",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Baby Carrots Peeled 340 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-carrot.webp"
+      },
+      {
+        "name": "Carrot China",
+        "origin": "China",
+        "grade": "Wholesale Grade A",
+        "summary": "Carrot China 400 - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-carrot.webp"
+      },
+      {
+        "name": "Carrots",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Carrots 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-carrot.webp"
+      }
     ]
   },
   {
     "id": "kn-035",
     "itemNumber": "407135",
-    "slug": "cauliflower-400-600-g",
+    "slug": "cauliflower",
     "name": "Cauliflower",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -767,13 +960,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Cauliflower 400 - 600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cauliflower-cabbage.webp",
+    "image": "/assets/produce/cauliflower.webp",
     "featured": false
   },
   {
     "id": "kn-036",
     "itemNumber": "504735",
-    "slug": "celery-400-500-g",
+    "slug": "celery",
     "name": "Celery",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -786,14 +979,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Celery 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/crisp-romaine.webp",
+    "image": "/assets/produce/celery.webp",
     "featured": false
   },
   {
     "id": "kn-039",
     "itemNumber": "504741",
-    "slug": "chilli-green-100-g",
-    "name": "Chilli Green",
+    "slug": "chillies",
+    "name": "Chillies",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -805,18 +998,37 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Chilli Green supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/bell-pepper.webp",
+    "image": "/assets/produce/green-chilli.webp",
     "featured": false,
-    "variations": [
-      "100 g",
-      "200 g"
+    "variantItems": [
+      {
+        "name": "Chilli Green",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Chilli Green supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-chilli.webp"
+      },
+      {
+        "name": "Chilli Red Baby",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Chilli Red Baby 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/bell-pepper.webp"
+      },
+      {
+        "name": "Organic Green Chilli",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Green Chilli 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-chilli.webp"
+      }
     ]
   },
   {
     "id": "kn-046",
     "itemNumber": "6294013904750",
-    "slug": "cucumber-400-500-g",
-    "name": "Cucumber",
+    "slug": "cucumbers",
+    "name": "Cucumbers",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -830,34 +1042,34 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Cucumber supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/dutch-cucumber.webp",
     "featured": true,
-    "variations": [
-      "400-500 g",
-      "900 -1000 g"
+    "variantItems": [
+      {
+        "name": "Cucumber",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Cucumber supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/dutch-cucumber.webp"
+      },
+      {
+        "name": "Cucumber Snack",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Cucumber Snack 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/dutch-cucumber.webp"
+      },
+      {
+        "name": "Organic Cucumber",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Cucumber supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/dutch-cucumber.webp"
+      }
     ]
-  },
-  {
-    "id": "kn-048",
-    "itemNumber": "6294013904781",
-    "slug": "cucumber-snack-250-g",
-    "name": "Cucumber Snack",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": 3.7,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Cucumber Snack 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
   },
   {
     "id": "kn-049",
     "itemNumber": "10120094",
-    "slug": "curry-leaves-50-g",
+    "slug": "curry-leaves",
     "name": "Curry Leaves",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -870,13 +1082,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Curry Leaves 50 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-herbs.webp",
+    "image": "/assets/produce/curry-leaves.webp",
     "featured": false
   },
   {
     "id": "kn-056",
     "itemNumber": "10120452",
-    "slug": "drumstick-250-g",
+    "slug": "drumstick",
     "name": "Drumstick",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -889,13 +1101,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Drumstick 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/drumstick-veg.webp",
     "featured": false
   },
   {
     "id": "kn-057",
     "itemNumber": "6291106181166",
-    "slug": "eggplant-400-500-g",
+    "slug": "eggplant",
     "name": "Eggplant",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -909,13 +1121,43 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Eggplant 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/purple-eggplant.webp",
-    "featured": true
+    "featured": true,
+    "variantItems": [
+      {
+        "name": "Eggplant",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Eggplant 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/purple-eggplant.webp"
+      },
+      {
+        "name": "Aranya Farms Organic Eggplant Big",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Aranya Farms Organic Eggplant Big 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/purple-eggplant.webp"
+      },
+      {
+        "name": "Eggplant Round Big",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Eggplant Round Big 450 - 550 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/purple-eggplant.webp"
+      },
+      {
+        "name": "Organic Eggplant Small",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Eggplant Small 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/purple-eggplant.webp"
+      }
+    ]
   },
   {
     "id": "kn-071",
     "itemNumber": "504749",
-    "slug": "garlic-china-200-g-250-g",
-    "name": "Garlic China",
+    "slug": "garlic",
+    "name": "Garlic",
     "category": "vegetables",
     "origin": "China",
     "grade": "Wholesale Grade A",
@@ -927,14 +1169,37 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Garlic China 200 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ginger-garlic.webp",
-    "featured": false
+    "image": "/assets/produce/garlic.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Garlic China",
+        "origin": "China",
+        "grade": "Wholesale Grade A",
+        "summary": "Garlic China 200 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/garlic.webp"
+      },
+      {
+        "name": "Garlic",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Garlic 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/garlic.webp"
+      },
+      {
+        "name": "Garlic India",
+        "origin": "India",
+        "grade": "Wholesale Grade A",
+        "summary": "Garlic India 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/garlic.webp"
+      }
+    ]
   },
   {
     "id": "kn-073",
     "itemNumber": "407222",
-    "slug": "ginger-china-220-g-250-g",
-    "name": "Ginger China",
+    "slug": "ginger",
+    "name": "Ginger",
     "category": "vegetables",
     "origin": "China",
     "grade": "Wholesale Grade A",
@@ -947,32 +1212,29 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Ginger China 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/ginger-garlic.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-074",
-    "itemNumber": "10120451",
-    "slug": "ginger-india-220-g-250-g",
-    "name": "Ginger india",
-    "category": "vegetables",
-    "origin": "India",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "220 g",
-    "unitPriceAed": 3.55,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Ginger india 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ginger-garlic.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Ginger China",
+        "origin": "China",
+        "grade": "Wholesale Grade A",
+        "summary": "Ginger China 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/ginger-garlic.webp"
+      },
+      {
+        "name": "Ginger india",
+        "origin": "India",
+        "grade": "Wholesale Grade A",
+        "summary": "Ginger india 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/ginger-garlic.webp"
+      }
+    ]
   },
   {
     "id": "kn-082",
     "itemNumber": "Rep12345679",
-    "slug": "iceberg-lettuce-350-500-g",
-    "name": "Iceberg Lettuce",
+    "slug": "lettuce",
+    "name": "Lettuce",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -985,13 +1247,29 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Iceberg Lettuce 350-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/crisp-romaine.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Iceberg Lettuce",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Iceberg Lettuce 350-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/crisp-romaine.webp"
+      },
+      {
+        "name": "Lettuce Romaine",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Lettuce Romaine 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/crisp-romaine.webp"
+      }
+    ]
   },
   {
     "id": "kn-088",
     "itemNumber": "407649",
-    "slug": "koosa-baby-marrow-400-g-500-g",
-    "name": "Koosa Baby Marrow",
+    "slug": "baby-marrow--koosa",
+    "name": "Baby Marrow (Koosa)",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1003,33 +1281,30 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Koosa Baby Marrow 400 g - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-094",
-    "itemNumber": "Rep12345678",
-    "slug": "lettuce-romaine-400-500-g",
-    "name": "Lettuce Romaine",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": 1.75,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Lettuce Romaine 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/crisp-romaine.webp",
-    "featured": false
+    "image": "/assets/produce/baby-marrow.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Koosa Baby Marrow",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Koosa Baby Marrow 400 g - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/baby-marrow.webp"
+      },
+      {
+        "name": "Aranya Farms Marrow Koosa",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Aranya Farms Marrow Koosa 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/baby-marrow.webp"
+      }
+    ]
   },
   {
     "id": "kn-109",
     "itemNumber": "725765459961",
-    "slug": "mushroom-enoki-100-g",
-    "name": "Mushroom Enoki",
+    "slug": "mushrooms",
+    "name": "Mushrooms",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1042,31 +1317,42 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Mushroom Enoki - 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/mushrooms.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-111",
-    "itemNumber": "725765459978",
-    "slug": "mushroom-white-shimeji-150-g",
-    "name": "Mushroom White Shimeji",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "150 g",
-    "unitPriceAed": 6.25,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Mushroom White Shimeji - 150 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/mushrooms.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Mushroom Enoki",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mushroom Enoki - 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/mushrooms.webp"
+      },
+      {
+        "name": "Mushroom White Shimeji",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mushroom White Shimeji - 150 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      },
+      {
+        "name": "Mushroom Button White",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mushroom Button White 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      },
+      {
+        "name": "Mushroom Oyster",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Mushroom Oyster 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/mushrooms.webp"
+      }
+    ]
   },
   {
     "id": "kn-112",
     "itemNumber": "408293",
-    "slug": "okra-250-g",
+    "slug": "okra",
     "name": "Okra",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -1079,18 +1365,30 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Okra supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/okra.webp",
     "featured": false,
-    "variations": [
-      "250 g",
-      "400 g"
+    "variantItems": [
+      {
+        "name": "Okra",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Okra supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/okra.webp"
+      },
+      {
+        "name": "Organic Okra",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Okra 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/okra.webp"
+      }
     ]
   },
   {
     "id": "kn-114",
     "itemNumber": "407374",
-    "slug": "onion-brown-yellow-900-1100-g",
-    "name": "Onion Brown/Yellow",
+    "slug": "onions",
+    "name": "Onions",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1103,70 +1401,43 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Onion Brown/Yellow 900-1100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/red-onion.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-115",
-    "itemNumber": "407377",
-    "slug": "onion-red-900-1000-g",
-    "name": "Onion Red",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "900-1000 g",
-    "unitPriceAed": 5.4,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Onion Red 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/red-onion.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-116",
-    "itemNumber": "10120133",
-    "slug": "onion-shallot-180-g-200-g",
-    "name": "Onion Shallot",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "180 g",
-    "unitPriceAed": 2.95,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Onion Shallot 180 g - 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/red-onion.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-117",
-    "itemNumber": "10120440",
-    "slug": "onion-white-800-1000-g",
-    "name": "Onion White",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "800 - 1000 g",
-    "unitPriceAed": 10.0,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Onion White 800 - 1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/red-onion.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Onion Brown/Yellow",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Onion Brown/Yellow 900-1100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-onion.webp"
+      },
+      {
+        "name": "Onion Red",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Onion Red 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-onion.webp"
+      },
+      {
+        "name": "Onion Shallot",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Onion Shallot 180 g - 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-onion.webp"
+      },
+      {
+        "name": "Onion White",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Onion White 800 - 1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      }
+    ]
   },
   {
     "id": "kn-143",
     "itemNumber": "2509043450004",
-    "slug": "potato-900-1000-g",
-    "name": "Potato",
+    "slug": "potatoes",
+    "name": "Potatoes",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1179,51 +1450,43 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Potato 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/potato.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-144",
-    "itemNumber": "407787",
-    "slug": "potato-baby-220-g-250-g",
-    "name": "Potato Baby",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "220 g",
-    "unitPriceAed": 2.65,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Potato Baby 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/potato.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-146",
-    "itemNumber": "39114",
-    "slug": "potato-spunta-800-1000-g",
-    "name": "Potato Spunta",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "800-1000 g",
-    "unitPriceAed": 4.85,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Potato Spunta 800-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/potato.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Potato",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Potato 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/potato.webp"
+      },
+      {
+        "name": "Potato Baby",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Potato Baby 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/potato.webp"
+      },
+      {
+        "name": "Potato Spunta",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Potato Spunta 800-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/potato.webp"
+      },
+      {
+        "name": "Potato Idaho/Russet",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Potato Idaho/Russet 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/potato.webp"
+      }
+    ]
   },
   {
     "id": "kn-148",
     "itemNumber": "407616",
-    "slug": "radish-white-400-500-g",
-    "name": "Radish White",
+    "slug": "radish",
+    "name": "Radish",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1235,33 +1498,37 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Radish White 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/beetroot-radish.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-151",
-    "itemNumber": "14100722",
-    "slug": "red-radish-300-g",
-    "name": "Red Radish",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "300 g",
-    "unitPriceAed": 12.75,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Red Radish 300 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/beetroot-radish.webp",
-    "featured": false
+    "image": "/assets/produce/red-radish.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Radish White",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Radish White 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/green-grapes.webp"
+      },
+      {
+        "name": "Red Radish",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Red Radish 300 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-radish.webp"
+      },
+      {
+        "name": "Organic Radish Red",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Radish Red 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/red-radish.webp"
+      }
+    ]
   },
   {
     "id": "kn-152",
     "itemNumber": "6297001575222",
-    "slug": "rosemary-30-g",
-    "name": "Rosemary",
+    "slug": "fresh-rosemary",
+    "name": "Fresh Rosemary",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1273,13 +1540,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Rosemary 30 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-herbs.webp",
+    "image": "/assets/produce/rosemary.webp",
     "featured": false
   },
   {
     "id": "kn-156",
     "itemNumber": "9334484000005",
-    "slug": "sweet-corn-400-g-500-g",
+    "slug": "sweet-corn",
     "name": "Sweet Corn",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -1293,51 +1560,43 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "2–6 °C",
     "summary": "Sweet Corn 400 g - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/sweet-corn.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-157",
-    "itemNumber": "14100882",
-    "slug": "sweet-yellow-corn-2-pcs-700-g",
-    "name": "Sweet Yellow Corn",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "2 pc",
-    "unitPriceAed": 4.15,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Sweet Yellow Corn (2 pcs) 700 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/sweet-corn.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-159",
-    "itemNumber": "10120183",
-    "slug": "tenderstem-broccoli-broccolini-200-g",
-    "name": "Tenderstem Broccoli/Broccolini",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "200 g",
-    "unitPriceAed": 13.6,
-    "moq": "10 Packs",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Tenderstem Broccoli/Broccolini 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/emerald-broccoli.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Sweet Corn",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Sweet Corn 400 g - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-corn.webp"
+      },
+      {
+        "name": "Sweet Yellow Corn",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Sweet Yellow Corn (2 pcs) 700 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-corn.webp"
+      },
+      {
+        "name": "Baby Corn",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Baby Corn 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-corn.webp"
+      },
+      {
+        "name": "Organic Sweet Corn",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Sweet Corn 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/sweet-corn.webp"
+      }
+    ]
   },
   {
     "id": "kn-163",
     "itemNumber": "6291106184037",
-    "slug": "tomato-round-400-g-500-g",
-    "name": "Tomato Round",
+    "slug": "tomatoes",
+    "name": "Tomatoes",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1351,15 +1610,48 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "summary": "Tomato Round supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/vine-tomato.webp",
     "featured": false,
-    "variations": [
-      "400 g",
-      "900-1000 g"
+    "variantItems": [
+      {
+        "name": "Tomato Round",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Tomato Round supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/vine-tomato.webp"
+      },
+      {
+        "name": "Elite Tomato Bunch",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Elite Tomato Bunch 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/vine-tomato.webp"
+      },
+      {
+        "name": "Organic Tomato",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Organic Tomato 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/vine-tomato.webp"
+      },
+      {
+        "name": "Tomato",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Tomato 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/vine-tomato.webp"
+      },
+      {
+        "name": "Tomato Vine Bunch",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Tomato Vine Bunch 450 - 550 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/vine-tomato.webp"
+      }
     ]
   },
   {
     "id": "kn-167",
     "itemNumber": "745178413725",
-    "slug": "wild-rocket-100-g",
+    "slug": "wild-rocket",
     "name": "Wild Rocket",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -1372,14 +1664,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Wild Rocket - 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/crisp-romaine.webp",
+    "image": "/assets/produce/wild-rocket.webp",
     "featured": false
   },
   {
     "id": "kn-168",
     "itemNumber": "6291106181272",
-    "slug": "zucchini-green-400-500-g",
-    "name": "Zucchini Green",
+    "slug": "zucchini",
+    "name": "Zucchini",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1391,89 +1683,29 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Zucchini Green 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-004",
-    "itemNumber": "10120379",
-    "slug": "apple-red-900-1000-g",
-    "name": "Apple Red",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "900-1000 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Apple Red 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/red-gala-apple.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-013",
-    "itemNumber": "6297698920886",
-    "slug": "baby-pineapple-400-600-g",
-    "name": "Baby Pineapple",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-600 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Baby Pineapple 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/sweet-pineapple.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-014",
-    "itemNumber": "10120068",
-    "slug": "banana-130-150-g-1-pc",
-    "name": "Banana",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "130-150 g (1 pc)",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Banana 130-150 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cavendish-banana.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-178",
-    "itemNumber": "10120397",
-    "slug": "banana-green-india-400-500-g",
-    "name": "Banana Green India",
-    "category": "fruits",
-    "origin": "India",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Banana Green India 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cavendish-banana.webp",
-    "featured": false
+    "image": "/assets/produce/zucchini.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Zucchini Green",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Zucchini Green 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/zucchini.webp"
+      },
+      {
+        "name": "Elite Zucchini Yellow",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Elite Zucchini Yellow 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/zucchini.webp"
+      }
+    ]
   },
   {
     "id": "kn-021",
     "itemNumber": "6291106183894",
-    "slug": "blackberry-125-g",
+    "slug": "blackberry",
     "name": "Blackberry",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -1486,14 +1718,30 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Blackberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "image": "/assets/produce/blackberry.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Blackberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Blackberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/blackberry.webp"
+      },
+      {
+        "name": "Driscoll's Blackberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Driscoll's Blackberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/blackberry.webp"
+      }
+    ]
   },
   {
     "id": "kn-037",
     "itemNumber": "2016790000000",
-    "slug": "cherry-250-g",
-    "name": "Cherry",
+    "slug": "cherries",
+    "name": "Cherries",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1505,13 +1753,36 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Cherry 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "image": "/assets/produce/cherries.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Cherry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Cherry 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cherries.webp"
+      },
+      {
+        "name": "Elite Cherry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Elite Cherry 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cherries.webp"
+      },
+      {
+        "name": "Fresh Routes Cherry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Fresh Routes Cherry 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/cherries.webp"
+      }
+    ]
   },
   {
     "id": "kn-179",
     "itemNumber": "10120213",
-    "slug": "custard-apple-400-600-g",
+    "slug": "custard-apple",
     "name": "Custard Apple",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -1524,13 +1795,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Custard Apple 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/red-gala-apple.webp",
+    "image": "/assets/produce/custard-apple.webp",
     "featured": false
   },
   {
     "id": "kn-050",
     "itemNumber": "504745",
-    "slug": "dragon-fruit-300-450-g-1-pc",
+    "slug": "dragon-fruit",
     "name": "Dragon Fruit",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -1544,51 +1815,29 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Dragon Fruit 300-450 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/dragon-fruit.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-051",
-    "itemNumber": "504747",
-    "slug": "dragon-fruit-yellow-1-pc",
-    "name": "Dragon Fruit Yellow",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "1 Pc",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Dragon Fruit Yellow 1 Pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dragon-fruit.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-052",
-    "itemNumber": "8717496040183",
-    "slug": "driscoll-s-blackberry-125-g",
-    "name": "Driscoll's Blackberry",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "125 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Driscoll's Blackberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Dragon Fruit",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Dragon Fruit 300-450 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/dragon-fruit.webp"
+      },
+      {
+        "name": "Dragon Fruit Yellow",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Dragon Fruit Yellow 1 Pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/dragon-fruit.webp"
+      }
+    ]
   },
   {
     "id": "kn-053",
     "itemNumber": "715756300075",
-    "slug": "driscoll-s-blueberry-125-g",
-    "name": "Driscoll's Blueberry",
+    "slug": "blueberries",
+    "name": "Blueberries",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1600,14 +1849,30 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Driscoll's Blueberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "image": "/assets/produce/blueberries.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Driscoll's Blueberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Driscoll's Blueberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/blueberries.webp"
+      },
+      {
+        "name": "Elite Blueberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Elite Blueberry 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/blueberries.webp"
+      }
+    ]
   },
   {
     "id": "kn-054",
     "itemNumber": "8717496040084",
-    "slug": "driscoll-s-raspberry-125-g",
-    "name": "Driscoll's Raspberry",
+    "slug": "raspberry",
+    "name": "Raspberry",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1619,14 +1884,30 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Driscoll's Raspberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "image": "/assets/produce/raspberry.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Driscoll's Raspberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Driscoll's Raspberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/raspberry.webp"
+      },
+      {
+        "name": "Raspberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Raspberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/raspberry.webp"
+      }
+    ]
   },
   {
     "id": "kn-055",
     "itemNumber": "715756200092",
-    "slug": "driscoll-s-strawberry-250-g",
-    "name": "Driscoll's Strawberry",
+    "slug": "strawberries",
+    "name": "Strawberries",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1639,89 +1920,36 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "storageTemp": "4–8 °C",
     "summary": "Driscoll's Strawberry 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
     "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-059",
-    "itemNumber": "6291106183023",
-    "slug": "elite-blueberry-500-g",
-    "name": "Elite Blueberry",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Elite Blueberry 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-060",
-    "itemNumber": "6291106184501",
-    "slug": "elite-cherry-500-g",
-    "name": "Elite Cherry",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Elite Cherry 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-061",
-    "itemNumber": "5756918902121",
-    "slug": "elite-rock-melon-900-1500-g",
-    "name": "Elite Rock Melon",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "900 - 1500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Elite Rock Melon 900 - 1500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cantaloupe-melon.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-065",
-    "itemNumber": "CH238JR6",
-    "slug": "fresh-routes-cherry-250-g",
-    "name": "Fresh Routes Cherry",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Fresh Routes Cherry 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Driscoll's Strawberry",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Driscoll's Strawberry 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-strawberry.webp"
+      },
+      {
+        "name": "Strawberries South African",
+        "origin": "South Africa",
+        "grade": "Wholesale Grade A",
+        "summary": "Strawberries South African 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-strawberry.webp"
+      },
+      {
+        "name": "Strawberry Imported",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Strawberry Imported 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/fresh-strawberry.webp"
+      }
+    ]
   },
   {
     "id": "kn-066",
     "itemNumber": "N123458",
-    "slug": "fresh-routes-nectarine-500-g",
-    "name": "Fresh Routes Nectarine",
+    "slug": "peaches---nectarines",
+    "name": "Peaches & Nectarines",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1733,32 +1961,36 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Fresh Routes Nectarine 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-067",
-    "itemNumber": "P123449",
-    "slug": "fresh-routes-peaches-500-g",
-    "name": "Fresh Routes Peaches",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Fresh Routes Peaches 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
+    "image": "/assets/produce/peaches.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Fresh Routes Nectarine",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Fresh Routes Nectarine 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/peaches.webp"
+      },
+      {
+        "name": "Fresh Routes Peaches",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Fresh Routes Peaches 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/peaches.webp"
+      },
+      {
+        "name": "Peach Nectarine",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Peach Nectarine 650 - 750 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/peaches.webp"
+      }
+    ]
   },
   {
     "id": "kn-069",
     "itemNumber": "2509290820001",
-    "slug": "fresh-yellow-dates-250-g",
+    "slug": "fresh-yellow-dates",
     "name": "Fresh Yellow Dates",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -1771,14 +2003,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Fresh Yellow Dates 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ruby-pomegranate.webp",
+    "image": "/assets/produce/yellow-dates.webp",
     "featured": false
   },
   {
     "id": "kn-075",
     "itemNumber": "10120233",
-    "slug": "granadillas-100-150-g-1-pc",
-    "name": "Granadillas",
+    "slug": "granadilla",
+    "name": "Granadilla",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -1790,70 +2022,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Granadillas 100-150 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ruby-pomegranate.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-076",
-    "itemNumber": "8765grapes01",
-    "slug": "grape-mount-white-grapes-premium-250-350-g",
-    "name": "Grape Mount White Grapes Premium",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250-350 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Grape Mount White Grapes Premium 250-350 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/green-grapes.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-078",
-    "itemNumber": "407652",
-    "slug": "grapes-green-seedless-450g-to-500-g",
-    "name": "Grapes Green Seedless",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "450g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Grapes Green Seedless 450g to 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/green-grapes.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-080",
-    "itemNumber": "ELMB2B47529",
-    "slug": "grapes-white-seedless-500-g",
-    "name": "Grapes White Seedless",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Grapes White Seedless 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/green-grapes.webp",
+    "image": "/assets/produce/granadilla.webp",
     "featured": false
   },
   {
     "id": "kn-081",
     "itemNumber": "407249",
-    "slug": "guava-800-g",
+    "slug": "guava",
     "name": "Guava",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -1866,127 +2041,29 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Guava 800 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ruby-pomegranate.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-177",
-    "itemNumber": "407964",
-    "slug": "guava-india-400-500-g",
-    "name": "Guava India",
-    "category": "fruits",
-    "origin": "India",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Guava India 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ruby-pomegranate.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-086",
-    "itemNumber": "20107001",
-    "slug": "kiwi-golden-3-pcs",
-    "name": "Kiwi Golden",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "3 pc",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Kiwi Golden 3 pcs supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/green-kiwi.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-087",
-    "itemNumber": "ELMB2B47613",
-    "slug": "kiwi-zespri-sungold-500-g",
-    "name": "Kiwi Zespri Sungold",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Kiwi Zespri Sungold 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/green-kiwi.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-101",
-    "itemNumber": "407625",
-    "slug": "mango-baby-250-g-2-3-pcs",
-    "name": "Mango Baby",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g (2-3 pcs)",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Mango Baby 250 g (2-3 pcs) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/alphonso-mango.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-102",
-    "itemNumber": "202568",
-    "slug": "mango-fruit-cuts-200-g",
-    "name": "Mango Fruit Cuts",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "200 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Mango Fruit Cuts 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/alphonso-mango.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-103",
-    "itemNumber": "2509057430009",
-    "slug": "mango-palmer-400-600-g-1-pc",
-    "name": "Mango Palmer",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-600 g (1 pc)",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Mango Palmer 400-600 g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/alphonso-mango.webp",
-    "featured": false
+    "image": "/assets/produce/guava.webp",
+    "featured": false,
+    "variantItems": [
+      {
+        "name": "Guava",
+        "origin": "Al Aweer Wholesale",
+        "grade": "Wholesale Grade A",
+        "summary": "Guava 800 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/guava.webp"
+      },
+      {
+        "name": "Guava India",
+        "origin": "India",
+        "grade": "Wholesale Grade A",
+        "summary": "Guava India 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
+        "image": "/assets/produce/guava.webp"
+      }
+    ]
   },
   {
     "id": "kn-105",
     "itemNumber": "2023290000000",
-    "slug": "mangosteen-250-g",
+    "slug": "mangosteen",
     "name": "Mangosteen",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -1999,32 +2076,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Mangosteen 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/alphonso-mango.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-125",
-    "itemNumber": "AFORCHET4",
-    "slug": "organic-cherry-tomato-250-g",
-    "name": "Organic Cherry Tomato",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Organic Cherry Tomato 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
+    "image": "/assets/produce/mangosteen.webp",
     "featured": false
   },
   {
     "id": "kn-136",
     "itemNumber": "ELMB2B47572",
-    "slug": "passion-fruit-200-g",
+    "slug": "passion-fruit",
     "name": "Passion Fruit",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -2037,52 +2095,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Passion Fruit 200 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ruby-pomegranate.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-137",
-    "itemNumber": "10120264",
-    "slug": "peach-nectarine-650-750-g",
-    "name": "Peach Nectarine",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "650 - 750 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Peach Nectarine 650 - 750 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-140",
-    "itemNumber": "10120286",
-    "slug": "pineapple-baby-peeled-500-g",
-    "name": "Pineapple Baby Peeled",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Pineapple Baby Peeled 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/sweet-pineapple.webp",
+    "image": "/assets/produce/passion-fruit.webp",
     "featured": false
   },
   {
     "id": "kn-142",
     "itemNumber": "2509078230046",
-    "slug": "pomegranate-turkey-egypt-900-1000-g",
-    "name": "Pomegranate Turkey/Egypt",
+    "slug": "pomegranate",
+    "name": "Pomegranate",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -2098,28 +2118,9 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "featured": false
   },
   {
-    "id": "kn-149",
-    "itemNumber": "408240",
-    "slug": "raspberry-125-g",
-    "name": "Raspberry",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "125 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Raspberry 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
     "id": "kn-150",
     "itemNumber": "504744",
-    "slug": "red-currant-125-g",
+    "slug": "red-currant",
     "name": "Red Currant",
     "category": "fruits",
     "origin": "Al Aweer Wholesale",
@@ -2132,53 +2133,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "4–8 °C",
     "summary": "Red Currant 125 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-154",
-    "itemNumber": "407512",
-    "slug": "strawberries-south-african-250-g",
-    "name": "Strawberries South African",
-    "category": "fruits",
-    "origin": "South Africa",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Strawberries South African 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-155",
-    "itemNumber": "8720195163312",
-    "slug": "strawberry-imported-250-g",
-    "name": "Strawberry Imported",
-    "category": "fruits",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "4–8 °C",
-    "summary": "Strawberry Imported 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
+    "image": "/assets/produce/red-currant.webp",
     "featured": false
   },
   {
     "id": "kn-007",
     "itemNumber": "10120179",
-    "slug": "apricot-250-g",
+    "slug": "apricot",
     "name": "Apricot",
-    "category": "vegetables",
+    "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -2189,52 +2152,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Apricot 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-008",
-    "itemNumber": "AFORMAR5",
-    "slug": "aranya-farms-marrow-koosa-400-500-g",
-    "name": "Aranya Farms Marrow Koosa",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Aranya Farms Marrow Koosa 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-009",
-    "itemNumber": "AFOREGL5",
-    "slug": "aranya-farms-organic-eggplant-big-400-600-g",
-    "name": "Aranya Farms Organic Eggplant Big",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-600 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Aranya Farms Organic Eggplant Big 400-600 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/purple-eggplant.webp",
+    "image": "/assets/produce/apricot.webp",
     "featured": false
   },
   {
     "id": "kn-173",
     "itemNumber": "10120181",
-    "slug": "aravi-400-500-g",
-    "name": "Aravi",
+    "slug": "taro-root--aravi",
+    "name": "Taro Root (Aravi)",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -2246,13 +2171,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Aravi 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/taro-aravi.webp",
     "featured": false
   },
   {
     "id": "kn-010",
     "itemNumber": "504702",
-    "slug": "baby-asparagus-100-g",
+    "slug": "baby-asparagus",
     "name": "Baby Asparagus",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -2265,51 +2190,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Baby Asparagus 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-011",
-    "itemNumber": "37161",
-    "slug": "baby-carrots-peeled-340-g",
-    "name": "Baby Carrots Peeled",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "340 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Baby Carrots Peeled 340 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-carrot.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-012",
-    "itemNumber": "36401",
-    "slug": "baby-corn-100-g",
-    "name": "Baby Corn",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "100 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Baby Corn 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/sweet-corn.webp",
+    "image": "/assets/produce/asparagus.webp",
     "featured": false
   },
   {
     "id": "kn-015",
     "itemNumber": "409027",
-    "slug": "banana-leaves-1-pc",
+    "slug": "banana-leaves",
     "name": "Banana Leaves",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -2322,14 +2209,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Banana Leaves 1 pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cavendish-banana.webp",
+    "image": "/assets/produce/banana-leaves.webp",
     "featured": false
   },
   {
     "id": "kn-174",
     "itemNumber": "10120206",
-    "slug": "beans-gawar-250-g",
-    "name": "Beans Gawar",
+    "slug": "cluster-beans--gawar",
+    "name": "Cluster Beans (Gawar)",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -2341,33 +2228,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Beans Gawar 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-019",
-    "itemNumber": "10602001",
-    "slug": "beetroots-cooked-500-g",
-    "name": "Beetroots Cooked",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Beetroots Cooked 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/beetroot-radish.webp",
+    "image": "/assets/produce/cluster-beans.webp",
     "featured": false
   },
   {
     "id": "kn-175",
     "itemNumber": "407105",
-    "slug": "bottle-gourd-india-500-700-g",
-    "name": "Bottle Gourd India",
+    "slug": "bottle-gourd",
+    "name": "Bottle Gourd",
     "category": "vegetables",
     "origin": "India",
     "grade": "Wholesale Grade A",
@@ -2379,13 +2247,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Bottle Gourd India 500 - 700 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/bottle-gourd.webp",
     "featured": false
   },
   {
     "id": "kn-024",
     "itemNumber": "10120193",
-    "slug": "brussels-sprouts-250-g",
+    "slug": "brussels-sprouts",
     "name": "Brussels Sprouts",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -2398,71 +2266,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Brussels Sprouts 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/cauliflower-cabbage.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-028",
-    "itemNumber": "504725",
-    "slug": "capsicum-peppers-mix-colour-400-g",
-    "name": "Capsicum Peppers Mix Colour",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Capsicum Peppers Mix Colour 400 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/hero-tri-peppers.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-033",
-    "itemNumber": "2509057520007",
-    "slug": "carrot-china-400-500-g",
-    "name": "Carrot China",
-    "category": "vegetables",
-    "origin": "China",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400 - 500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Carrot China 400 - 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-carrot.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-034",
-    "itemNumber": "14101074",
-    "slug": "carrots-500-g",
-    "name": "Carrots",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Carrots 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-carrot.webp",
+    "image": "/assets/produce/brussels-sprouts.webp",
     "featured": false
   },
   {
     "id": "kn-038",
     "itemNumber": "42101",
-    "slug": "chestnut-400-g",
-    "name": "Chestnut",
+    "slug": "chestnuts",
+    "name": "Chestnuts",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -2474,33 +2285,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Chestnut 400 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-041",
-    "itemNumber": "407058",
-    "slug": "chilli-red-baby-100-g",
-    "name": "Chilli Red Baby",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "100 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Chilli Red Baby 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/bell-pepper.webp",
+    "image": "/assets/produce/chestnuts.webp",
     "featured": false
   },
   {
     "id": "kn-042",
     "itemNumber": "6297001575499",
-    "slug": "chives-kenya-30-g",
-    "name": "Chives Kenya",
+    "slug": "fresh-chives",
+    "name": "Fresh Chives",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -2512,15 +2304,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Chives Kenya 30 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/chives.webp",
     "featured": false
   },
   {
     "id": "kn-171",
     "itemNumber": "112234566",
-    "slug": "clementine-with-leaves-900-g-1000-g",
-    "name": "Clementine with Leaves",
-    "category": "vegetables",
+    "slug": "clementine",
+    "name": "Clementine",
+    "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -2531,148 +2323,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Clementine with Leaves 900 g -1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-043",
-    "itemNumber": "8858754200809",
-    "slug": "coco-thump-tender-coconut-1-pc",
-    "name": "Coco Thump Tender Coconut",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "1 pc",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Coco Thump Tender Coconut 1 pc supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/coconut-tender.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-044",
-    "itemNumber": "2509033470005",
-    "slug": "coconut-dry-1-pc",
-    "name": "Coconut Dry",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "1 pc",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Coconut Dry (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/coconut-tender.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-058",
-    "itemNumber": "14100262",
-    "slug": "eggplant-round-big-450-550-g",
-    "name": "Eggplant Round Big",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "450 - 550 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Eggplant Round Big 450 - 550 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/purple-eggplant.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-062",
-    "itemNumber": "6291106184402",
-    "slug": "elite-tomato-bunch-400-500-g",
-    "name": "Elite Tomato Bunch",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Elite Tomato Bunch 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/vine-tomato.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-063",
-    "itemNumber": "6291106181265",
-    "slug": "elite-zucchini-yellow-500-g",
-    "name": "Elite Zucchini Yellow",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Elite Zucchini Yellow 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-070",
-    "itemNumber": "14101078",
-    "slug": "garlic-250-g",
-    "name": "Garlic",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Garlic 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ginger-garlic.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-072",
-    "itemNumber": "407220",
-    "slug": "garlic-india-220-g-250-g",
-    "name": "Garlic India",
-    "category": "vegetables",
-    "origin": "India",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "220 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Garlic India 220 g - 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/ginger-garlic.webp",
+    "image": "/assets/produce/clementine.webp",
     "featured": false
   },
   {
     "id": "kn-172",
     "itemNumber": "407646",
-    "slug": "gooseberry-amla-india-250-g",
-    "name": "Gooseberry Amla India",
-    "category": "vegetables",
+    "slug": "gooseberry--amla",
+    "name": "Gooseberry (Amla)",
+    "category": "fruits",
     "origin": "India",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -2683,15 +2342,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Gooseberry Amla India 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-strawberry.webp",
+    "image": "/assets/produce/gooseberry-amla.webp",
     "featured": false
   },
   {
     "id": "kn-083",
     "itemNumber": "10120243",
-    "slug": "jackfruit-peeled-250-g",
-    "name": "Jackfruit Peeled",
-    "category": "vegetables",
+    "slug": "jackfruit",
+    "name": "Jackfruit",
+    "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -2702,13 +2361,13 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Jackfruit Peeled 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/jackfruit.webp",
     "featured": false
   },
   {
     "id": "kn-089",
     "itemNumber": "10120246",
-    "slug": "leeks-250-g",
+    "slug": "leeks",
     "name": "Leeks",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
@@ -2721,19 +2380,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Leeks supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/crisp-romaine.webp",
-    "featured": false,
-    "variations": [
-      "250 g",
-      "300-400 g"
-    ]
+    "image": "/assets/produce/leeks.webp",
+    "featured": false
   },
   {
     "id": "kn-097",
     "itemNumber": "6297698920237",
-    "slug": "lychee-250-g",
+    "slug": "lychee",
     "name": "Lychee",
-    "category": "vegetables",
+    "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -2744,227 +2399,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Lychee 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-108",
-    "itemNumber": "504785",
-    "slug": "mushroom-button-white-250-g",
-    "name": "Mushroom Button White",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Mushroom Button White 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/mushrooms.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-110",
-    "itemNumber": "745125681009",
-    "slug": "mushroom-oyster-100-g",
-    "name": "Mushroom Oyster",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "100 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Mushroom Oyster 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/mushrooms.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-123",
-    "itemNumber": "AFORBEE5",
-    "slug": "organic-beetroot-400-500-g",
-    "name": "Organic Beetroot",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Beetroot 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/beetroot-radish.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-124",
-    "itemNumber": "AFORCAPG5",
-    "slug": "organic-capsicum-green-500-g",
-    "name": "Organic Capsicum Green",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Capsicum Green 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/hero-tri-peppers.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-126",
-    "itemNumber": "10120272",
-    "slug": "organic-cucumber-400-500-g",
-    "name": "Organic Cucumber",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Cucumber supplied fresh from Al Aweer Central Market in multiple wholesale pack variations for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false,
-    "variations": [
-      "400-500 g",
-      "500 g"
-    ]
-  },
-  {
-    "id": "kn-128",
-    "itemNumber": "AFOREGS5",
-    "slug": "organic-eggplant-small-500-g",
-    "name": "Organic Eggplant Small",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Eggplant Small 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/purple-eggplant.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-129",
-    "itemNumber": "AFORGRCH2",
-    "slug": "organic-green-chilli-250-g",
-    "name": "Organic Green Chilli",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Green Chilli 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/bell-pepper.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-130",
-    "itemNumber": "AFOROKR2",
-    "slug": "organic-okra-250-g",
-    "name": "Organic Okra",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Okra 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-131",
-    "itemNumber": "AFORRAD2",
-    "slug": "organic-radish-red-250-g",
-    "name": "Organic Radish Red",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "250 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Radish Red 250 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/beetroot-radish.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-132",
-    "itemNumber": "AFORSWCO5",
-    "slug": "organic-sweet-corn-500-g",
-    "name": "Organic Sweet Corn",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Sweet Corn 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/sweet-corn.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-133",
-    "itemNumber": "AFORTOM5",
-    "slug": "organic-tomato-400-500-g",
-    "name": "Organic Tomato",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "400-500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Organic Tomato 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/vine-tomato.webp",
+    "image": "/assets/produce/lychee.webp",
     "featured": false
   },
   {
     "id": "kn-135",
     "itemNumber": "35471",
-    "slug": "parsley-fresh-100-g",
-    "name": "Parsley Fresh",
+    "slug": "fresh-parsley",
+    "name": "Fresh Parsley",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -2976,15 +2418,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Parsley Fresh 100 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/fresh-herbs.webp",
+    "image": "/assets/produce/parsley.webp",
     "featured": false
   },
   {
     "id": "kn-139",
     "itemNumber": "10120284",
-    "slug": "persimmon-kaki-fruit-400-500-g",
-    "name": "Persimmon Kaki Fruit",
-    "category": "vegetables",
+    "slug": "persimmon--kaki",
+    "name": "Persimmon (Kaki)",
+    "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -2995,33 +2437,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Persimmon Kaki Fruit 400-500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-145",
-    "itemNumber": "450016",
-    "slug": "potato-idaho-russet-900-1000-g",
-    "name": "Potato Idaho/Russet",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "900-1000 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Potato Idaho/Russet 900-1000 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/potato.webp",
+    "image": "/assets/produce/persimmon.webp",
     "featured": false
   },
   {
     "id": "kn-176",
     "itemNumber": "2509058030000",
-    "slug": "pumpkin-red-india-600-900g-1-pc",
-    "name": "Pumpkin Red India",
+    "slug": "pumpkin",
+    "name": "Pumpkin",
     "category": "vegetables",
     "origin": "India",
     "grade": "Wholesale Grade A",
@@ -3033,14 +2456,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Pumpkin Red India 600-900g (1 pc) supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/pumpkin.webp",
     "featured": false
   },
   {
     "id": "kn-153",
     "itemNumber": "6297001575253",
-    "slug": "sage-30-g",
-    "name": "Sage",
+    "slug": "fresh-sage",
+    "name": "Fresh Sage",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -3052,15 +2475,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Sage 30 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/sage.webp",
     "featured": false
   },
   {
     "id": "kn-170",
     "itemNumber": "10120155",
-    "slug": "tamarind-sweet-400-g",
-    "name": "Tamarind Sweet",
-    "category": "vegetables",
+    "slug": "sweet-tamarind",
+    "name": "Sweet Tamarind",
+    "category": "fruits",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
     "defaultPackUnit": "Carton",
@@ -3071,14 +2494,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Tamarind Sweet 400 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/tamarind.webp",
     "featured": false
   },
   {
     "id": "kn-158",
     "itemNumber": "407535",
-    "slug": "tarragon-import-20-g",
-    "name": "Tarragon Import",
+    "slug": "fresh-tarragon--herb",
+    "name": "Fresh Tarragon (Herb)",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -3090,14 +2513,14 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Tarragon Import 20 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
+    "image": "/assets/produce/tarragon.webp",
     "featured": false
   },
   {
     "id": "kn-160",
     "itemNumber": "6297001575239",
-    "slug": "thyme-30-g",
-    "name": "Thyme",
+    "slug": "fresh-thyme",
+    "name": "Fresh Thyme",
     "category": "vegetables",
     "origin": "Al Aweer Wholesale",
     "grade": "Wholesale Grade A",
@@ -3109,45 +2532,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Daily Al Aweer Stock",
     "storageTemp": "2–6 °C",
     "summary": "Thyme 30 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/dutch-cucumber.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-161",
-    "itemNumber": "14101105",
-    "slug": "tomato-500-g",
-    "name": "Tomato",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "500 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Tomato 500 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/vine-tomato.webp",
-    "featured": false
-  },
-  {
-    "id": "kn-165",
-    "itemNumber": "14101137",
-    "slug": "tomato-vine-bunch-450-550-g",
-    "name": "Tomato Vine Bunch",
-    "category": "vegetables",
-    "origin": "Al Aweer Wholesale",
-    "grade": "Wholesale Grade A",
-    "defaultPackUnit": "Carton",
-    "packSpec": "450 - 550 g",
-    "unitPriceAed": null,
-    "moq": "10 Cartons",
-    "moqNumeric": 10,
-    "seasonality": "Daily Al Aweer Stock",
-    "storageTemp": "2–6 °C",
-    "summary": "Tomato Vine Bunch 450 - 550 g supplied fresh from Al Aweer Central Market for hotels, restaurants, supermarkets, and caterers.",
-    "image": "/assets/produce/vine-tomato.webp",
+    "image": "/assets/produce/thyme.webp",
     "featured": false
   }
 ];

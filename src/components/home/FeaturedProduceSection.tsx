@@ -3,7 +3,7 @@ import { useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CATALOG_STATS, PRODUCE_ITEMS, type ProduceItem } from '../../data/produce';
-import { ScrollBlurSection } from '../motion/ScrollBlurSection';
+import { RevealItem, ScrollBlurSection } from '../motion/ScrollBlurSection';
 import { ProduceCard } from '../produce/ProduceCard';
 import type { OriginRect } from '../produce/ProduceDetailModal';
 
@@ -125,16 +125,16 @@ export function FeaturedProduceSection({
       className="bg-gradient-to-b from-[#EEF7E1] via-[#E5F4D5] to-[#F6FBF0] py-18 sm:py-24"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
-        <div className="max-w-xl">
+        <RevealItem delay={0} className="max-w-xl">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B]">
             Featured Wholesale Produce
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#3E5C44]">
             Swipe or hover any item to inspect specifications, or add lines directly to your Quote List.
           </p>
-        </div>
+        </RevealItem>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <RevealItem delay={0.06} className="flex flex-wrap items-center gap-3">
           {/* Compact Pause/Resume Control (Desktop & Mobile) */}
           <button
             type="button"
@@ -162,14 +162,12 @@ export function FeaturedProduceSection({
             <span>Browse All {CATALOG_STATS.total} Products</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </RevealItem>
       </div>
 
       {/* Wide 1D Infinite Horizontal Carousel supporting touch swipe & desktop hover-pause */}
-      <div
-        className="relative mt-10 w-full py-3"
-        aria-label="Featured produce scrolling carousel"
-      >
+      <RevealItem delay={0.1} y={14} className="relative mt-10 w-full py-3">
+        <div aria-label="Featured produce scrolling carousel">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#E5F4D5] to-transparent"
@@ -215,7 +213,8 @@ export function FeaturedProduceSection({
             </div>
           ))}
         </div>
-      </div>
+        </div>
+      </RevealItem>
     </ScrollBlurSection>
   );
 }
