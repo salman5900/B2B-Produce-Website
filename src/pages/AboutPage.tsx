@@ -184,8 +184,8 @@ export function AboutPage() {
             <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center lg:justify-start">
               <div className="w-full max-w-[420px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
                 <img
-                  src="/assets/facility/citrus-pears-aisle.webp"
-                  alt="Export citrus and green pear cartons organized on wooden pallets inside the KN Produce chiller room"
+                  src="/assets/editorial/storefront-shop158-clean.webp"
+                  alt="Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center"

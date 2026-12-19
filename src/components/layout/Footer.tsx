@@ -1,4 +1,5 @@
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ExternalLink, Images, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   buildWhatsAppUrl,
@@ -6,9 +7,11 @@ import {
   formatGeneralInquiryMessage,
 } from '../../config/business';
 import { CATALOG_STATS } from '../../data/produce';
+import { FacilityGalleryModal } from './FacilityGalleryModal';
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
   return (
     <footer className="border-t border-[#CBE5B0] bg-gradient-to-b from-[#FFFFFF] via-[#F6FBF0]/85 to-[#DCEFC4]/80 text-[#16301B]">
@@ -62,6 +65,16 @@ export function Footer() {
                   Contact & Quick Inquiry
                 </Link>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setGalleryOpen(true)}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#457A4C] hover:text-[#16301B] transition-colors cursor-pointer"
+                >
+                  <Images className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Shop &amp; Warehouse Gallery</span>
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -113,6 +126,8 @@ export function Footer() {
           <p>{BUSINESS_CONFIG.dispatchHours}</p>
         </div>
       </div>
+
+      <FacilityGalleryModal isOpen={galleryOpen} onClose={() => setGalleryOpen(false)} />
     </footer>
   );
 }

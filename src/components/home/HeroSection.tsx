@@ -37,8 +37,8 @@ interface HeroCardData {
 const HERO_CARDS: HeroCardData[] = [
   {
     id: 'fruits-collection',
-    image: '/assets/facility/citrus-pears-aisle.webp',
-    alt: 'Chilled wholesale citrus and pear cartons staged inside KN Produce cold room at Al Aweer',
+    image: '/assets/editorial/hero-fruits-calm.webp',
+    alt: 'Fresh citrus fruits, oranges, lemons, and orchard apples arranged in warm market light',
     pillTitle: 'Fresh Fruits',
     title: 'Fresh Orchard & Tropical Fruits',
     subtitle: `${CATALOG_STATS.fruits} Export & Table Lines`,
@@ -58,13 +58,13 @@ const HERO_CARDS: HeroCardData[] = [
   },
   {
     id: 'vegetables-collection',
-    image: '/assets/editorial/storefront-shop158-clean.webp',
-    alt: 'Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai',
-    pillTitle: 'Shop 158',
-    title: 'Kanhaiya Nishad Wholesale Bay 158',
-    subtitle: 'Al Aweer Central Market · Dubai',
+    image: '/assets/editorial/hero-veg-fresh.webp',
+    alt: 'Fresh zucchini, golden bell pepper, carrots, potatoes, and ripe tomatoes',
+    pillTitle: 'Fresh Veg',
+    title: 'Fresh Field & Hydrocooled Vegetables',
+    subtitle: `${CATALOG_STATS.vegetables} Chilled & Bulk Lines`,
     summary:
-      'Visit or order directly from Shop No. 158, Block No. 4 at Central Fruit & Vegetable Market, Al Aweer — staging hydrocooled greens, bulk root staples, fruits, and eggs daily.',
+      'Hydrocooled broccoli crowns, vine-ripened tomatoes, crisp Romaine hearts, tri-color capsicum, and bulk root staples staged daily across calibrated cold zones.',
     highlights: [
       '0–2 °C leafy greens & brassicas; 4–7 °C conditioned vine & salad crops',
       'Packed in perforated crates, 20 kg bulk mesh sacks, or loose prep cartons',
@@ -79,9 +79,9 @@ const HERO_CARDS: HeroCardData[] = [
   },
   {
     id: 'harvest-mixed',
-    image: '/assets/editorial/hero-fruits-calm.webp',
-    alt: 'Fresh citrus fruits, oranges, lemons, and orchard apples arranged in warm market light',
-    pillTitle: 'Bulk Packs',
+    image: '/assets/editorial/hero-mixed-calm.webp',
+    alt: 'Clean studio arrangement of fresh apple, lemon, cucumber, romaine, kale, celery, parsley, and ginger',
+    pillTitle: 'Daily Harvest',
     title: 'Graded Crate & Carton Supply',
     subtitle: 'Mixed HoReCa & Retail Runs',
     summary:
@@ -89,7 +89,7 @@ const HERO_CARDS: HeroCardData[] = [
     highlights: [
       `Consolidate ${CATALOG_STATS.total} fresh lines into a single WhatsApp Quote List`,
       'Flexible wholesale MOQs tailored to commercial kitchens & retail shelves',
-      'Indicative catalog rates with final confirmation directly on WhatsApp',
+      'Direct rate confirmation with zero stale catalog tables',
     ],
     ctaLabel: `Open ${CATALOG_STATS.total}-Item Catalog`,
     ctaTo: '/products',
