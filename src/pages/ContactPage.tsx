@@ -87,10 +87,10 @@ export function ContactPage() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-4 border-b border-[#DBEAFE] pb-8 md:flex-row md:items-end md:justify-between"
+          className="flex flex-col gap-4 border-b border-[#E5DDFB] pb-8 md:flex-row md:items-end md:justify-between"
         >
           <div>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F295C]">
+            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0A0A0A]">
               Contact Wholesale Desk
             </h1>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#475569]">
@@ -120,12 +120,12 @@ export function ContactPage() {
             className="lg:col-span-5 flex flex-col gap-6"
           >
             {/* Al Aweer Market Location Card with Real Map Image */}
-            <div className="overflow-hidden rounded-3xl border border-[#DBEAFE] bg-white shadow-[0_14px_34px_rgba(15,41,92,0.07)]">
+            <div className="overflow-hidden rounded-3xl border border-[#E5DDFB] bg-white shadow-[0_14px_34px_rgba(10,10,10,0.07)]">
               <a
                 href={BUSINESS_CONFIG.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block relative h-44 w-full overflow-hidden border-b border-[#DBEAFE]"
+                className="group block relative h-44 w-full overflow-hidden border-b border-[#E5DDFB]"
                 aria-label="Open Shop No. 158, Al Aweer Central Market on Google Maps"
               >
                 <img
@@ -136,7 +136,7 @@ export function ContactPage() {
               </a>
 
               <div className="p-6">
-                <h2 className="font-display text-lg font-extrabold text-[#0F295C]">
+                <h2 className="font-display text-lg font-extrabold text-[#0A0A0A]">
                   Shop No. 158, Block No. 4
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed text-[#475569]">
@@ -148,7 +148,7 @@ export function ContactPage() {
                     href={BUSINESS_CONFIG.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2563EB] px-4 py-2 font-display text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#1D4ED8]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#5A27E5] px-4 py-2 font-display text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#4318B8]"
                   >
                     <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Directions in Google Maps</span>
@@ -158,7 +158,7 @@ export function ContactPage() {
                   <button
                     type="button"
                     onClick={handleCopyAddress}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#F8FBFF] px-4 py-2 font-display text-xs font-bold text-[#0F295C] transition-colors hover:bg-[#EFF6FF] cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E5DDFB] bg-[#FAF8FF] px-4 py-2 font-display text-xs font-bold text-[#0A0A0A] transition-colors hover:bg-[#F3EFFF] cursor-pointer"
                   >
                     {copiedAddress ? (
                       <>
@@ -167,7 +167,7 @@ export function ContactPage() {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                        <Copy className="h-3.5 w-3.5 text-[#5A27E5]" aria-hidden="true" />
                         <span>Copy Address</span>
                       </>
                     )}
@@ -177,19 +177,19 @@ export function ContactPage() {
             </div>
 
             {/* Direct Trade Channels Card with Direct Links */}
-            <div className="flex-1 rounded-3xl border border-[#DBEAFE] bg-white p-6 shadow-xs flex flex-col justify-between gap-4">
+            <div className="flex-1 rounded-3xl border border-[#E5DDFB] bg-white p-6 shadow-xs flex flex-col justify-between gap-4">
               <a
                 href={directWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3.5 rounded-2xl p-2 -m-2 transition-colors hover:bg-[#F8FBFF]"
+                className="group flex items-center justify-between gap-3.5 rounded-2xl p-2 -m-2 transition-colors hover:bg-[#FAF8FF]"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#2563EB]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3EFFF] text-[#5A27E5]">
                     <Phone className="h-4.5 w-4.5" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="font-display text-sm font-extrabold text-[#0F295C] group-hover:text-[#2563EB] transition-colors">
+                    <h3 className="font-display text-sm font-extrabold text-[#0A0A0A] group-hover:text-[#5A27E5] transition-colors">
                       Phone &amp; WhatsApp Desk
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-[#475569] tabular-nums">
@@ -197,19 +197,19 @@ export function ContactPage() {
                     </p>
                   </div>
                 </div>
-                <ExternalLink className="h-4 w-4 shrink-0 text-[#2563EB]/70 group-hover:text-[#2563EB]" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-[#5A27E5]/70 group-hover:text-[#5A27E5]" aria-hidden="true" />
               </a>
 
               <a
                 href={`mailto:${BUSINESS_CONFIG.email}`}
-                className="group flex items-center justify-between gap-3.5 border-t border-[#EFF6FF] pt-4 rounded-2xl px-2 py-2 -mx-2 transition-colors hover:bg-[#F8FBFF]"
+                className="group flex items-center justify-between gap-3.5 border-t border-[#F3EFFF] pt-4 rounded-2xl px-2 py-2 -mx-2 transition-colors hover:bg-[#FAF8FF]"
               >
                 <div className="flex items-start gap-3.5 min-w-0">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#2563EB]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3EFFF] text-[#5A27E5]">
                     <Mail className="h-4.5 w-4.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-display text-sm font-extrabold text-[#0F295C] group-hover:text-[#2563EB] transition-colors">
+                    <h3 className="font-display text-sm font-extrabold text-[#0A0A0A] group-hover:text-[#5A27E5] transition-colors">
                       Trade Email
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-[#475569] truncate">
@@ -217,15 +217,15 @@ export function ContactPage() {
                     </p>
                   </div>
                 </div>
-                <ExternalLink className="h-4 w-4 shrink-0 text-[#2563EB]/70 group-hover:text-[#2563EB]" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-[#5A27E5]/70 group-hover:text-[#5A27E5]" aria-hidden="true" />
               </a>
 
-              <div className="flex items-start gap-3.5 border-t border-[#EFF6FF] pt-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF7ED] text-[#F97316]">
+              <div className="flex items-start gap-3.5 border-t border-[#F3EFFF] pt-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF0F0] text-[#0A0A0A]">
                   <Clock className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-display text-sm font-extrabold text-[#0F295C]">
+                  <h3 className="font-display text-sm font-extrabold text-[#0A0A0A]">
                     Dispatch Hours
                   </h3>
                   <p className="mt-0.5 text-sm font-medium text-[#475569]">
@@ -245,11 +245,11 @@ export function ContactPage() {
           >
             <form
               onSubmit={handleSubmit}
-              className="flex h-full flex-col justify-between rounded-3xl border border-[#DBEAFE] bg-white p-6 sm:p-9 shadow-[0_14px_34px_rgba(15,41,92,0.07)] space-y-6"
+              className="flex h-full flex-col justify-between rounded-3xl border border-[#E5DDFB] bg-white p-6 sm:p-9 shadow-[0_14px_34px_rgba(10,10,10,0.07)] space-y-6"
             >
               <div className="space-y-5">
-                <div className="border-b border-[#EFF6FF] pb-4">
-                  <h2 className="font-display text-2xl font-extrabold text-[#0F295C]">
+                <div className="border-b border-[#F3EFFF] pb-4">
+                  <h2 className="font-display text-2xl font-extrabold text-[#0A0A0A]">
                     WhatsApp Quick-Inquiry Builder
                   </h2>
                   <p className="mt-1 text-sm text-[#475569]">
@@ -271,7 +271,7 @@ export function ContactPage() {
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
                       placeholder="e.g., Chef Tariq / Sourcing Manager"
-                      className="mt-1.5 w-full rounded-xl border border-[#DBEAFE] bg-[#F8FBFF] px-4 py-3 text-sm text-[#0F295C] focus:border-[#2563EB] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[#E5DDFB] bg-[#FAF8FF] px-4 py-3 text-sm text-[#0A0A0A] focus:border-[#5A27E5] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -287,7 +287,7 @@ export function ContactPage() {
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder="e.g., Harbor View Hotel"
-                      className="mt-1.5 w-full rounded-xl border border-[#DBEAFE] bg-[#F8FBFF] px-4 py-3 text-sm text-[#0F295C] focus:border-[#2563EB] focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-[#E5DDFB] bg-[#FAF8FF] px-4 py-3 text-sm text-[#0A0A0A] focus:border-[#5A27E5] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -306,8 +306,8 @@ export function ContactPage() {
                           onClick={() => setSector(item)}
                           className={`min-h-10 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#2563EB] text-white shadow-xs'
-                              : 'border border-[#DBEAFE] bg-[#F8FBFF] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#0F295C]'
+                              ? 'bg-[#5A27E5] text-white shadow-xs'
+                              : 'border border-[#E5DDFB] bg-[#FAF8FF] text-[#475569] hover:border-[#5A27E5]/40 hover:text-[#0A0A0A]'
                           }`}
                         >
                           {item}
@@ -330,17 +330,17 @@ export function ContactPage() {
                     value={requirements}
                     onChange={(e) => setRequirements(e.target.value)}
                     placeholder="e.g., 25 Cartons Alphonso Mangoes, 30 Cartons Vine Tomatoes, 10 Cartons Farm Fresh Eggs, recurring Tuesday & Friday dispatch."
-                    className="mt-1.5 w-full rounded-xl border border-[#DBEAFE] bg-[#F8FBFF] px-4 py-3 text-sm text-[#0F295C] focus:border-[#2563EB] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#E5DDFB] bg-[#FAF8FF] px-4 py-3 text-sm text-[#0A0A0A] focus:border-[#5A27E5] focus:outline-none"
                   />
                 </div>
 
                 {entries.length > 0 && (
-                  <label className="flex items-center gap-2.5 text-sm font-medium text-[#0F295C] cursor-pointer">
+                  <label className="flex items-center gap-2.5 text-sm font-medium text-[#0A0A0A] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={includeQuoteList}
                       onChange={(e) => setIncludeQuoteList(e.target.checked)}
-                      className="h-4 w-4 rounded border-[#BFDBFE] text-[#2563EB]"
+                      className="h-4 w-4 rounded border-[#D5C8FA] text-[#5A27E5]"
                     />
                     <span>
                       Attach {entries.length} saved Quote List item{entries.length > 1 ? 's' : ''} to message

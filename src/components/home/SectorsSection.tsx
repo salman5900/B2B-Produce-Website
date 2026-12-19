@@ -70,11 +70,11 @@ export function SectorsSection() {
   };
 
   return (
-    <ScrollBlurSection className="bg-lagoon-mist py-20 sm:py-28 border-t border-[#BFDBFE]">
+    <ScrollBlurSection className="bg-lagoon-mist py-20 sm:py-28 border-t border-[#D5C8FA]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F295C]">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0A]">
               Built for Commercial Buyers
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#475569]">
@@ -84,10 +84,10 @@ export function SectorsSection() {
 
           <Link
             to="/products"
-            className="inline-flex min-h-11 self-start md:self-auto items-center gap-2 rounded-full border border-[#DBEAFE] bg-[#F8FBFF] px-5 py-2.5 font-display text-xs sm:text-sm font-bold text-[#0F295C] transition-colors hover:bg-[#EFF6FF]"
+            className="inline-flex min-h-11 self-start md:self-auto items-center gap-2 rounded-full border border-[#E5DDFB] bg-[#FAF8FF] px-5 py-2.5 font-display text-xs sm:text-sm font-bold text-[#0A0A0A] transition-colors hover:bg-[#F3EFFF]"
           >
             <span>Explore Bulk Pack Formats</span>
-            <ArrowRight className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-[#5A27E5]" aria-hidden="true" />
           </Link>
         </div>
 
@@ -106,14 +106,14 @@ export function SectorsSection() {
                   delay: idx * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex flex-col justify-between rounded-3xl border border-[#DBEAFE] bg-[#F8FBFF] p-6 sm:p-7 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#2563EB]/35 hover:bg-white hover:shadow-[0_18px_40px_rgba(15,41,92,0.08)]"
+                className="group flex flex-col justify-between rounded-3xl border border-[#E5DDFB] bg-[#FAF8FF] p-6 sm:p-7 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#5A27E5]/35 hover:bg-white hover:shadow-[0_18px_40px_rgba(10,10,10,0.08)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-xs">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5A27E5] text-white shadow-xs">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-display text-xl font-extrabold text-[#0F295C]">
+                    <h3 className="mt-4 font-display text-xl font-extrabold text-[#0A0A0A]">
                       {sector.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#475569]">
@@ -133,12 +133,12 @@ export function SectorsSection() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DBEAFE] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5DDFB] pt-4">
                   <div className="flex flex-wrap gap-1.5">
                     {sector.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F295C] border border-[#DBEAFE]"
+                        className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0A] border border-[#E5DDFB]"
                       >
                         {tag}
                       </span>
@@ -147,7 +147,7 @@ export function SectorsSection() {
 
                   <Link
                     to={sector.linkTo}
-                    className="inline-flex min-h-11 items-center gap-1 font-display text-xs font-bold text-[#2563EB] hover:text-[#0F295C] whitespace-nowrap"
+                    className="inline-flex min-h-11 items-center gap-1 font-display text-xs font-bold text-[#5A27E5] hover:text-[#0A0A0A] whitespace-nowrap"
                   >
                     <span>View Lines</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -217,11 +217,11 @@ export function SectorsSection() {
                       ? `${sector.title} — tap to view next buyer sector`
                       : `Bring ${sector.title} to front`
                   }
-                  className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-[#DBEAFE] bg-[#F8FBFF] p-5 shadow-[0_18px_40px_rgba(15,41,92,0.14)] cursor-pointer select-none"
+                  className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-[#E5DDFB] bg-[#FAF8FF] p-5 shadow-[0_18px_40px_rgba(10,10,10,0.14)] cursor-pointer select-none"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-xs">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5A27E5] text-white shadow-xs">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div
@@ -235,7 +235,7 @@ export function SectorsSection() {
                       </div>
                     </div>
 
-                    <h3 className="mt-3.5 font-display text-lg font-extrabold text-[#0F295C]">
+                    <h3 className="mt-3.5 font-display text-lg font-extrabold text-[#0A0A0A]">
                       {sector.title}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
@@ -243,14 +243,14 @@ export function SectorsSection() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#DBEAFE] pt-3">
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F295C] border border-[#DBEAFE]">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E5DDFB] pt-3">
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0A] border border-[#E5DDFB]">
                       {sector.tags[0]}
                     </span>
                     <Link
                       to={sector.linkTo}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex min-h-10 items-center gap-1 font-display text-xs font-bold text-[#2563EB] hover:text-[#0F295C]"
+                      className="inline-flex min-h-10 items-center gap-1 font-display text-xs font-bold text-[#5A27E5] hover:text-[#0A0A0A]"
                     >
                       <span>View Lines</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

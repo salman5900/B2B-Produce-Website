@@ -31,12 +31,12 @@ export function AboutStorySection() {
   return (
     <ScrollBlurSection
       id="wholesale-standards"
-      className="scroll-mt-20 bg-lagoon-mist py-16 sm:py-24 border-t border-[#BFDBFE]"
+      className="scroll-mt-20 bg-lagoon-mist py-16 sm:py-24 border-t border-[#D5C8FA]"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         {/* Left: Template-style Editorial Copy */}
         <div className="lg:col-span-6">
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F295C] leading-[1.1]">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0A] leading-[1.1]">
             Wholesale fresh produce built around kitchen and shelf reality.
           </h2>
 
@@ -48,7 +48,7 @@ export function AboutStorySection() {
             {PILLARS.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 text-sm sm:text-base font-medium text-[#0F295C]"
+                className="flex items-start gap-3 text-sm sm:text-base font-medium text-[#0A0A0A]"
               >
                 <CheckCircle2
                   className="mt-0.5 h-5 w-5 shrink-0 text-[#059669]"
@@ -69,7 +69,7 @@ export function AboutStorySection() {
             </Link>
             <Link
               to="/products"
-              className="inline-flex min-h-11 items-center px-2 font-display text-sm font-bold text-[#2563EB] underline underline-offset-4 hover:text-[#0F295C]"
+              className="inline-flex min-h-11 items-center px-2 font-display text-sm font-bold text-[#5A27E5] underline underline-offset-4 hover:text-[#0A0A0A]"
             >
               View Full 18-Item Catalog
             </Link>
@@ -83,13 +83,13 @@ export function AboutStorySection() {
             return (
               <div
                 key={cap.title}
-                className="flex items-start gap-4 rounded-2xl border border-[#DBEAFE] bg-[#F8FBFF] p-5 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#2563EB]/25 hover:bg-[#EFF6FF] hover:shadow-sm"
+                className="flex items-start gap-4 rounded-2xl border border-[#E5DDFB] bg-[#FAF8FF] p-5 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#5A27E5]/25 hover:bg-[#F3EFFF] hover:shadow-sm"
               >
-                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white">
+                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#5A27E5] text-white">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-extrabold text-[#0F295C]">
+                  <h3 className="font-display text-lg font-extrabold text-[#0A0A0A]">
                     {cap.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">

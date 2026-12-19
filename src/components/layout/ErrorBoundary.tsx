@@ -23,7 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-[#F8FBFF] px-6 text-center text-[#0F295C]">
+        <main className="flex min-h-screen flex-col items-center justify-center bg-[#FAF8FF] px-6 text-center text-[#0A0A0A]">
           <img
             src="/assets/brand/kn-emblem.webp"
             alt={BUSINESS_CONFIG.legalName}
@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-6 rounded-full bg-[#2563EB] px-6 py-2.5 font-display text-sm font-bold text-white cursor-pointer"
+            className="mt-6 rounded-full bg-[#5A27E5] px-6 py-2.5 font-display text-sm font-bold text-white cursor-pointer"
           >
             Reload Page
           </button>

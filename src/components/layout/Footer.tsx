@@ -10,7 +10,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#DBEAFE] bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF]/85 to-[#FFEDD5]/80 text-[#0F295C]">
+    <footer className="border-t border-[#E5DDFB] bg-gradient-to-b from-[#FFFFFF] via-[#FAF8FF]/85 to-[#FFD9D8]/80 text-[#0A0A0A]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -23,7 +23,7 @@ export function Footer() {
                 className="h-11 w-auto"
               />
               <div>
-                <p className="font-display text-lg font-extrabold tracking-tight text-[#0F295C]">
+                <p className="font-display text-lg font-extrabold tracking-tight text-[#0A0A0A]">
                   {BUSINESS_CONFIG.legalName}
                 </p>
                 <p className="text-xs font-medium text-[#475569]">
@@ -37,27 +37,27 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#2563EB]">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#5A27E5]">
               Explore
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#0F295C]/85">
+            <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#0A0A0A]/85">
               <li>
-                <Link to="/" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/" className="hover:text-[#5A27E5] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/products" className="hover:text-[#5A27E5] transition-colors">
                   Produce Catalog (19 Items)
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/about" className="hover:text-[#5A27E5] transition-colors">
                   About & Grading Standards
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/contact" className="hover:text-[#5A27E5] transition-colors">
                   Contact & Quick Inquiry
                 </Link>
               </li>
@@ -65,31 +65,31 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#2563EB]">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#5A27E5]">
               Wholesale Desk
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-[#475569]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#5A27E5]" aria-hidden="true" />
                 <a
                   href={BUSINESS_CONFIG.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex flex-col gap-1 hover:text-[#2563EB] transition-colors"
+                  className="group inline-flex flex-col gap-1 hover:text-[#5A27E5] transition-colors"
                 >
                   <span>{BUSINESS_CONFIG.marketAddress}</span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] group-hover:underline">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#5A27E5] group-hover:underline">
                     <span>View on Google Maps</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#5A27E5]" aria-hidden="true" />
                 <span className="tabular-nums">{BUSINESS_CONFIG.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#5A27E5]" aria-hidden="true" />
                 <span>{BUSINESS_CONFIG.email}</span>
               </li>
             </ul>
@@ -97,7 +97,7 @@ export function Footer() {
               href={buildWhatsAppUrl(formatGeneralInquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0F295C]"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#5A27E5] px-5 py-2.5 font-display text-xs font-bold text-white transition-colors hover:bg-[#0A0A0A]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Request Daily Rate via WhatsApp</span>
@@ -105,7 +105,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#DBEAFE] pt-6 text-xs text-[#475569] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#E5DDFB] pt-6 text-xs text-[#475569] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {BUSINESS_CONFIG.legalName}. B2B Wholesale Produce Supply.
           </p>
