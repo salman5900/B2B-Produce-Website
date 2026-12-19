@@ -33,7 +33,7 @@ export function WholesaleProcessSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <ScrollBlurSection className="bg-lagoon-band py-20 sm:py-28 border-t border-[#93D486]">
+    <ScrollBlurSection className="bg-gradient-to-b from-[#EEF7E1] via-[#F6FBF0] to-[#DCEFC4] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B]">

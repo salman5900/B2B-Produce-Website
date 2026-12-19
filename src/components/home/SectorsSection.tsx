@@ -70,7 +70,7 @@ export function SectorsSection() {
   };
 
   return (
-    <ScrollBlurSection className="bg-lagoon-mist py-20 sm:py-28 border-t border-[#93D486]">
+    <ScrollBlurSection className="bg-gradient-to-b from-[#F6FBF0] via-[#FFFFFF] to-[#EEF7E1] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">

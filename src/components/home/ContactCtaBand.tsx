@@ -12,7 +12,7 @@ export function ContactCtaBand() {
   const { totalCount, openDrawer } = useQuoteList();
 
   return (
-    <ScrollBlurSection className="bg-lagoon-band py-20 sm:py-28 border-t border-[#CBE5B0]">
+    <ScrollBlurSection className="bg-gradient-to-b from-[#DCEFC4] via-[#EEF7E1] to-[#FFFFFF] py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         {/* Left: Wide, Clean Open Typography + Dispatch & Market Info */}
         <div className="lg:col-span-7">

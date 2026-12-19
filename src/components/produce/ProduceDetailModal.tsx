@@ -78,15 +78,13 @@ export function ProduceDetailModal({
 
   const originOffset = (() => {
     if (prefersReducedMotion || typeof window === 'undefined' || !originRect) {
-      return { x: 0, y: prefersReducedMotion ? 0 : 18 };
+      return { x: 0, y: prefersReducedMotion ? 0 : 12 };
     }
-    const maxShiftX = window.innerWidth * 0.28;
-    const maxShiftY = window.innerHeight * 0.28;
     const rawX = originRect.left + originRect.width / 2 - window.innerWidth / 2;
     const rawY = originRect.top + originRect.height / 2 - window.innerHeight / 2;
     return {
-      x: Math.max(-maxShiftX, Math.min(maxShiftX, rawX * 0.65)),
-      y: Math.max(-maxShiftY, Math.min(maxShiftY, rawY * 0.65)),
+      x: Math.max(-24, Math.min(24, rawX * 0.08)),
+      y: Math.max(-20, Math.min(20, rawY * 0.08)),
     };
   })();
 
@@ -117,7 +115,7 @@ export function ProduceDetailModal({
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, x: originOffset.x, y: originOffset.y, scale: 0.78 }
+                : { opacity: 0, x: originOffset.x, y: originOffset.y, scale: 0.94 }
             }
             animate={
               prefersReducedMotion
@@ -129,16 +127,16 @@ export function ProduceDetailModal({
                 ? { opacity: 0 }
                 : {
                     opacity: 0,
-                    x: originOffset.x * 0.85,
-                    y: originOffset.y * 0.85,
-                    scale: 0.82,
+                    x: originOffset.x * 0.6,
+                    y: originOffset.y * 0.6,
+                    scale: 0.95,
                   }
             }
             transition={{
-              duration: prefersReducedMotion ? 0.14 : 0.34,
-              ease: [0.16, 1, 0.3, 1],
+              duration: prefersReducedMotion ? 0.14 : 0.24,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className="no-scrollbar relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl border border-[#CBE5B0]"
+            className="no-scrollbar transform-gpu will-change-transform relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-xl border border-[#CBE5B0]"
           >
             <button
               ref={closeRef}
@@ -164,10 +162,11 @@ export function ProduceDetailModal({
                 <img
                   src={item.image}
                   alt={item.name}
+                  decoding="async"
                   className={
                     item.id === 'fr-10'
-                      ? 'max-h-56 w-full rounded-2xl object-cover shadow-[0_14px_24px_rgba(22,48,27,0.18)]'
-                      : 'max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(22,48,27,0.18)]'
+                      ? 'max-h-56 w-full rounded-2xl object-cover shadow-md'
+                      : 'max-h-56 w-auto object-contain'
                   }
                 />
                 <span

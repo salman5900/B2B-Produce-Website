@@ -89,7 +89,7 @@ export function AboutPage() {
                 to="/products"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-6 py-3 font-display text-sm font-bold text-[#16301B] transition-colors hover:bg-[#EEF7E1]"
               >
-                <span>Browse 18 Produce Lines</span>
+                <span>Browse 20 Produce Lines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -120,28 +120,28 @@ export function AboutPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-2xl bg-white p-4 border border-[#CBE5B0] text-center">
-                <div>
+              <div className="grid grid-cols-1 divide-y divide-[#CBE5B0] rounded-2xl bg-white border border-[#CBE5B0] text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="px-4 py-3.5 sm:py-4">
                   <p className="font-display text-lg sm:text-xl font-extrabold text-[#16301B] tabular-nums">
-                    18+
+                    20+
                   </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#3E5C44]">
+                  <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
                     Active Lines
                   </p>
                 </div>
-                <div className="border-x border-[#CBE5B0]">
+                <div className="px-4 py-3.5 sm:py-4">
                   <p className="font-display text-lg sm:text-xl font-extrabold text-[#457A4C] tabular-nums">
                     4 Units
                   </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#3E5C44]">
+                  <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
                     kg · Crate · Carton · Pallet
                   </p>
                 </div>
-                <div>
+                <div className="px-4 py-3.5 sm:py-4">
                   <p className="font-display text-lg sm:text-xl font-extrabold text-[#059669]">
                     Daily
                   </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#3E5C44]">
+                  <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
                     Dock Dispatch
                   </p>
                 </div>
@@ -233,18 +233,18 @@ export function AboutPage() {
         </section>
 
         {/* Closing Trade CTA */}
-        <section className="mt-16 rounded-3xl bg-[#16301B] p-6 sm:p-10 text-white flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mt-16 rounded-3xl bg-gradient-to-br from-[#457A4C] to-[#2E5934] p-6 sm:p-10 text-white shadow-[0_18px_40px_rgba(69,122,76,0.2)] flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
               Ready to schedule a recurring produce delivery?
             </h2>
-            <p className="mt-2 text-sm text-[#D6E3F8]">
+            <p className="mt-2 text-sm text-[#DCEFC4]">
               Use our quick inquiry builder or message our wholesale desk directly on WhatsApp for today’s rates.
             </p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-6 py-3 font-display text-sm font-extrabold text-[#16301B] transition-colors hover:bg-[#FFD046]"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-display text-sm font-extrabold text-[#16301B] shadow-sm transition-colors hover:bg-[#DCEFC4]"
           >
             <span>Open Inquiry Builder</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

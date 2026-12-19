@@ -117,7 +117,7 @@ export function ContactPage() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col gap-6"
+            className="lg:col-span-5 min-w-0 flex flex-col gap-6"
           >
             {/* Al Aweer Market Location Card with Real Map Image */}
             <div className="overflow-hidden rounded-3xl border border-[#CBE5B0] bg-white shadow-[0_14px_34px_rgba(22,48,27,0.07)]">
@@ -177,7 +177,7 @@ export function ContactPage() {
             </div>
 
             {/* Direct Trade Channels Card with Direct Links */}
-            <div className="flex-1 rounded-3xl border border-[#CBE5B0] bg-white p-6 shadow-xs flex flex-col justify-between gap-4">
+            <div className="flex-1 min-w-0 overflow-hidden rounded-3xl border border-[#CBE5B0] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
               <a
                 href={directWaUrl}
                 target="_blank"
@@ -241,11 +241,11 @@ export function ContactPage() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 min-w-0"
           >
             <form
               onSubmit={handleSubmit}
-              className="flex h-full flex-col justify-between rounded-3xl border border-[#CBE5B0] bg-white p-6 sm:p-9 shadow-[0_14px_34px_rgba(22,48,27,0.07)] space-y-6"
+              className="flex h-full min-w-0 flex-col justify-between rounded-3xl border border-[#CBE5B0] bg-white p-5 sm:p-9 shadow-[0_14px_34px_rgba(22,48,27,0.07)] space-y-6"
             >
               <div className="space-y-5">
                 <div className="border-b border-[#EEF7E1] pb-4">

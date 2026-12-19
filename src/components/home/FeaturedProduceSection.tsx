@@ -122,7 +122,7 @@ export function FeaturedProduceSection({
   return (
     <ScrollBlurSection
       id="featured-catalog"
-      className="bg-lagoon-band py-18 sm:py-24 border-t border-[#93D486]"
+      className="bg-gradient-to-b from-[#EEF7E1] via-[#E5F4D5] to-[#F6FBF0] py-18 sm:py-24"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
         <div className="max-w-xl">
@@ -172,11 +172,11 @@ export function FeaturedProduceSection({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#DCEFC4] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#E5F4D5] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#CFEAB9] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#E5F4D5] to-transparent"
         />
 
         <div

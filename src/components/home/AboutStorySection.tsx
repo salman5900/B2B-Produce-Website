@@ -31,7 +31,7 @@ export function AboutStorySection() {
   return (
     <ScrollBlurSection
       id="wholesale-standards"
-      className="scroll-mt-20 bg-lagoon-mist py-16 sm:py-24 border-t border-[#93D486]"
+      className="scroll-mt-20 bg-gradient-to-b from-[#F6FBF0] via-[#FFFFFF] to-[#EEF7E1] py-16 sm:py-24"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         {/* Left: Template-style Editorial Copy */}

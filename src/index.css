@@ -121,8 +121,8 @@
 .bg-lagoon-hero {
   background:
     radial-gradient(circle at 12% 18%, rgba(147, 212, 134, 0.45), transparent 46%),
-    radial-gradient(circle at 88% 82%, rgba(100, 179, 124, 0.34), transparent 48%),
-    linear-gradient(145deg, #dcefc4 0%, #ffffff 48%, #dcefc4 100%);
+    radial-gradient(circle at 88% 82%, rgba(100, 179, 124, 0.28), transparent 48%),
+    linear-gradient(165deg, #dcefc4 0%, #ffffff 55%, #f6fbf0 100%);
 }
 
 .bg-lagoon-canvas {
