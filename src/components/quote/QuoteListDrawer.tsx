@@ -69,7 +69,7 @@ export function QuoteListDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0.14 : 0.24 }}
             onClick={closeDrawer}
-            className="fixed inset-0 bg-[#16301B]/45 backdrop-blur-[3px] md:bg-[#16301B]/55"
+            className="fixed inset-0 bg-[#16301B]/45 backdrop-blur-sm md:bg-[#16301B]/40 md:backdrop-blur-md"
             aria-hidden="true"
           />
 
@@ -111,9 +111,9 @@ export function QuoteListDrawer() {
                   : { duration: 0.44, delay: 0.16, ease: [0.34, 1.25, 0.64, 1] }
             }
             style={{ transformOrigin: isDesktop ? 'center center' : 'top center' }}
-            className="fixed top-[5.25rem] inset-x-3 bottom-3 md:static md:inset-auto z-10 flex md:h-auto md:max-h-[85vh] md:min-h-[420px] md:w-full md:max-w-lg flex-col rounded-3xl border border-[#CBE5B0] bg-white shadow-[0_24px_56px_rgba(22,48,27,0.22)] md:shadow-2xl overflow-hidden"
+            className="fixed top-[5.25rem] inset-x-3 bottom-3 md:static md:inset-auto z-10 flex md:h-auto md:max-h-[85vh] md:min-h-[460px] md:w-full md:max-w-2xl flex-col rounded-3xl border border-[#CBE5B0]/90 bg-white shadow-[0_24px_56px_rgba(22,48,27,0.22)] md:shadow-[0_28px_72px_rgba(22,48,27,0.24)] overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-[#CBE5B0] px-5 py-4 md:px-6 md:py-5">
+            <div className="flex items-center justify-between border-b border-[#CBE5B0] px-5 py-4 md:px-8 md:py-5">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="h-5 w-5 text-[#457A4C]" aria-hidden="true" />
                 <h2 className="font-display text-lg font-extrabold text-[#16301B]">
@@ -131,27 +131,27 @@ export function QuoteListDrawer() {
             </div>
 
             {entries.length === 0 ? (
-              <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF7E1] text-[#457A4C]">
-                  <ShoppingBag className="h-6 w-6" aria-hidden="true" />
+              <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 md:px-12 md:py-14 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#EEF7E1] text-[#457A4C]">
+                  <ShoppingBag className="h-7 w-7" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-[#16301B]">
+                <h3 className="mt-5 font-display text-xl font-bold text-[#16301B]">
                   Your Quote List is empty
                 </h3>
-                <p className="mt-2 max-w-xs text-sm text-[#3E5C44]">
+                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#3E5C44]">
                   Add Produce Items from the catalog to send one consolidated wholesale rate request on WhatsApp.
                 </p>
                 <Link
                   to="/products"
                   onClick={closeDrawer}
-                  className="mt-6 rounded-full bg-[#457A4C] px-6 py-2.5 font-display text-sm font-bold text-white hover:bg-[#16301B]"
+                  className="mt-7 rounded-full bg-[#457A4C] px-7 py-3 font-display text-sm font-bold text-white hover:bg-[#16301B]"
                 >
                   Browse {PRODUCE_ITEMS.length} Produce Items
                 </Link>
               </div>
             ) : (
               <>
-                <div className="no-scrollbar flex-1 overflow-y-auto px-6 py-4 space-y-4">
+                <div className="no-scrollbar flex-1 overflow-y-auto px-6 py-4 md:px-8 md:py-6 space-y-4">
                   {entries.map(({ item, quantity, packUnit }) => (
                     <div
                       key={item.id}
@@ -227,7 +227,7 @@ export function QuoteListDrawer() {
                   ))}
                 </div>
 
-                <div className="border-t border-[#CBE5B0] bg-[#F6FBF0] px-6 py-5 space-y-4">
+                <div className="border-t border-[#CBE5B0] bg-[#F6FBF0] px-6 py-5 md:px-8 md:py-6 space-y-4">
                   <div>
                     <label
                       htmlFor="quote-buyer-note"
