@@ -164,7 +164,11 @@ export function ProduceDetailModal({
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(22,48,27,0.18)]"
+                  className={
+                    item.id === 'fr-10'
+                      ? 'max-h-56 w-full rounded-2xl object-cover shadow-[0_14px_24px_rgba(22,48,27,0.18)]'
+                      : 'max-h-56 w-auto object-contain drop-shadow-[0_18px_28px_rgba(22,48,27,0.18)]'
+                  }
                 />
                 <span
                   className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white ${

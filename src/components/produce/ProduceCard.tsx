@@ -48,19 +48,25 @@ export function ProduceCard({
 
       <div className="pointer-events-none flex flex-1 flex-col">
         <div
-          className={`relative flex h-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl p-4 transition-colors duration-200 ${
-            isFruit
-              ? 'bg-[#FEF3C7] group-hover:bg-[#FDE68A]'
-              : isEgg
-                ? 'bg-[#FFFBEB] group-hover:bg-[#FEF3C7]'
-                : 'bg-[#ECFDF5] group-hover:bg-[#D1FAE5]'
+          className={`relative flex h-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl transition-colors duration-200 ${
+            item.id === 'fr-10'
+              ? 'p-0 bg-[#FEF3C7]'
+              : isFruit
+                ? 'p-4 bg-[#FEF3C7] group-hover:bg-[#FDE68A]'
+                : isEgg
+                  ? 'p-4 bg-[#FFFBEB] group-hover:bg-[#FEF3C7]'
+                  : 'p-4 bg-[#ECFDF5] group-hover:bg-[#D1FAE5]'
           }`}
         >
           <img
             src={item.image}
             alt={item.name}
             loading="eager"
-            className="max-h-36 w-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            className={
+              item.id === 'fr-10'
+                ? 'h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
+                : 'max-h-36 w-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
+            }
           />
           <span
             className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white ${
