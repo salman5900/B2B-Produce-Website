@@ -1,16 +1,18 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Check,
   Clock,
   Copy,
   ExternalLink,
   Mail,
+  Maximize2,
   MessageCircle,
   Navigation,
   Phone,
   ShoppingBag,
+  X,
 } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   buildWhatsAppUrl,
   BUSINESS_CONFIG,
@@ -36,6 +38,21 @@ export function ContactPage() {
   const [requirements, setRequirements] = useState('');
   const [includeQuoteList, setIncludeQuoteList] = useState(true);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [mapModalOpen, setMapModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mapModalOpen) return;
+    const prevBody = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMapModalOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevBody;
+    };
+  }, [mapModalOpen]);
 
   const handleCopyAddress = async () => {
     try {
@@ -119,21 +136,25 @@ export function ContactPage() {
             transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 min-w-0 flex flex-col gap-6"
           >
-            {/* Al Aweer Market Location Card with Real Map Image */}
+            {/* Al Aweer Market Location Card — Click to Expand Interactive Map */}
             <div className="overflow-hidden rounded-3xl border border-[#CBE5B0] bg-white shadow-[0_14px_34px_rgba(22,48,27,0.07)]">
-              <a
-                href={BUSINESS_CONFIG.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block relative h-44 w-full overflow-hidden border-b border-[#CBE5B0]"
-                aria-label="Open Shop No. 158, Al Aweer Central Market on Google Maps"
+              <button
+                type="button"
+                onClick={() => setMapModalOpen(true)}
+                aria-label="Expand interactive map of Shop No. 158, Al Aweer Central Market"
+                className="group relative block h-48 w-full overflow-hidden border-b border-[#CBE5B0] bg-[#EEF7E1] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#457A4C]"
               >
                 <img
                   src="/assets/editorial/al-aweer-map.webp"
-                  alt="Map of Central Fruit and Vegetable Market, Al Aweer, Dubai"
+                  alt="Map preview of Central Fruit and Vegetable Market, Al Aweer, Dubai"
+                  decoding="async"
                   className="h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
-              </a>
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#CBE5B0] bg-white/95 px-3 py-1.5 font-display text-[11px] font-bold text-[#16301B] shadow-md backdrop-blur-sm transition-colors group-hover:bg-[#DCEFC4]">
+                  <Maximize2 className="h-3 w-3 text-[#457A4C]" aria-hidden="true" />
+                  <span>Tap to Explore Map</span>
+                </span>
+              </button>
 
               <div className="p-6">
                 <h2 className="font-display text-lg font-extrabold text-[#16301B]">
@@ -360,6 +381,92 @@ export function ContactPage() {
           </motion.div>
         </div>
       </div>
+
+      {/* Expandable Interactive Map Pop-up Modal */}
+      <AnimatePresence>
+        {mapModalOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-start md:items-center justify-center pt-[5.25rem] pb-4 px-3.5 md:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Interactive Map — Al Aweer Central Fruit and Vegetable Market"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0.14 : 0.2 }}
+              onClick={() => setMapModalOpen(false)}
+              className="fixed inset-0 bg-[#16301B]/60"
+              aria-hidden="true"
+            />
+
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 12, scale: 0.94 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 8, scale: 0.95 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0.14 : 0.24,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="transform-gpu will-change-transform relative z-10 flex max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#CBE5B0] bg-white shadow-2xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CBE5B0] px-5 py-4 sm:px-6">
+                <div className="min-w-0">
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-[#16301B] truncate">
+                    Shop No. 158, Block No. 4 · Al Aweer, Dubai
+                  </h2>
+                  <p className="text-xs text-[#3E5C44]">
+                    Drag to pan · Two-finger pinch or Ctrl + scroll to zoom
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={BUSINESS_CONFIG.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#457A4C] px-4 py-2 font-display text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#35613B]"
+                  >
+                    <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Directions in Google Maps</span>
+                    <span className="sm:hidden">Google Maps</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setMapModalOpen(false)}
+                    aria-label="Close interactive map"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#CBE5B0] bg-[#F6FBF0] text-[#16301B] hover:bg-[#DCEFC4] transition-colors cursor-pointer"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="h-[55dvh] sm:h-[65vh] w-full bg-[#EEF7E1]">
+                <iframe
+                  title="KN Produce — Shop No. 158, Block No. 4, Al Aweer Central Market, Dubai"
+                  src="https://maps.google.com/maps?q=25.177599,55.3901215&z=16&output=embed"
+                  loading="eager"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

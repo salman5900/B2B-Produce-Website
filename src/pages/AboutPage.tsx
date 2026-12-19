@@ -113,7 +113,7 @@ export function AboutPage() {
                 </div>
                 <div className="overflow-hidden rounded-2xl bg-[#EAF7EE] border border-[#059669]/20 aspect-[4/3]">
                   <img
-                    src="/assets/editorial/hero-veg-calm.webp"
+                    src="/assets/editorial/hero-veg-fresh.webp"
                     alt="Fresh hydrocooled vegetables"
                     className="h-full w-full object-cover object-center"
                   />

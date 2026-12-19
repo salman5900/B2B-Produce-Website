@@ -40,15 +40,15 @@ const HERO_CARDS: HeroCardData[] = [
     alt: 'Fresh citrus fruits, oranges, lemons, and orchard apples arranged in warm market light',
     pillTitle: 'Fresh Fruits',
     title: 'Fresh Orchard & Tropical Fruits',
-    subtitle: '9 Export & Table Lines',
+    subtitle: '10 Export & Table Lines',
     summary:
-      'Sun-ripened Alphonso mangoes, crisp Royal Gala apples, Valencia juicing oranges, ruby pomegranates, berries, and table grapes — size-calibrated and Brix-checked before dispatch.',
+      'Sun-ripened Alphonso mangoes, Navel oranges, crisp Royal Gala apples, Valencia juicing oranges, ruby pomegranates, berries, and table grapes — size-calibrated and Brix-checked before dispatch.',
     highlights: [
-      '9 active fruit lines packed daily in 4.5 kg–18 kg ventilated cartons',
+      '10 active fruit lines packed daily in 4.5 kg–18 kg ventilated cartons',
       'Ripeness-staged for hotel breakfast buffets, pastry & juicing kitchens',
       'Live market rates quoted directly via WhatsApp per carton or pallet',
     ],
-    ctaLabel: 'Browse 9 Fruit Lines',
+    ctaLabel: 'Browse 10 Fruit Lines',
     ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#FFF6DC] text-[#9A4E04]',
     icon: PackageCheck,
@@ -57,7 +57,7 @@ const HERO_CARDS: HeroCardData[] = [
   },
   {
     id: 'vegetables-collection',
-    image: '/assets/editorial/hero-veg-calm.webp',
+    image: '/assets/editorial/hero-veg-fresh.webp',
     alt: 'Overhead culinary arrangement of fresh heirloom vegetables, broccoli, and greens',
     pillTitle: 'Fresh Vegetables',
     title: 'Fresh Field & Hydrocooled Vegetables',
@@ -86,11 +86,11 @@ const HERO_CARDS: HeroCardData[] = [
     summary:
       'Build combined fruit and vegetable orders across kg, Crate, Carton, and full Pallet formats — inspected manually prior to morning or evening receiving dock dispatch.',
     highlights: [
-      'Consolidate 18+ fresh lines into a single WhatsApp Quote List',
+      'Consolidate 20+ fresh lines into a single WhatsApp Quote List',
       'Flexible wholesale MOQs tailored to commercial kitchens & retail shelves',
       'Direct rate confirmation with zero stale catalog tables',
     ],
-    ctaLabel: 'Open Full 18-Item Catalog',
+    ctaLabel: 'Open Full 20-Item Catalog',
     ctaTo: '/products',
     badgeColor: 'bg-[#EEF7E1] text-[#457A4C]',
     icon: Truck,
@@ -172,16 +172,14 @@ export function HeroSection() {
   };
 
   const originOffset = (() => {
-    if (!inspected || typeof window === 'undefined') return { x: 0, y: 24 };
-    const maxShiftX = Math.min(window.innerWidth * 0.24, 180);
-    const maxShiftY = Math.min(window.innerHeight * 0.24, 160);
+    if (!inspected || typeof window === 'undefined') return { x: 0, y: 12 };
     const rawX =
       inspected.originRect.left + inspected.originRect.width / 2 - window.innerWidth / 2;
     const rawY =
       inspected.originRect.top + inspected.originRect.height / 2 - window.innerHeight / 2;
     return {
-      x: Math.max(-maxShiftX, Math.min(maxShiftX, rawX * 0.6)),
-      y: Math.max(-maxShiftY, Math.min(maxShiftY, rawY * 0.6)),
+      x: Math.max(-24, Math.min(24, rawX * 0.08)),
+      y: Math.max(-20, Math.min(20, rawY * 0.08)),
     };
   })();
 
@@ -325,7 +323,7 @@ export function HeroSection() {
       <AnimatePresence>
         {inspected && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-start md:items-center justify-center pt-[5.25rem] pb-4 px-3.5 md:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={inspected.card.title}
@@ -334,7 +332,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0.14 : 0.22 }}
+              transition={{ duration: prefersReducedMotion ? 0.14 : 0.2 }}
               onClick={() => setInspected(null)}
               className="fixed inset-0 bg-[#16301B]/55"
               aria-hidden="true"
@@ -344,35 +342,36 @@ export function HeroSection() {
               initial={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, x: originOffset.x, y: originOffset.y, scale: 0.82 }
+                  : { opacity: 0, x: originOffset.x, y: originOffset.y, scale: 0.94 }
               }
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
               exit={
                 prefersReducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, x: originOffset.x * 0.8, y: originOffset.y * 0.8, scale: 0.86 }
+                  : { opacity: 0, x: originOffset.x * 0.6, y: originOffset.y * 0.6, scale: 0.95 }
               }
-              transition={{ duration: prefersReducedMotion ? 0.14 : 0.34, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-[#CBE5B0]"
+              transition={{ duration: prefersReducedMotion ? 0.14 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="no-scrollbar transform-gpu will-change-transform relative z-10 max-h-[calc(100dvh-6.25rem)] md:max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white shadow-xl border border-[#CBE5B0]"
             >
               <button
                 type="button"
                 onClick={() => setInspected(null)}
                 aria-label="Close category overview"
-                className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-[#EEF7E1] cursor-pointer"
+                className="absolute right-3.5 top-3.5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#16301B] shadow-md border border-[#CBE5B0] hover:bg-[#EEF7E1] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <div className={`h-48 sm:h-56 w-full overflow-hidden ${inspected.card.bgClass}`}>
+              <div className={`h-44 sm:h-52 w-full shrink-0 overflow-hidden ${inspected.card.bgClass}`}>
                 <img
                   src={inspected.card.image}
                   alt={inspected.card.alt}
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
 
-              <div className="p-6 sm:p-8">
+              <div className="p-5 sm:p-8">
                 {inspected.card.subtitle && (
                   <span
                     className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${inspected.card.badgeColor}`}
@@ -397,22 +396,22 @@ export function HeroSection() {
                   ))}
                 </ul>
 
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
                   <Link
                     to={inspected.card.ctaTo}
                     onClick={() => setInspected(null)}
-                    className="btn-wipe-cobalt inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-sm font-bold shadow-sm"
+                    className="btn-wipe-cobalt inline-flex min-h-11 w-full sm:w-auto sm:flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-sm font-bold shadow-sm"
                   >
                     <span>{inspected.card.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </Link>
                   <a
                     href={generalWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-5 py-3 font-display text-sm font-bold text-[#16301B] hover:bg-[#EEF7E1]"
+                    className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-5 py-3 font-display text-sm font-bold text-[#16301B] hover:bg-[#EEF7E1]"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>WhatsApp</span>
                   </a>
                 </div>
