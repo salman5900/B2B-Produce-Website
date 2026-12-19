@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
+import { InteractiveAlAweerMap } from '../components/contact/InteractiveAlAweerMap';
 import {
   buildWhatsAppUrl,
   BUSINESS_CONFIG,
@@ -142,13 +143,13 @@ export function ContactPage() {
                 type="button"
                 onClick={() => setMapModalOpen(true)}
                 aria-label="Expand interactive map of Shop No. 158, Al Aweer Central Market"
-                className="group relative block h-48 w-full overflow-hidden border-b border-[#CBE5B0] bg-[#EEF7E1] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#457A4C]"
+                className="group relative block h-56 sm:h-48 w-full overflow-hidden border-b border-[#CBE5B0] bg-[#EEF7E1] text-left cursor-pointer touch-pan-y focus-visible:outline-2 focus-visible:outline-[#457A4C]"
               >
                 <img
                   src="/assets/editorial/al-aweer-map.webp"
                   alt="Map preview of Central Fruit and Vegetable Market, Al Aweer, Dubai"
                   decoding="async"
-                  className="h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover scale-[1.14] sm:scale-100 transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.18] sm:group-hover:scale-[1.03]"
                 />
                 <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[#CBE5B0] bg-white/95 px-3 py-1.5 font-display text-[11px] font-bold text-[#16301B] shadow-md backdrop-blur-sm transition-colors group-hover:bg-[#DCEFC4]">
                   <Maximize2 className="h-3 w-3 text-[#457A4C]" aria-hidden="true" />
@@ -425,7 +426,7 @@ export function ContactPage() {
                     Shop No. 158, Block No. 4 · Al Aweer, Dubai
                   </h2>
                   <p className="text-xs text-[#3E5C44]">
-                    Drag to pan · Two-finger pinch or Ctrl + scroll to zoom
+                    Drag with one finger to move · Pinch or scroll to zoom
                   </p>
                 </div>
 
@@ -453,15 +454,8 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="h-[55dvh] sm:h-[65vh] w-full bg-[#EEF7E1]">
-                <iframe
-                  title="KN Produce — Shop No. 158, Block No. 4, Al Aweer Central Market, Dubai"
-                  src="https://maps.google.com/maps?q=25.177599,55.3901215&z=16&output=embed"
-                  loading="eager"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                />
+              <div className="h-[58dvh] sm:h-[65vh] w-full bg-[#EEF7E1]">
+                <InteractiveAlAweerMap />
               </div>
             </motion.div>
           </div>
