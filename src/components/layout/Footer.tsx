@@ -5,6 +5,7 @@ import {
   BUSINESS_CONFIG,
   formatGeneralInquiryMessage,
 } from '../../config/business';
+import { CATALOG_STATS } from '../../data/produce';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -48,7 +49,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/products" className="hover:text-[#457A4C] transition-colors">
-                  Produce Catalog (181 Items)
+                  Produce Catalog ({CATALOG_STATS.total} Items)
                 </Link>
               </li>
               <li>

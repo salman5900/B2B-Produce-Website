@@ -27,22 +27,30 @@ export function Navbar() {
   const mobileBarRef = useRef<HTMLDivElement>(null);
   const leftPillRef = useRef<HTMLDivElement>(null);
   const rightPillRef = useRef<HTMLDivElement>(null);
-  const [pillMetrics, setPillMetrics] = useState({ barW: 358, leftW: 148, rightW: 108 });
+  const [pillMetrics, setPillMetrics] = useState<{ barW: number; leftW: number; rightW: number } | null>(null);
 
   useEffect(() => {
     const measure = () => {
-      const barW = mobileBarRef.current?.offsetWidth || 358;
-      const leftW = leftPillRef.current?.offsetWidth || 148;
-      const rightW = rightPillRef.current?.offsetWidth || 108;
+      const barW = mobileBarRef.current?.offsetWidth;
+      const leftW = leftPillRef.current?.offsetWidth;
+      const rightW = rightPillRef.current?.offsetWidth;
+      if (!barW || !leftW || !rightW) return;
       setPillMetrics((prev) =>
-        prev.barW === barW && prev.leftW === leftW && prev.rightW === rightW
+        prev && prev.barW === barW && prev.leftW === leftW && prev.rightW === rightW
           ? prev
           : { barW, leftW, rightW }
       );
     };
     measure();
+    const ro = new ResizeObserver(measure);
+    if (mobileBarRef.current) ro.observe(mobileBarRef.current);
+    if (leftPillRef.current) ro.observe(leftPillRef.current);
+    if (rightPillRef.current) ro.observe(rightPillRef.current);
     window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, [totalCount]);
 
   useEffect(() => {
@@ -107,6 +115,8 @@ export function Navbar() {
               alt={BUSINESS_CONFIG.legalName}
               width={48}
               height={35}
+              loading="eager"
+              fetchPriority="high"
               className="h-9 sm:h-10 w-auto drop-shadow-[0_2px_6px_rgba(22,48,27,0.16)]"
             />
             <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#16301B]">
@@ -179,8 +189,8 @@ export function Navbar() {
             initial={false}
             animate={{
               width: pillExpanded
-                ? Math.ceil(pillMetrics.barW / 2) + 18
-                : pillMetrics.leftW,
+                ? Math.ceil((pillMetrics?.barW ?? 360) / 2) + 18
+                : (pillMetrics?.leftW ?? 'auto'),
             }}
             transition={
               prefersReducedMotion
@@ -198,8 +208,8 @@ export function Navbar() {
             initial={false}
             animate={{
               width: pillExpanded
-                ? Math.ceil(pillMetrics.barW / 2) + 18
-                : pillMetrics.rightW,
+                ? Math.ceil((pillMetrics?.barW ?? 360) / 2) + 18
+                : (pillMetrics?.rightW ?? 'auto'),
             }}
             transition={
               prefersReducedMotion
@@ -241,6 +251,8 @@ export function Navbar() {
                 alt={BUSINESS_CONFIG.legalName}
                 width={36}
                 height={26}
+                loading="eager"
+                fetchPriority="high"
                 animate={
                   prefersReducedMotion
                     ? undefined

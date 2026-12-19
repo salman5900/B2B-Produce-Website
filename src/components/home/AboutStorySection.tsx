@@ -1,30 +1,13 @@
-import { ArrowRight, CheckCircle2, PackageCheck, ShieldCheck, ThermometerSnowflake } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BUSINESS_CONFIG } from '../../config/business';
+import { CATALOG_STATS } from '../../data/produce';
 import { ScrollBlurSection } from '../motion/ScrollBlurSection';
 
 const PILLARS = [
-  '18+ graded fruit & vegetable lines sourced across peak seasonal regions',
-  'Flexible wholesale Pack Units in kg, Crate, Carton & full Pallet runs',
-  'Direct WhatsApp rate desk with no stale pricing tables or checkout delays',
-];
-
-const CAPABILITIES = [
-  {
-    icon: ThermometerSnowflake,
-    title: 'Temperature-Segmented Staging',
-    copy: 'Leafy greens, brassicas, citrus, and tropical fruits held across calibrated cold rooms before dispatch.',
-  },
-  {
-    icon: PackageCheck,
-    title: 'Trade-Ready Pack Formats',
-    copy: 'Uniformly calibrated sizing shipped in ventilated export cartons, perforated crates, and full pallets.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Direct Live Market Quoting',
-    copy: 'Zero static markups — check specifications online and confirm live daily rates directly on WhatsApp.',
-  },
+  `${CATALOG_STATS.total} graded produce lines across temperature-controlled bays`,
+  'Packed in kg, Crate, Carton & full Pallet formats',
+  'Direct live market rates quoted on WhatsApp',
 ];
 
 export function AboutStorySection() {
@@ -33,15 +16,15 @@ export function AboutStorySection() {
       id="wholesale-standards"
       className="scroll-mt-20 bg-gradient-to-b from-[#F6FBF0] via-[#FFFFFF] to-[#EEF7E1] py-16 sm:py-24"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
-        {/* Left: Template-style Editorial Copy */}
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
+        {/* Left: Concise Editorial Copy */}
         <div className="lg:col-span-6">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B] leading-[1.1]">
             Wholesale fresh produce built around kitchen and shelf reality.
           </h2>
 
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#3E5C44]">
-            {BUSINESS_CONFIG.legalName} supplies hotels, restaurants, catering kitchens, and retail supermarkets with consistent daily harvests. Because wholesale produce markets move hour by hour, we skip static price sheets and quote live rates directly over WhatsApp.
+            {BUSINESS_CONFIG.legalName} supplies hotels, restaurants, catering kitchens, and supermarkets with consistent daily harvests. Request live daily market rates directly on WhatsApp.
           </p>
 
           <ul className="mt-7 space-y-3.5">
@@ -71,34 +54,25 @@ export function AboutStorySection() {
               to="/products"
               className="inline-flex min-h-11 items-center px-2 font-display text-sm font-bold text-[#457A4C] underline underline-offset-4 hover:text-[#16301B]"
             >
-              View Full 18-Item Catalog
+              View Full {CATALOG_STATS.total}-Item Catalog
             </Link>
           </div>
         </div>
 
-        {/* Right: Clean Template-Style Capabilities Stack */}
-        <div className="lg:col-span-6 space-y-4">
-          {CAPABILITIES.map((cap) => {
-            const Icon = cap.icon;
-            return (
-              <div
-                key={cap.title}
-                className="flex items-start gap-4 rounded-2xl border border-[#CBE5B0] bg-[#F6FBF0] p-5 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 hover:border-[#457A4C]/25 hover:bg-[#EEF7E1] hover:shadow-sm"
-              >
-                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#457A4C] text-white">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-extrabold text-[#16301B]">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#3E5C44]">
-                    {cap.copy}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        {/* Right: Single Featured Real Cold-Storage Photo */}
+        <div className="lg:col-span-6 flex justify-center lg:justify-end">
+          <div className="relative w-full max-w-[460px] aspect-[3/4] max-h-[540px] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-[#EEF7E1] shadow-sm">
+            <img
+              src="/assets/facility/apple-cold-staging.webp"
+              alt="Chilled wholesale apple cartons staged on stainless steel racks inside KN Produce cold storage room"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-center"
+            />
+            <span className="absolute bottom-4 left-4 inline-flex items-center rounded-full bg-white/92 px-3.5 py-1.5 font-display text-xs font-extrabold text-[#16301B] backdrop-blur-sm shadow-sm">
+              Al Aweer · Cold Staging
+            </span>
+          </div>
         </div>
       </div>
     </ScrollBlurSection>

@@ -2,7 +2,7 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PRODUCE_ITEMS, type ProduceItem } from '../../data/produce';
+import { CATALOG_STATS, PRODUCE_ITEMS, type ProduceItem } from '../../data/produce';
 import { ScrollBlurSection } from '../motion/ScrollBlurSection';
 import { ProduceCard } from '../produce/ProduceCard';
 import type { OriginRect } from '../produce/ProduceDetailModal';
@@ -135,22 +135,22 @@ export function FeaturedProduceSection({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {/* Desktop Pause Control Only (hidden on mobile per touch-drag UX) */}
+          {/* Compact Pause/Resume Control (Desktop & Mobile) */}
           <button
             type="button"
             onClick={() => setUserPaused((prev) => !prev)}
             aria-pressed={userPaused}
-            className="hidden md:inline-flex min-h-11 items-center gap-2 rounded-full border border-[#CBE5B0] bg-white px-4 py-2 font-display text-xs sm:text-sm font-bold text-[#16301B] shadow-xs transition-colors hover:bg-[#EEF7E1] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#CBE5B0] bg-white px-4 py-2 font-display text-xs sm:text-sm font-bold text-[#16301B] shadow-xs transition-colors hover:bg-[#EEF7E1] cursor-pointer"
           >
             {userPaused ? (
               <>
                 <Play className="h-3.5 w-3.5 text-[#457A4C]" aria-hidden="true" />
-                <span>Resume Carousel</span>
+                <span>Resume</span>
               </>
             ) : (
               <>
                 <Pause className="h-3.5 w-3.5 text-[#457A4C]" aria-hidden="true" />
-                <span>Pause Carousel</span>
+                <span>Pause</span>
               </>
             )}
           </button>
@@ -159,7 +159,7 @@ export function FeaturedProduceSection({
             to="/products"
             className="btn-wipe-cobalt inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs sm:text-sm font-bold shadow-sm"
           >
-            <span>Browse All 18 Products</span>
+            <span>Browse All {CATALOG_STATS.total} Products</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -202,11 +202,12 @@ export function FeaturedProduceSection({
               {featuredItems.map((item) => (
                 <div
                   key={`${dupIndex}-${item.id}`}
-                  className="w-[272px] sm:w-[308px] shrink-0"
+                  className="w-[280px] sm:w-[308px] shrink-0"
                 >
                   <ProduceCard
                     item={item}
                     isSelected={selectedId === item.id}
+                    headingAs={dupIndex === 1 ? 'p' : 'h3'}
                     onInspect={onInspectItem}
                   />
                 </div>

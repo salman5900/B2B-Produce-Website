@@ -11,6 +11,7 @@ import { rectFromEvent, type OriginRect } from './ProduceDetailModal';
 interface ProduceCardProps {
   item: ProduceItem;
   isSelected?: boolean;
+  headingAs?: 'h3' | 'p';
   onInspect: (item: ProduceItem, rect: OriginRect) => void;
 }
 
@@ -33,13 +34,19 @@ const FULL_BLEED_IMAGES = new Set([
   '/assets/produce/fresh-herbs.webp',
   '/assets/produce/beetroot-radish.webp',
   '/assets/produce/dragon-fruit.webp',
+  '/assets/produce/figs.webp',
+  '/assets/produce/red-grapes.webp',
+  '/assets/produce/mandarin.webp',
+  '/assets/produce/cherry-tomato.webp',
 ]);
 
 export function ProduceCard({
   item,
   isSelected = false,
+  headingAs = 'h3',
   onInspect,
 }: ProduceCardProps) {
+  const HeadingTag = headingAs;
   const { addItem, isInList } = useQuoteList();
   const inList = isInList(item.id);
   const isFruit = item.category === 'fruits';
@@ -56,7 +63,7 @@ export function ProduceCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col justify-between rounded-3xl border border-[#CBE5B0] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#457A4C]/35 hover:shadow-md ${
+      className={`group relative flex h-full w-full flex-col justify-between rounded-3xl border border-[#CBE5B0] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#457A4C]/35 hover:shadow-md ${
         isSelected ? 'opacity-45 pointer-events-none' : ''
       }`}
     >
@@ -101,29 +108,12 @@ export function ProduceCard({
         </div>
 
         <div className="mt-4 flex flex-1 flex-col">
-          <h3 className="font-display text-lg font-extrabold tracking-tight text-[#16301B]">
+          <HeadingTag className="font-display text-lg font-extrabold tracking-tight text-[#16301B]">
             {item.name}
-          </h3>
-          <p className="mt-1 text-xs font-medium text-[#3E5C44]">
+          </HeadingTag>
+          <p className="mt-1 text-xs font-medium text-[#3E5C44] line-clamp-2">
             {item.origin} · {item.grade}
           </p>
-
-          <div className="mt-auto pt-3.5">
-            <dl className="grid grid-cols-2 gap-2 border-t border-[#CBE5B0] pt-3 text-xs">
-              <div>
-                <dt className="text-[#3E5C44]">Pack / Weight</dt>
-                <dd className="font-bold text-[#16301B]">{item.packSpec}</dd>
-              </div>
-              <div>
-                <dt className="text-[#3E5C44]">Unit Price</dt>
-                <dd className="font-bold text-[#457A4C] tabular-nums">
-                  {item.unitPriceAed != null
-                    ? `AED ${item.unitPriceAed.toFixed(2)}`
-                    : 'Daily Rate'}
-                </dd>
-              </div>
-            </dl>
-          </div>
         </div>
       </div>
 

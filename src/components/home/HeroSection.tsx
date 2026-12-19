@@ -14,6 +14,7 @@ import {
   buildWhatsAppUrl,
   formatGeneralInquiryMessage,
 } from '../../config/business';
+import { CATALOG_STATS } from '../../data/produce';
 import { rectFromEvent, type OriginRect } from '../produce/ProduceDetailModal';
 
 interface HeroCardData {
@@ -36,19 +37,19 @@ interface HeroCardData {
 const HERO_CARDS: HeroCardData[] = [
   {
     id: 'fruits-collection',
-    image: '/assets/editorial/hero-fruits-calm.webp',
-    alt: 'Fresh citrus fruits, oranges, lemons, and orchard apples arranged in warm market light',
+    image: '/assets/facility/citrus-pears-aisle.webp',
+    alt: 'Chilled wholesale citrus and pear cartons staged inside KN Produce cold room at Al Aweer',
     pillTitle: 'Fresh Fruits',
     title: 'Fresh Orchard & Tropical Fruits',
-    subtitle: '10 Export & Table Lines',
+    subtitle: `${CATALOG_STATS.fruits} Export & Table Lines`,
     summary:
       'Sun-ripened Alphonso mangoes, Navel oranges, crisp Royal Gala apples, Valencia juicing oranges, ruby pomegranates, berries, and table grapes — size-calibrated and Brix-checked before dispatch.',
     highlights: [
-      '10 active fruit lines packed daily in 4.5 kg–18 kg ventilated cartons',
+      `${CATALOG_STATS.fruits} active fruit lines packed daily in ventilated cartons`,
       'Ripeness-staged for hotel breakfast buffets, pastry & juicing kitchens',
-      'Live market rates quoted directly via WhatsApp per carton or pallet',
+      'Live market rates confirmed directly via WhatsApp per carton or pallet',
     ],
-    ctaLabel: 'Browse 10 Fruit Lines',
+    ctaLabel: `Browse ${CATALOG_STATS.fruits} Fruit Lines`,
     ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#FFF6DC] text-[#9A4E04]',
     icon: PackageCheck,
@@ -59,7 +60,7 @@ const HERO_CARDS: HeroCardData[] = [
     id: 'vegetables-collection',
     image: '/assets/editorial/storefront-shop158-clean.webp',
     alt: 'Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai',
-    pillTitle: 'Shop 158 · Al Aweer',
+    pillTitle: 'Shop 158',
     title: 'Kanhaiya Nishad Wholesale Bay 158',
     subtitle: 'Al Aweer Central Market · Dubai',
     summary:
@@ -69,7 +70,7 @@ const HERO_CARDS: HeroCardData[] = [
       'Packed in perforated crates, 20 kg bulk mesh sacks, or loose prep cartons',
       'Consistent morning bay dispatch for restaurants, caterers & supermarkets',
     ],
-    ctaLabel: 'Browse 9 Vegetable Lines',
+    ctaLabel: `Browse ${CATALOG_STATS.vegetables} Vegetable Lines`,
     ctaTo: '/products?category=vegetables',
     badgeColor: 'bg-[#E7F7ED] text-[#146C34]',
     icon: Sprout,
@@ -78,19 +79,19 @@ const HERO_CARDS: HeroCardData[] = [
   },
   {
     id: 'harvest-mixed',
-    image: '/assets/editorial/hero-harvest-calm.webp',
-    alt: 'Fresh green cucumbers, golden tomatoes, and culinary herbs on natural wood',
-    pillTitle: 'Crate & Carton Packs',
+    image: '/assets/editorial/hero-fruits-calm.webp',
+    alt: 'Fresh citrus fruits, oranges, lemons, and orchard apples arranged in warm market light',
+    pillTitle: 'Bulk Packs',
     title: 'Graded Crate & Carton Supply',
     subtitle: 'Mixed HoReCa & Retail Runs',
     summary:
       'Build combined fruit and vegetable orders across kg, Crate, Carton, and full Pallet formats — inspected manually prior to morning or evening receiving dock dispatch.',
     highlights: [
-      'Consolidate 20+ fresh lines into a single WhatsApp Quote List',
+      `Consolidate ${CATALOG_STATS.total} fresh lines into a single WhatsApp Quote List`,
       'Flexible wholesale MOQs tailored to commercial kitchens & retail shelves',
-      'Direct rate confirmation with zero stale catalog tables',
+      'Indicative catalog rates with final confirmation directly on WhatsApp',
     ],
-    ctaLabel: 'Open Full 20-Item Catalog',
+    ctaLabel: `Open ${CATALOG_STATS.total}-Item Catalog`,
     ctaTo: '/products',
     badgeColor: 'bg-[#EEF7E1] text-[#457A4C]',
     icon: Truck,
@@ -284,30 +285,37 @@ export function HeroSection() {
                   <img
                     src={card.image}
                     alt={card.alt}
+                    loading="eager"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-center transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
 
                   <div
-                    className={`absolute rounded-xl sm:rounded-2xl bg-white/95 px-2.5 py-1.5 sm:px-3 sm:py-2 backdrop-blur-sm shadow-sm ${
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
+                  />
+
+                  <div
+                    className={`absolute rounded-xl sm:rounded-2xl bg-white/95 px-2 py-1 sm:px-3 sm:py-2 backdrop-blur-sm shadow-sm ${
                       isMain
-                        ? 'bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 max-w-[82%]'
+                        ? 'bottom-2 left-2 sm:bottom-3.5 sm:left-3.5 max-w-[88%] sm:max-w-[82%]'
                         : isBackRight
-                          ? 'top-2.5 right-2.5 sm:top-3 sm:right-3 max-w-[82%]'
-                          : 'inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3'
+                          ? 'top-2 right-2 sm:top-3 sm:right-3 max-w-[86%] sm:max-w-[82%]'
+                          : 'inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#16301B]">
-                      <Icon className={`h-3.5 w-3.5 shrink-0 ${card.iconColor}`} aria-hidden="true" />
+                    <div className="flex items-center gap-1 sm:gap-1.5 text-xs font-bold text-[#16301B]">
+                      <Icon className={`h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ${card.iconColor}`} aria-hidden="true" />
                       <span
                         className={`truncate font-display font-extrabold ${
-                          isMain ? 'text-xs sm:text-sm' : 'text-[11px]'
+                          isMain ? 'text-[11px] sm:text-sm' : 'text-[10px] sm:text-[11px]'
                         }`}
                       >
                         {card.pillTitle}
                       </span>
                     </div>
                     {isMain && card.subtitle && (
-                      <p className="mt-0.5 truncate text-[10px] sm:text-xs font-semibold text-[#457A4C]">
+                      <p className="mt-0.5 truncate text-[9px] sm:text-xs font-semibold text-[#457A4C]">
                         {card.subtitle}
                       </p>
                     )}

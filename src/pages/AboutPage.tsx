@@ -4,7 +4,6 @@ import {
   Clock,
   MessageCircle,
   Package,
-  Scale,
   ShieldCheck,
   Snowflake,
   ThermometerSnowflake,
@@ -15,6 +14,7 @@ import {
   BUSINESS_CONFIG,
   formatGeneralInquiryMessage,
 } from '../config/business';
+import { CATALOG_STATS } from '../data/produce';
 
 const COLD_ZONES = [
   {
@@ -90,74 +90,27 @@ export function AboutPage() {
                 to="/products"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-6 py-3 font-display text-sm font-bold text-[#16301B] transition-colors hover:bg-[#EEF7E1]"
               >
-                <span>Browse 20 Produce Lines</span>
+                <span>Browse {CATALOG_STATS.total} Produce Lines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Clean Reworked Right Visual Showcase */}
+          {/* Clean Borderless Rounded Facility Exterior Photo */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="rounded-3xl border border-[#CBE5B0] bg-white p-6 sm:p-8 shadow-[0_18px_42px_rgba(22,48,27,0.08)] space-y-5">
-              <div className="flex items-start gap-4 rounded-2xl bg-[#F6FBF0] border border-[#CBE5B0] p-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#457A4C] text-white">
-                  <ThermometerSnowflake className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h2 className="font-display text-base font-extrabold text-[#16301B]">
-                    Calibrated Cold-Chain Storage
-                  </h2>
-                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3E5C44]">
-                    Three dedicated temperature bands (0–2 °C, 4–7 °C, and 10–14 °C) keep delicate greens, citrus, and tropicals at peak freshness.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl bg-[#F6FBF0] border border-[#CBE5B0] p-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#64B37C] text-white">
-                  <Scale className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h2 className="font-display text-base font-extrabold text-[#16301B]">
-                    Manual Grade &amp; Weight Inspection
-                  </h2>
-                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#3E5C44]">
-                    Every crate, carton, and egg tray is checked for uniform count, skin condition, and ripeness stage prior to bay dispatch.
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 divide-y divide-[#CBE5B0] rounded-2xl bg-[#EEF7E1]/60 border border-[#CBE5B0] text-center sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                <div className="px-4 py-3.5">
-                  <p className="font-display text-lg font-extrabold text-[#16301B] tabular-nums">
-                    20+
-                  </p>
-                  <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
-                    Active Lines
-                  </p>
-                </div>
-                <div className="px-4 py-3.5">
-                  <p className="font-display text-lg font-extrabold text-[#457A4C] tabular-nums">
-                    4 Units
-                  </p>
-                  <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
-                    kg · Crate · Carton · Pallet
-                  </p>
-                </div>
-                <div className="px-4 py-3.5">
-                  <p className="font-display text-lg font-extrabold text-[#059669]">
-                    Daily
-                  </p>
-                  <p className="mt-0.5 text-xs font-medium text-[#3E5C44]">
-                    Bay Dispatch
-                  </p>
-                </div>
-              </div>
+            <div className="aspect-[1400/650] w-full overflow-hidden rounded-3xl shadow-[0_22px_50px_rgba(22,48,27,0.18)]">
+              <img
+                src="/assets/facility/crosswell-exterior.webp"
+                alt="Crosswell Logistics L.L.C (Branch) facility exterior"
+                loading="eager"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
           </motion.div>
         </div>
@@ -179,32 +132,46 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {COLD_ZONES.map((z, idx) => (
-              <motion.div
-                key={z.zone}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.44, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-3xl border border-[#CBE5B0] bg-[#F6FBF0] p-6"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-display text-xs font-extrabold tabular-nums ${z.tint}`}
-                  >
-                    <ThermometerSnowflake className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{z.temp}</span>
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-lg font-extrabold text-[#16301B]">
-                  {z.zone}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
-                  {z.items}
-                </p>
-              </motion.div>
-            ))}
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
+            <div className="grid gap-4 lg:col-span-7">
+              {COLD_ZONES.map((z, idx) => (
+                <motion.div
+                  key={z.zone}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some', margin: '0px 0px 80px 0px' }}
+                  transition={{ duration: 0.36, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-3xl border border-[#CBE5B0] bg-[#F6FBF0] p-6"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-display text-xs font-extrabold tabular-nums ${z.tint}`}
+                    >
+                      <ThermometerSnowflake className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{z.temp}</span>
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-extrabold text-[#16301B]">
+                    {z.zone}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
+                    {z.items}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full max-w-[420px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
+                <img
+                  src="/assets/facility/cold-bay-corridor.webp"
+                  alt="Chilled cold-room corridor lined with insulated bay doors and staged wholesale produce pallets"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-[55%_center]"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -213,34 +180,48 @@ export function AboutPage() {
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#16301B]">
             Handling, Grading &amp; Packing Discipline
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {STANDARDS.map((std, idx) => {
-              const Icon = std.icon;
-              return (
-                <motion.div
-                  key={std.title}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.44,
-                    delay: idx * 0.07,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="rounded-3xl border border-[#CBE5B0] bg-white p-6 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#457A4C]/30 hover:shadow-md"
-                >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#457A4C] text-white">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-extrabold text-[#16301B]">
-                    {std.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
-                    {std.copy}
-                  </p>
-                </motion.div>
-              );
-            })}
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center lg:justify-start">
+              <div className="w-full max-w-[420px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
+                <img
+                  src="/assets/facility/citrus-pears-aisle.webp"
+                  alt="Export citrus and green pear cartons organized on wooden pallets inside the KN Produce chiller room"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-5 lg:col-span-7 order-1 lg:order-2">
+              {STANDARDS.map((std, idx) => {
+                const Icon = std.icon;
+                return (
+                  <motion.div
+                    key={std.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some', margin: '0px 0px 80px 0px' }}
+                    transition={{
+                      duration: 0.36,
+                      delay: idx * 0.05,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="rounded-3xl border border-[#CBE5B0] bg-white p-6 shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#457A4C]/30 hover:shadow-md"
+                  >
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#457A4C] text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-extrabold text-[#16301B]">
+                      {std.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#3E5C44]">
+                      {std.copy}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

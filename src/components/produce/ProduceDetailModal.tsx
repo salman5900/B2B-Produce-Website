@@ -181,7 +181,11 @@ export function ProduceDetailModal({
                     item.image.includes('cantaloupe') ||
                     item.image.includes('fresh-herbs') ||
                     item.image.includes('beetroot') ||
-                    item.image.includes('dragon-fruit')
+                    item.image.includes('dragon-fruit') ||
+                    item.image.includes('figs') ||
+                    item.image.includes('red-grapes') ||
+                    item.image.includes('mandarin') ||
+                    item.image.includes('cherry-tomato')
                       ? 'h-56 w-full rounded-2xl object-cover shadow-md'
                       : 'max-h-56 w-auto object-contain'
                   }
@@ -215,24 +219,6 @@ export function ProduceDetailModal({
                       <dd className="mt-0.5 font-semibold text-[#16301B]">{item.grade}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#3E5C44]">Standard Pack</dt>
-                      <dd className="mt-0.5 font-semibold text-[#16301B]">{item.packSpec}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-[#3E5C44]">Unit Price</dt>
-                      <dd className="mt-0.5 font-extrabold text-[#457A4C] tabular-nums">
-                        {item.unitPriceAed != null
-                          ? `AED ${item.unitPriceAed.toFixed(2)}`
-                          : 'Daily Market Rate'}
-                      </dd>
-                    </div>
-                    {item.itemNumber && (
-                      <div>
-                        <dt className="font-medium text-[#3E5C44]">Item Code</dt>
-                        <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.itemNumber}</dd>
-                      </div>
-                    )}
-                    <div>
                       <dt className="font-medium text-[#3E5C44]">Seasonality</dt>
                       <dd className="mt-0.5 font-semibold text-[#16301B]">{item.seasonality}</dd>
                     </div>
@@ -248,6 +234,24 @@ export function ProduceDetailModal({
                       <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.storageTemp}</dd>
                     </div>
                   </dl>
+
+                  {item.variations && item.variations.length > 0 && (
+                    <div className="mt-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#3E5C44]">
+                        Available Variations
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {item.variations.map((variant) => (
+                          <span
+                            key={variant}
+                            className="rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-3 py-1 text-xs font-semibold text-[#16301B]"
+                          >
+                            {variant}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Pack Unit & Volume Selector */}
                   <div className="mt-5 space-y-3">
