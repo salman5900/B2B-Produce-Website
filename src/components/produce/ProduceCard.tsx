@@ -14,6 +14,27 @@ interface ProduceCardProps {
   onInspect: (item: ProduceItem, rect: OriginRect) => void;
 }
 
+const FULL_BLEED_IMAGES = new Set([
+  '/assets/produce/navel-orange.webp',
+  '/assets/produce/farm-fresh-eggs.webp',
+  '/assets/produce/green-apple.webp',
+  '/assets/produce/coconut-tender.webp',
+  '/assets/produce/lemon-lime.webp',
+  '/assets/produce/green-lime.webp',
+  '/assets/produce/grapefruit.webp',
+  '/assets/produce/watermelon.webp',
+  '/assets/produce/potato.webp',
+  '/assets/produce/mushrooms.webp',
+  '/assets/produce/ginger-garlic.webp',
+  '/assets/produce/cauliflower-cabbage.webp',
+  '/assets/produce/sweet-corn.webp',
+  '/assets/produce/papaya.webp',
+  '/assets/produce/cantaloupe-melon.webp',
+  '/assets/produce/fresh-herbs.webp',
+  '/assets/produce/beetroot-radish.webp',
+  '/assets/produce/dragon-fruit.webp',
+]);
+
 export function ProduceCard({
   item,
   isSelected = false,
@@ -23,6 +44,7 @@ export function ProduceCard({
   const inList = isInList(item.id);
   const isFruit = item.category === 'fruits';
   const isEgg = item.category === 'eggs';
+  const isFullBleed = FULL_BLEED_IMAGES.has(item.image);
 
   const handleOpen = (event: MouseEvent<HTMLElement>) => {
     onInspect(item, rectFromEvent(event));
@@ -49,8 +71,8 @@ export function ProduceCard({
       <div className="pointer-events-none flex flex-1 flex-col">
         <div
           className={`relative flex h-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl transition-colors duration-200 ${
-            item.id === 'fr-10'
-              ? 'p-0 bg-[#FEF3C7]'
+            isFullBleed
+              ? 'p-0 bg-[#F6FBF0]'
               : isFruit
                 ? 'p-4 bg-[#FEF3C7] group-hover:bg-[#FDE68A]'
                 : isEgg
@@ -61,9 +83,10 @@ export function ProduceCard({
           <img
             src={item.image}
             alt={item.name}
-            loading="eager"
+            loading="lazy"
+            decoding="async"
             className={
-              item.id === 'fr-10'
+              isFullBleed
                 ? 'h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
                 : 'max-h-36 w-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
             }
@@ -88,12 +111,16 @@ export function ProduceCard({
           <div className="mt-auto pt-3.5">
             <dl className="grid grid-cols-2 gap-2 border-t border-[#CBE5B0] pt-3 text-xs">
               <div>
-                <dt className="text-[#3E5C44]">Pack Unit</dt>
+                <dt className="text-[#3E5C44]">Pack / Weight</dt>
                 <dd className="font-bold text-[#16301B]">{item.packSpec}</dd>
               </div>
               <div>
-                <dt className="text-[#3E5C44]">MOQ</dt>
-                <dd className="font-bold text-[#16301B] tabular-nums">{item.moq}</dd>
+                <dt className="text-[#3E5C44]">Unit Price</dt>
+                <dd className="font-bold text-[#457A4C] tabular-nums">
+                  {item.unitPriceAed != null
+                    ? `AED ${item.unitPriceAed.toFixed(2)}`
+                    : 'Daily Rate'}
+                </dd>
               </div>
             </dl>
           </div>

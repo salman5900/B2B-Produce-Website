@@ -45,6 +45,18 @@ export function ProductsPage() {
     setSearchParams(updated, { replace: true });
   };
 
+  const categoryCounts = useMemo(() => {
+    let fruits = 0;
+    let vegetables = 0;
+    let eggs = 0;
+    for (const item of PRODUCE_ITEMS) {
+      if (item.category === 'fruits') fruits += 1;
+      else if (item.category === 'vegetables') vegetables += 1;
+      else if (item.category === 'eggs') eggs += 1;
+    }
+    return { all: PRODUCE_ITEMS.length, fruits, vegetables, eggs };
+  }, []);
+
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     return PRODUCE_ITEMS.filter((item) => {
@@ -52,7 +64,7 @@ export function ProductsPage() {
       if (packUnit !== 'all' && item.defaultPackUnit !== packUnit) return false;
       if (
         q &&
-        !`${item.name} ${item.origin} ${item.grade} ${item.packSpec}`
+        !`${item.name} ${item.itemNumber ?? ''} ${item.origin} ${item.grade} ${item.packSpec}`
           .toLowerCase()
           .includes(q)
       ) {
@@ -83,7 +95,7 @@ export function ProductsPage() {
               Wholesale Produce Catalog
             </h1>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#3E5C44]">
-              All 20 active fruit, vegetable, and farm fresh egg lines with verified origin, commercial grade, standard pack unit, and minimum order reference. Daily Market Rates are quoted live over WhatsApp.
+              All {PRODUCE_ITEMS.length} active fruit, vegetable, and farm fresh egg lines with verified pack weights, live AED unit rates, and WhatsApp trade dispatch.
             </p>
           </div>
 
@@ -107,10 +119,10 @@ export function ProductsPage() {
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                ['all', 'All Produce (20)'],
-                ['fruits', 'Fresh Fruits (10)'],
-                ['vegetables', 'Fresh Vegetables (9)'],
-                ['eggs', 'Eggs (1)'],
+                ['all', `All Produce (${categoryCounts.all})`],
+                ['fruits', `Fresh Fruits (${categoryCounts.fruits})`],
+                ['vegetables', `Fresh Vegetables (${categoryCounts.vegetables})`],
+                ['eggs', `Eggs (${categoryCounts.eggs})`],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -205,19 +217,8 @@ export function ProductsPage() {
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredItems.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{
-                  duration: 0.4,
-                  delay: (idx % 4) * 0.04,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="h-full"
-              >
+            {filteredItems.map((item) => (
+              <div key={item.id} className="h-full">
                 <ProduceCard
                   item={item}
                   isSelected={selected?.item.id === item.id}
@@ -225,7 +226,7 @@ export function ProductsPage() {
                     setSelected({ item: targetItem, originRect })
                   }
                 />
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

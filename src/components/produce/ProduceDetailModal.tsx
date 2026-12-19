@@ -164,8 +164,25 @@ export function ProduceDetailModal({
                   alt={item.name}
                   decoding="async"
                   className={
-                    item.id === 'fr-10'
-                      ? 'max-h-56 w-full rounded-2xl object-cover shadow-md'
+                    item.image.includes('navel-orange') ||
+                    item.image.includes('farm-fresh-eggs') ||
+                    item.image.includes('green-apple') ||
+                    item.image.includes('coconut') ||
+                    item.image.includes('lemon-lime') ||
+                    item.image.includes('green-lime') ||
+                    item.image.includes('grapefruit') ||
+                    item.image.includes('watermelon') ||
+                    item.image.includes('potato') ||
+                    item.image.includes('mushrooms') ||
+                    item.image.includes('ginger-garlic') ||
+                    item.image.includes('cauliflower') ||
+                    item.image.includes('sweet-corn') ||
+                    item.image.includes('papaya') ||
+                    item.image.includes('cantaloupe') ||
+                    item.image.includes('fresh-herbs') ||
+                    item.image.includes('beetroot') ||
+                    item.image.includes('dragon-fruit')
+                      ? 'h-56 w-full rounded-2xl object-cover shadow-md'
                       : 'max-h-56 w-auto object-contain'
                   }
                 />
@@ -202,9 +219,19 @@ export function ProduceDetailModal({
                       <dd className="mt-0.5 font-semibold text-[#16301B]">{item.packSpec}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-[#3E5C44]">MOQ Reference</dt>
-                      <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.moq}</dd>
+                      <dt className="font-medium text-[#3E5C44]">Unit Price</dt>
+                      <dd className="mt-0.5 font-extrabold text-[#457A4C] tabular-nums">
+                        {item.unitPriceAed != null
+                          ? `AED ${item.unitPriceAed.toFixed(2)}`
+                          : 'Daily Market Rate'}
+                      </dd>
                     </div>
+                    {item.itemNumber && (
+                      <div>
+                        <dt className="font-medium text-[#3E5C44]">Item Code</dt>
+                        <dd className="mt-0.5 font-semibold text-[#16301B] tabular-nums">{item.itemNumber}</dd>
+                      </div>
+                    )}
                     <div>
                       <dt className="font-medium text-[#3E5C44]">Seasonality</dt>
                       <dd className="mt-0.5 font-semibold text-[#16301B]">{item.seasonality}</dd>

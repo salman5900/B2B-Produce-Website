@@ -57,7 +57,7 @@ const HERO_CARDS: HeroCardData[] = [
   },
   {
     id: 'vegetables-collection',
-    image: '/assets/editorial/storefront-shop158.webp',
+    image: '/assets/editorial/storefront-shop158-clean.webp',
     alt: 'Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai',
     pillTitle: 'Shop 158 · Al Aweer',
     title: 'Kanhaiya Nishad Wholesale Bay 158',
