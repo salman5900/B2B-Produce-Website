@@ -333,11 +333,9 @@ export function Navbar() {
                   stroke="currentColor"
                   strokeWidth="1.6"
                   strokeLinecap="round"
-                  animate={
-                    pillExpanded
-                      ? { x1: 3, y1: 3, x2: 13, y2: 13 }
-                      : { x1: 2, y1: 5, x2: 14, y2: 5 }
-                  }
+                  initial={false}
+                  style={{ transformOrigin: '8px 5px' }}
+                  animate={pillExpanded ? { y: 3, rotate: 45 } : { y: 0, rotate: 0 }}
                   transition={{ duration: 0.24, ease: [0.42, 0, 0.58, 1] }}
                 />
                 <motion.line
@@ -348,6 +346,7 @@ export function Navbar() {
                   stroke="currentColor"
                   strokeWidth="1.6"
                   strokeLinecap="round"
+                  initial={false}
                   animate={{ opacity: pillExpanded ? 0 : 1 }}
                   transition={{ duration: 0.14 }}
                 />
@@ -359,11 +358,9 @@ export function Navbar() {
                   stroke="currentColor"
                   strokeWidth="1.6"
                   strokeLinecap="round"
-                  animate={
-                    pillExpanded
-                      ? { x1: 13, y1: 3, x2: 3, y2: 13 }
-                      : { x1: 2, y1: 11, x2: 14, y2: 11 }
-                  }
+                  initial={false}
+                  style={{ transformOrigin: '8px 11px' }}
+                  animate={pillExpanded ? { y: -3, rotate: -45 } : { y: 0, rotate: 0 }}
                   transition={{ duration: 0.24, ease: [0.42, 0, 0.58, 1] }}
                 />
               </svg>

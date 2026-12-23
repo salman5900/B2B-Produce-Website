@@ -12,6 +12,7 @@ interface ProduceCardProps {
   item: ProduceItem;
   isSelected?: boolean;
   headingAs?: 'h3' | 'p';
+  eager?: boolean;
   onInspect: (item: ProduceItem, rect: OriginRect) => void;
 }
 
@@ -41,6 +42,7 @@ export const ProduceCard = memo(function ProduceCard({
   item,
   isSelected = false,
   headingAs = 'h3',
+  eager = false,
   onInspect,
 }: ProduceCardProps) {
   const HeadingTag = headingAs;
@@ -88,12 +90,12 @@ export const ProduceCard = memo(function ProduceCard({
           <img
             src={item.image}
             alt={item.name}
-            loading="lazy"
-            decoding="async"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding={eager ? 'sync' : 'async'}
             className={
               isFullBleed
                 ? 'h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
-                : 'max-h-36 w-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
+                : 'max-h-36 max-w-full w-auto h-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
             }
           />
           <span
