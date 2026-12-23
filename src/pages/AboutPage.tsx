@@ -164,11 +164,11 @@ export function AboutPage() {
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="w-full max-w-[420px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
                 <img
-                  src="/assets/facility/cold-bay-corridor.webp"
-                  alt="Chilled cold-room corridor lined with insulated bay doors and staged wholesale produce pallets"
+                  src="/assets/facility/apple-cold-staging.webp"
+                  alt="Chilled wholesale apple cartons staged on stainless steel racks inside the KN Fruits cold room"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-[55%_center]"
+                  className="h-full w-full object-cover object-center"
                 />
               </div>
             </div>
@@ -184,11 +184,11 @@ export function AboutPage() {
             <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center lg:justify-start">
               <div className="w-full max-w-[420px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
                 <img
-                  src="/assets/facility/pallet-racking-stock.webp"
-                  alt="Multi-tier pallet racking stocked with export fruit cartons inside the KN Fruits warehouse"
+                  src="/assets/facility/cold-bay-corridor.webp"
+                  alt="Chilled cold-room corridor lined with insulated bay doors and staged wholesale produce pallets"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-[55%_center]"
                 />
               </div>
             </div>
