@@ -13,12 +13,15 @@ interface FeaturedProduceSectionProps {
   onInspectItem: (item: ProduceItem, rect: OriginRect) => void;
 }
 
-const AUTO_SPEED_PX_PER_SEC = -52;
-const MAX_FLING_PX_PER_SEC = 650;
-const FRICTION = 0.92;
-const DRAG_THRESHOLD_PX = 8;
+const AUTO_SPEED_PX_PER_SEC = -58;
+const DRAG_MULTIPLIER = 1.25;
+const FLING_GAIN = 0.95;
+const MAX_FLING_PX_PER_SEC = 950;
+const FRICTION = 0.94;
+const DRAG_THRESHOLD_PX = 6;
+const STALE_FLING_MS = 90;
 
-/** Always maps x cleanly into [-period, 0) so the 3-copy track can never vanish. */
+/** Always maps x continuously into [-2*period, -period) so the 3-copy track never shows an edge or vanishes. */
 function wrapOffset(value: number, period: number): number {
   if (period <= 0) return 0;
   return (((value % period) - period) % period) - period;
@@ -26,10 +29,10 @@ function wrapOffset(value: number, period: number): number {
 
 /**
  * Infinite bi-directional GPU-transform carousel (3 seamless copies).
- * - Impossible to vanish or hit a left/right edge when swiping fast.
- * - Velocity is capped smoothly so flicks never spin out of control.
- * - Uses touch-action: pan-y so vertical page scrolling stays native & smooth.
- * - Zero React re-renders during drag or auto-scroll.
+ * - All DOM transforms happen exclusively inside rAF (zero fight with touchmove vsync).
+ * - Exponential moving average velocity eliminates sticky stops on finger lift.
+ * - Velocity is safely capped so flicks stay brisk, silky, and controllable.
+ * - Uses touch-action: pan-y + overscroll-x-contain for native vertical scroll & no edge bounce.
  */
 export function FeaturedProduceSection({
   selectedId,
@@ -55,6 +58,7 @@ export function FeaturedProduceSection({
     startY: number;
     lastX: number;
     lastTs: number;
+    vel: number;
     moved: boolean;
   }>({
     active: false,
@@ -63,6 +67,7 @@ export function FeaturedProduceSection({
     startY: 0,
     lastX: 0,
     lastTs: 0,
+    vel: 0,
     moved: false,
   });
 
@@ -87,14 +92,22 @@ export function FeaturedProduceSection({
   }, [featuredItems.length]);
 
   useEffect(() => {
+    let lastRenderedX = Number.NaN;
+    const applyTransform = () => {
+      const el = trackRef.current;
+      const x = offsetRef.current;
+      if (el && x !== lastRenderedX) {
+        el.style.transform = `translate3d(${x}px, 0, 0)`;
+        lastRenderedX = x;
+      }
+    };
+
     const measure = () => {
       const w = copyRef.current?.offsetWidth ?? 0;
-      if (w > 0) {
+      if (w > 0 && Math.abs(w - periodRef.current) > 0.5) {
         periodRef.current = w;
         offsetRef.current = wrapOffset(offsetRef.current, w);
-        if (trackRef.current) {
-          trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-        }
+        applyTransform();
       }
     };
     measure();
@@ -113,25 +126,25 @@ export function FeaturedProduceSection({
     document.addEventListener('visibilitychange', onVisibility);
 
     const tick = (now: number) => {
-      // Clamp dt tightly so returning from a background tab or route never jumps
+      // Clamp dt tightly so tab switches or route changes never cause a jump
       const dt = Math.min(0.032, Math.max(0, (now - lastTs) / 1000));
       lastTs = now;
       const period = periodRef.current;
 
-      if (period > 0 && !dragRef.current.active) {
-        const hasInertia = Math.abs(velocityRef.current) > 4;
-        if (hasInertia) {
-          offsetRef.current += velocityRef.current * dt;
-          velocityRef.current *= Math.pow(FRICTION, dt * 60);
-          if (Math.abs(velocityRef.current) <= 4) velocityRef.current = 0;
-        } else if (!pausedRef.current && !hoverRef.current && !prefersReducedMotion) {
-          offsetRef.current += AUTO_SPEED_PX_PER_SEC * dt;
+      if (period > 0) {
+        if (!dragRef.current.active) {
+          const hasInertia = Math.abs(velocityRef.current) > 4;
+          if (hasInertia) {
+            offsetRef.current += velocityRef.current * dt;
+            velocityRef.current *= Math.pow(FRICTION, dt * 60);
+            if (Math.abs(velocityRef.current) <= 4) velocityRef.current = 0;
+          } else if (!pausedRef.current && !hoverRef.current && !prefersReducedMotion) {
+            offsetRef.current += AUTO_SPEED_PX_PER_SEC * dt;
+          }
+          offsetRef.current = wrapOffset(offsetRef.current, period);
         }
-
-        offsetRef.current = wrapOffset(offsetRef.current, period);
-        if (trackRef.current) {
-          trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-        }
+        // Single vsync-synced GPU transform write for both drag and glide
+        applyTransform();
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -156,6 +169,7 @@ export function FeaturedProduceSection({
       startY: t.clientY,
       lastX: t.clientX,
       lastTs: performance.now(),
+      vel: 0,
       moved: false,
     };
   };
@@ -173,36 +187,53 @@ export function FeaturedProduceSection({
         return;
       }
       drag.horizontal = Math.abs(totalDx) >= Math.abs(totalDy);
+      if (!drag.horizontal) {
+        drag.active = false;
+        return;
+      }
+      drag.lastX = t.clientX;
+      drag.lastTs = performance.now();
+      drag.moved = true;
+      return;
     }
 
-    if (!drag.horizontal) return;
-
-    drag.moved = true;
     const now = performance.now();
     const dx = t.clientX - drag.lastX;
-    const dt = Math.max(0.008, (now - drag.lastTs) / 1000);
+    const dt = (now - drag.lastTs) / 1000;
+    const scaledDx = dx * DRAG_MULTIPLIER;
 
     const period = periodRef.current;
     if (period > 0) {
-      offsetRef.current = wrapOffset(offsetRef.current + dx, period);
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-      }
+      offsetRef.current = wrapOffset(offsetRef.current + scaledDx, period);
     }
 
-    const rawVel = dx / dt;
-    velocityRef.current = Math.max(
-      -MAX_FLING_PX_PER_SEC,
-      Math.min(MAX_FLING_PX_PER_SEC, rawVel * 0.72),
-    );
+    if (dt >= 0.004) {
+      const instantVel = scaledDx / dt;
+      drag.vel = drag.vel * 0.4 + instantVel * 0.6;
+      drag.lastTs = now;
+    }
     drag.lastX = t.clientX;
-    drag.lastTs = now;
   };
 
   const handleTouchEnd = () => {
-    dragRef.current.active = false;
-    dragRef.current.horizontal = null;
-    if (dragRef.current.moved) {
+    const drag = dragRef.current;
+    if (!drag.active && !drag.moved) return;
+
+    const idleMs = performance.now() - drag.lastTs;
+    if (drag.moved && idleMs < STALE_FLING_MS) {
+      velocityRef.current = Math.max(
+        -MAX_FLING_PX_PER_SEC,
+        Math.min(MAX_FLING_PX_PER_SEC, drag.vel * FLING_GAIN),
+      );
+    } else {
+      velocityRef.current = 0;
+    }
+
+    drag.active = false;
+    drag.horizontal = null;
+    drag.vel = 0;
+
+    if (drag.moved) {
       window.setTimeout(() => {
         dragRef.current.moved = false;
       }, 60);
@@ -266,7 +297,7 @@ export function FeaturedProduceSection({
       <RevealItem delay={0.1} y={14} className="relative mt-10 w-full py-3">
         <div
           aria-label="Featured produce scrolling carousel"
-          className="relative w-full overflow-hidden touch-pan-y select-none"
+          className="relative w-full overflow-hidden touch-pan-y overscroll-x-contain select-none"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -290,19 +321,19 @@ export function FeaturedProduceSection({
 
           <div
             ref={trackRef}
-            className="flex flex-row flex-nowrap w-max will-change-transform"
+            className="flex flex-row flex-nowrap w-max will-change-transform backface-hidden"
           >
             {[0, 1, 2].map((dupIndex) => (
               <div
                 key={dupIndex}
                 ref={dupIndex === 0 ? copyRef : undefined}
                 aria-hidden={dupIndex !== 1 || undefined}
-                className="flex shrink-0 flex-row flex-nowrap items-stretch gap-5 pr-5"
+                className="flex shrink-0 flex-row flex-nowrap items-stretch gap-5 pr-5 backface-hidden"
               >
                 {featuredItems.map((item) => (
                   <div
                     key={`${dupIndex}-${item.id}`}
-                    className="w-[276px] sm:w-[308px] shrink-0"
+                    className="w-[276px] sm:w-[308px] shrink-0 backface-hidden [contain:layout_style]"
                   >
                     <ProduceCard
                       item={item}

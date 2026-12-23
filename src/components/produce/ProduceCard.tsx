@@ -90,12 +90,13 @@ export const ProduceCard = memo(function ProduceCard({
           <img
             src={item.image}
             alt={item.name}
+            draggable={false}
             loading={eager ? 'eager' : 'lazy'}
             decoding={eager ? 'sync' : 'async'}
             className={
               isFullBleed
-                ? 'h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
-                : 'max-h-36 max-w-full w-auto h-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
+                ? 'h-full w-full object-cover transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04] select-none'
+                : 'max-h-36 max-w-full w-auto h-auto object-contain transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04] select-none'
             }
           />
           <span
@@ -106,7 +107,7 @@ export const ProduceCard = memo(function ProduceCard({
             {isFruit ? 'Fruit' : isEgg ? 'Eggs' : 'Vegetable'}
           </span>
           {variantCount > 1 && (
-            <span className="absolute right-3 top-3 rounded-full bg-white/92 px-2.5 py-0.5 text-[11px] font-bold text-[#16301B] shadow-xs backdrop-blur-sm">
+            <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#16301B] shadow-xs">
               {variantCount} variants
             </span>
           )}
