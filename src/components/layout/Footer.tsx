@@ -18,22 +18,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <img
-                src="/assets/brand/kn-emblem.webp"
-                alt={BUSINESS_CONFIG.legalName}
-                width={56}
-                height={41}
-                className="h-11 w-auto"
-              />
-              <div>
-                <p className="font-display text-lg font-extrabold tracking-tight text-[#16301B]">
-                  {BUSINESS_CONFIG.legalName}
-                </p>
-                <p className="text-xs font-medium text-[#3E5C44]">
-                  {BUSINESS_CONFIG.serviceSectors}
-                </p>
-              </div>
+            <Link to="/" className="inline-block">
+              <p className="font-display text-lg font-extrabold tracking-tight text-[#16301B]">
+                {BUSINESS_CONFIG.legalName}
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#3E5C44]">
+                {BUSINESS_CONFIG.serviceSectors}
+              </p>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#3E5C44]">
               Wholesale fresh fruits and vegetables supplied in commercial crates, cartons, and pallets with daily market rate quotes dispatched directly over WhatsApp.

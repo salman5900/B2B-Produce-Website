@@ -32,71 +32,75 @@ interface HeroCardData {
   icon: typeof PackageCheck;
   iconColor: string;
   bgClass: string;
+  isCutout?: boolean;
 }
 
 const HERO_CARDS: HeroCardData[] = [
   {
-    id: 'fruits-collection',
-    image: '/assets/editorial/hero-fruits-calm.webp',
-    alt: 'Fresh citrus fruits, oranges, lemons, and orchard apples arranged in warm market light',
-    pillTitle: 'Fresh Fruits',
-    title: 'Fresh Orchard & Tropical Fruits',
-    subtitle: `${CATALOG_STATS.fruits} Export & Table Lines`,
+    id: 'green-apple',
+    image: '/assets/produce/green-apple.webp',
+    alt: 'Crisp green apples on a clean warm cream studio backdrop',
+    pillTitle: 'Green Apple',
+    title: 'Crisp Export Apples',
+    subtitle: `${CATALOG_STATS.fruits} Fruit Lines`,
     summary:
-      'Sun-ripened Alphonso mangoes, Navel oranges, crisp Royal Gala apples, Valencia juicing oranges, ruby pomegranates, berries, and table grapes — size-calibrated and Brix-checked before dispatch.',
+      'Uniformly sized Granny Smith and Royal Gala apples — crisp, juicy, and staged daily for hotel breakfast buffets, retail shelves, and catering.',
     highlights: [
-      `${CATALOG_STATS.fruits} active fruit lines packed daily in ventilated cartons`,
-      'Ripeness-staged for hotel breakfast buffets, pastry & juicing kitchens',
-      'Live market rates confirmed directly via WhatsApp per carton or pallet',
+      'Consistent calibrated count sizing across every carton',
+      'Cold-room staged to maintain snap and shelf life',
+      'Live market rates confirmed directly on WhatsApp',
     ],
     ctaLabel: `Browse ${CATALOG_STATS.fruits} Fruit Lines`,
     ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#FFF6DC] text-[#9A4E04]',
     icon: PackageCheck,
     iconColor: 'text-[#457A4C]',
-    bgClass: 'bg-[#FFF9E8]',
+    bgClass: 'bg-[#F2ECDC]',
+    isCutout: false,
   },
   {
-    id: 'vegetables-collection',
-    image: '/assets/editorial/hero-veg-fresh.webp',
-    alt: 'Fresh zucchini, golden bell pepper, carrots, potatoes, and ripe tomatoes',
-    pillTitle: 'Fresh Veg',
-    title: 'Fresh Field & Hydrocooled Vegetables',
-    subtitle: `${CATALOG_STATS.vegetables} Chilled & Bulk Lines`,
+    id: 'hass-avocado',
+    image: '/assets/editorial/hero-avocado-studio.webp',
+    alt: 'Whole and halved creamy Hass avocado on a clean soft sage-cream studio backdrop',
+    pillTitle: 'Hass Avocado',
+    title: 'Conditioned Hass Avocados',
+    subtitle: 'Ripeness-Staged Daily',
     summary:
-      'Hydrocooled broccoli crowns, vine-ripened tomatoes, crisp Romaine hearts, tri-color capsicum, and bulk root staples staged daily across calibrated cold zones.',
+      'Rich, creamy Hass avocados graded for ripeness stage so restaurant and hotel kitchens receive ready-to-slice and firm-hold fruit together.',
     highlights: [
-      '0–2 °C leafy greens & brassicas; 4–7 °C conditioned vine & salad crops',
-      'Packed in perforated crates, 20 kg bulk mesh sacks, or loose prep cartons',
-      'Consistent morning bay dispatch for restaurants, caterers & supermarkets',
+      'Sorted by firmness for same-day service or weekly hold',
+      'High oil content and clean green flesh',
+      'Direct WhatsApp quoting per tray, carton, or pallet',
     ],
-    ctaLabel: `Browse ${CATALOG_STATS.vegetables} Vegetable Lines`,
-    ctaTo: '/products?category=vegetables',
+    ctaLabel: 'Explore Premium Fruits',
+    ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#E7F7ED] text-[#146C34]',
     icon: Sprout,
     iconColor: 'text-[#059669]',
-    bgClass: 'bg-[#EAF7EE]',
+    bgClass: 'bg-[#E5E9DF]',
+    isCutout: false,
   },
   {
-    id: 'harvest-mixed',
-    image: '/assets/editorial/hero-mixed-calm.webp',
-    alt: 'Clean studio arrangement of fresh apple, lemon, cucumber, romaine, kale, celery, parsley, and ginger',
-    pillTitle: 'Daily Harvest',
-    title: 'Graded Crate & Carton Supply',
-    subtitle: 'Mixed HoReCa & Retail Runs',
+    id: 'ruby-pomegranate',
+    image: '/assets/produce/ruby-pomegranate.webp',
+    alt: 'Whole and halved ruby red pomegranate on a clean soft blush backdrop',
+    pillTitle: 'Ruby Pomegranate',
+    title: 'Exotic & Seasonal Fruits',
+    subtitle: 'Direct Market Sourcing',
     summary:
-      'Build combined fruit and vegetable orders across kg, Crate, Carton, and full Pallet formats — inspected manually prior to morning or evening receiving dock dispatch.',
+      'Sweet ruby pomegranates, mangoes, berries, dragon fruit, and seasonal exotics — sourced around peak harvests for hospitality and retail.',
     highlights: [
-      `Consolidate ${CATALOG_STATS.total} fresh lines into a single WhatsApp Quote List`,
-      'Flexible wholesale MOQs tailored to commercial kitchens & retail shelves',
-      'Direct rate confirmation with zero stale catalog tables',
+      `Consolidate ${CATALOG_STATS.total} fresh lines into one WhatsApp Quote List`,
+      'Deep color and high juice yield selected per batch',
+      'Flexible wholesale MOQs across kg, Crate, Carton & Pallet',
     ],
     ctaLabel: `Open ${CATALOG_STATS.total}-Item Catalog`,
     ctaTo: '/products',
     badgeColor: 'bg-[#EEF7E1] text-[#457A4C]',
     icon: Truck,
     iconColor: 'text-[#457A4C]',
-    bgClass: 'bg-[#EEF4FD]',
+    bgClass: 'bg-[#FCECE9]',
+    isCutout: true,
   },
 ];
 
@@ -198,7 +202,7 @@ export function HeroSection() {
           className="lg:col-span-5"
         >
           <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#16301B] leading-[1.06]">
-            Fresh Wholesale Produce, Packed Daily.
+            Fresh produce, packed daily.
           </h1>
 
           <p className="mt-5 max-w-lg text-base sm:text-lg leading-relaxed text-[#3E5C44]">
@@ -287,13 +291,19 @@ export function HeroSection() {
                     alt={card.alt}
                     loading="eager"
                     fetchPriority="high"
-                    className="h-full w-full object-cover object-center transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    className={
+                      card.isCutout
+                        ? 'h-full w-full object-contain p-5 sm:p-7 drop-shadow-[0_14px_24px_rgba(22,48,27,0.16)] transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.04]'
+                        : 'h-full w-full object-cover object-center transform-gpu transition-transform duration-300 ease-out group-hover:scale-[1.03]'
+                    }
                   />
 
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent"
-                  />
+                  {!card.isCutout && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 via-black/5 to-transparent"
+                    />
+                  )}
 
                   <div
                     className={`absolute rounded-xl sm:rounded-2xl bg-white/95 px-2 py-1 sm:px-3 sm:py-2 backdrop-blur-sm shadow-sm ${

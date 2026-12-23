@@ -1,6 +1,5 @@
 import { ArrowRight, Pause, Play } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CATALOG_STATS, PRODUCE_ITEMS, type ProduceItem } from '../../data/produce';
 import { RevealItem, ScrollBlurSection } from '../motion/ScrollBlurSection';
@@ -13,116 +12,29 @@ interface FeaturedProduceSectionProps {
   onInspectItem: (item: ProduceItem, rect: OriginRect) => void;
 }
 
+/**
+ * Pure GPU-composited infinite horizontal marquee (.produce-marquee-track).
+ * Eliminates JS requestAnimationFrame scrollLeft mutations for silky 60fps
+ * performance on both desktop and low-end mobile devices.
+ */
 export function FeaturedProduceSection({
   selectedId,
   modalOpen = false,
   onInspectItem,
 }: FeaturedProduceSectionProps) {
-  const prefersReducedMotion = useReducedMotion();
   const [userPaused, setUserPaused] = useState(false);
-
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef(0);
-  const isTouchingRef = useRef(false);
-  const isMouseHoverRef = useRef(false);
-  const touchResumeTimerRef = useRef<number | null>(null);
 
   const featuredItems = useMemo(() => {
     const featured = PRODUCE_ITEMS.filter((item) => item.featured);
-    return featured.length > 0 ? featured : PRODUCE_ITEMS.slice(0, 10);
+    return featured.length > 0 ? featured : PRODUCE_ITEMS.slice(0, 12);
   }, []);
 
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el || prefersReducedMotion) return;
-
-    // Seed slightly ahead of 0 so user can immediately swipe right or left without hitting 0 wall
-    const halfWidth = el.scrollWidth / 2;
-    if (halfWidth > 0 && el.scrollLeft === 0) {
-      el.scrollLeft = 24;
-      posRef.current = 24;
-    }
-
-    let rafId = 0;
-    let lastTs = performance.now();
-    const SPEED_PX_PER_SEC = 48;
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-
-      const paused =
-        isTouchingRef.current ||
-        isMouseHoverRef.current ||
-        userPaused ||
-        modalOpen;
-
-      if (!paused) {
-        const half = el.scrollWidth / 2;
-        if (half > 0) {
-          posRef.current += SPEED_PX_PER_SEC * dt;
-          if (posRef.current >= half) {
-            posRef.current -= half;
-          }
-          el.scrollLeft = posRef.current;
-        }
-      } else {
-        posRef.current = el.scrollLeft;
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      if (touchResumeTimerRef.current) {
-        window.clearTimeout(touchResumeTimerRef.current);
-      }
-    };
-  }, [prefersReducedMotion, userPaused, modalOpen]);
-
-  const handleTouchStart = () => {
-    if (touchResumeTimerRef.current) {
-      window.clearTimeout(touchResumeTimerRef.current);
-      touchResumeTimerRef.current = null;
-    }
-    isTouchingRef.current = true;
-    if (scrollerRef.current) {
-      posRef.current = scrollerRef.current.scrollLeft;
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (touchResumeTimerRef.current) {
-      window.clearTimeout(touchResumeTimerRef.current);
-    }
-    touchResumeTimerRef.current = window.setTimeout(() => {
-      if (scrollerRef.current) {
-        posRef.current = scrollerRef.current.scrollLeft;
-      }
-      isTouchingRef.current = false;
-    }, 350);
-  };
-
-  const handleManualScroll = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const half = el.scrollWidth / 2;
-    if (half <= 0) return;
-
-    if (el.scrollLeft >= half) {
-      el.scrollLeft -= half;
-    } else if (el.scrollLeft <= 1 && isTouchingRef.current) {
-      el.scrollLeft += half;
-    }
-    posRef.current = el.scrollLeft;
-  };
+  const isPaused = userPaused || modalOpen;
 
   return (
     <ScrollBlurSection
       id="featured-catalog"
-      className="bg-gradient-to-b from-[#EEF7E1] via-[#E5F4D5] to-[#F6FBF0] py-18 sm:py-24"
+      className="bg-gradient-to-b from-[#EEF7E1] via-[#E5F4D5] to-[#F6FBF0] py-18 sm:py-24 overflow-x-clip"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10">
         <RevealItem delay={0} className="max-w-xl">
@@ -130,12 +42,11 @@ export function FeaturedProduceSection({
             Featured Wholesale Produce
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#3E5C44]">
-            Swipe or hover any item to inspect specifications, or add lines directly to your Quote List.
+            Hover or tap pause to inspect any item, or add lines directly to your Quote List.
           </p>
         </RevealItem>
 
         <RevealItem delay={0.06} className="flex flex-wrap items-center gap-3">
-          {/* Compact Pause/Resume Control (Desktop & Mobile) */}
           <button
             type="button"
             onClick={() => setUserPaused((prev) => !prev)}
@@ -165,54 +76,46 @@ export function FeaturedProduceSection({
         </RevealItem>
       </div>
 
-      {/* Wide 1D Infinite Horizontal Carousel supporting touch swipe & desktop hover-pause */}
+      {/* GPU-composited infinite carousel (overflow-x-auto lets touch users scroll naturally too) */}
       <RevealItem delay={0.1} y={14} className="relative mt-10 w-full py-3">
         <div aria-label="Featured produce scrolling carousel">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#E5F4D5] to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#E5F4D5] to-transparent"
-        />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 sm:w-20 bg-gradient-to-r from-[#E5F4D5] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#E5F4D5] to-transparent"
+          />
 
-        <div
-          ref={scrollerRef}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          onTouchCancel={handleTouchEnd}
-          onScroll={handleManualScroll}
-          onPointerEnter={(e) => {
-            if (e.pointerType === 'mouse') isMouseHoverRef.current = true;
-          }}
-          onPointerLeave={(e) => {
-            if (e.pointerType === 'mouse') isMouseHoverRef.current = false;
-          }}
-          className="no-scrollbar flex w-full overflow-x-auto touch-pan-x touch-pan-y select-none"
-        >
-          {[0, 1].map((dupIndex) => (
+          <div className="no-scrollbar w-full overflow-x-auto">
             <div
-              key={dupIndex}
-              aria-hidden={dupIndex === 1 || undefined}
-              className="flex shrink-0 items-stretch gap-5 pr-5"
+              data-paused={isPaused ? 'true' : 'false'}
+              className="produce-marquee-track"
             >
-              {featuredItems.map((item) => (
+              {[0, 1].map((dupIndex) => (
                 <div
-                  key={`${dupIndex}-${item.id}`}
-                  className="w-[280px] sm:w-[308px] shrink-0"
+                  key={dupIndex}
+                  aria-hidden={dupIndex === 1 || undefined}
+                  className="flex shrink-0 items-stretch gap-5 pr-5"
                 >
-                  <ProduceCard
-                    item={item}
-                    isSelected={selectedId === item.id}
-                    headingAs={dupIndex === 1 ? 'p' : 'h3'}
-                    onInspect={onInspectItem}
-                  />
+                  {featuredItems.map((item) => (
+                    <div
+                      key={`${dupIndex}-${item.id}`}
+                      className="w-[280px] sm:w-[308px] shrink-0"
+                    >
+                      <ProduceCard
+                        item={item}
+                        isSelected={selectedId === item.id}
+                        headingAs={dupIndex === 1 ? 'p' : 'h3'}
+                        onInspect={onInspectItem}
+                      />
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
-          ))}
-        </div>
+          </div>
         </div>
       </RevealItem>
     </ScrollBlurSection>

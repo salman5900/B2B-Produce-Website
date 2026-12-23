@@ -77,7 +77,7 @@ export function WholesaleProcessSection() {
             <div className="w-full max-w-[380px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
               <img
                 src="/assets/facility/forklift-dispatch.webp"
-                alt="Forklift operator staging fresh produce pallets inside the KN Produce cold-room dispatch bay"
+                alt="Forklift operator staging fresh produce pallets inside the KN Fruits cold-room dispatch bay"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover object-[60%_center]"

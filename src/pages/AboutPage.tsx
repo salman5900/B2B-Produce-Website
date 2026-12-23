@@ -96,17 +96,17 @@ export function AboutPage() {
             </div>
           </motion.div>
 
-          {/* Clean Borderless Rounded Facility Exterior Photo */}
+          {/* Clean Borderless Rounded Shop No. 158 Storefront Photo */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="aspect-[1400/650] w-full overflow-hidden rounded-3xl shadow-[0_22px_50px_rgba(22,48,27,0.18)]">
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_22px_50px_rgba(22,48,27,0.18)]">
               <img
-                src="/assets/facility/crosswell-exterior.webp"
-                alt="Crosswell Logistics L.L.C (Branch) facility exterior"
+                src="/assets/editorial/storefront-shop158-clean.webp"
+                alt="Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai"
                 loading="eager"
                 fetchPriority="high"
                 className="h-full w-full object-cover object-center"
@@ -184,8 +184,8 @@ export function AboutPage() {
             <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center lg:justify-start">
               <div className="w-full max-w-[420px] aspect-[3/4] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-white shadow-sm">
                 <img
-                  src="/assets/editorial/storefront-shop158-clean.webp"
-                  alt="Kanhaiya Nishad Vegetables and Fruits Trading L.L.C — Shop No. 158, Al Aweer Central Market, Dubai"
+                  src="/assets/facility/pallet-racking-stock.webp"
+                  alt="Multi-tier pallet racking stocked with export fruit cartons inside the KN Fruits warehouse"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center"

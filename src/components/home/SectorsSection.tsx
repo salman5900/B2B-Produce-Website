@@ -53,7 +53,7 @@ export function SectorsSection() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <RevealItem delay={0} className="max-w-2xl">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#16301B]">
-              Built for Commercial Buyers
+              Built for Wholesale Buyers
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#3E5C44]">
               From five-star hospitality kitchens to supermarket aisles, every order is packed for how you handle stock.

@@ -5,8 +5,8 @@ import type { PackUnit, ProduceItem } from '../data/produce';
  * Update placeholder values below once final client details are confirmed.
  */
 export const BUSINESS_CONFIG = {
-  brandShort: 'KN Produce',
-  legalName: 'Kanhaiya Nishad Veg. & Fruits',
+  brandShort: 'KN Fruits',
+  legalName: 'Kanhaiya Nishad Vegetables & Fruits Trading L.L.C',
   // TODO: Update bay/city and live WhatsApp Business details once finalized with client
   whatsappNumber: '971500000000',
   phoneDisplay: '+971 50 000 0000',

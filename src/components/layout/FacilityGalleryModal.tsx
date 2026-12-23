@@ -14,9 +14,9 @@ const FACILITY_SLIDES = [
     caption: 'Block No. 4, Central Fruit & Vegetable Market, Dubai',
   },
   {
-    src: '/assets/facility/crosswell-exterior.webp',
-    title: 'Facility Exterior',
-    caption: 'Cold-chain operations & logistics branch',
+    src: '/assets/facility/pallet-racking-stock.webp',
+    title: 'Multi-Tier Pallet Racking',
+    caption: 'Bulk import apple and seasonal fruit cartons in cold storage',
   },
   {
     src: '/assets/facility/main-chilled-aisle.webp',

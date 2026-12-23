@@ -1,5 +1,5 @@
 import { Check, MessageCircle, Plus } from 'lucide-react';
-import type { MouseEvent } from 'react';
+import { memo, type MouseEvent } from 'react';
 import {
   buildWhatsAppUrl,
   formatSingleItemInquiry,
@@ -37,7 +37,7 @@ const CUTOUT_IMAGES = new Set([
   '/assets/produce/emerald-broccoli.webp',
 ]);
 
-export function ProduceCard({
+export const ProduceCard = memo(function ProduceCard({
   item,
   isSelected = false,
   headingAs = 'h3',
@@ -156,4 +156,4 @@ export function ProduceCard({
       </div>
     </article>
   );
-}
+});

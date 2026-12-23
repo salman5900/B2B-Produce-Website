@@ -66,18 +66,18 @@ export function AboutStorySection() {
           </RevealItem>
         </div>
 
-        {/* Right: Single Featured Real Cold-Storage Photo */}
+        {/* Right: Featured Real Pallet-Racking Warehouse Photo */}
         <RevealItem delay={0.08} className="lg:col-span-6 flex justify-center lg:justify-end">
           <div className="relative w-full max-w-[460px] aspect-[3/4] max-h-[540px] overflow-hidden rounded-3xl border border-[#16301B]/10 bg-[#EEF7E1] shadow-sm">
             <img
-              src="/assets/facility/apple-cold-staging.webp"
-              alt="Chilled wholesale apple cartons staged on stainless steel racks inside KN Produce cold storage room"
+              src="/assets/facility/pallet-racking-stock.webp"
+              alt="Multi-tier pallet racking stocked with fresh apple and import fruit cartons inside the KN Fruits warehouse"
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover object-center"
             />
             <span className="absolute bottom-4 left-4 inline-flex items-center rounded-full bg-white/92 px-3.5 py-1.5 font-display text-xs font-extrabold text-[#16301B] backdrop-blur-sm shadow-sm">
-              Al Aweer · Cold Staging
+              Al Aweer · Cold Storage
             </span>
           </div>
         </RevealItem>
