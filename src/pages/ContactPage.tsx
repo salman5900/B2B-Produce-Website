@@ -201,9 +201,7 @@ export function ContactPage() {
             {/* Direct Trade Channels Card with Direct Links */}
             <div className="flex-1 min-w-0 overflow-hidden rounded-3xl border border-[#CBE5B0] bg-white p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
               <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={BUSINESS_CONFIG.phoneHref}
                 className="group flex items-center justify-between gap-3.5 rounded-2xl p-2 -m-2 transition-colors hover:bg-[#F6FBF0]"
               >
                 <div className="flex items-start gap-3.5">
@@ -212,10 +210,32 @@ export function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-display text-sm font-extrabold text-[#16301B] group-hover:text-[#457A4C] transition-colors">
-                      Phone &amp; WhatsApp Desk
+                      Landline Desk
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-[#3E5C44] tabular-nums">
                       {BUSINESS_CONFIG.phoneDisplay}
+                    </p>
+                  </div>
+                </div>
+                <ExternalLink className="h-4 w-4 shrink-0 text-[#457A4C]/70 group-hover:text-[#457A4C]" aria-hidden="true" />
+              </a>
+
+              <a
+                href={directWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3.5 border-t border-[#EEF7E1] pt-4 rounded-2xl px-2 py-2 -mx-2 transition-colors hover:bg-[#F6FBF0]"
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#EEF7E1] text-[#457A4C]">
+                    <MessageCircle className="h-4.5 w-4.5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-sm font-extrabold text-[#16301B] group-hover:text-[#457A4C] transition-colors">
+                      WhatsApp Inquiry Desk
+                    </h3>
+                    <p className="mt-0.5 text-sm font-medium text-[#3E5C44] tabular-nums">
+                      {BUSINESS_CONFIG.whatsappDisplay}
                     </p>
                   </div>
                 </div>

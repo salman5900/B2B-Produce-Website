@@ -2,14 +2,14 @@ import type { PackUnit, ProduceItem } from '../data/produce';
 
 /**
  * Centralized B2B client contact & dispatch configuration.
- * Update placeholder values below once final client details are confirmed.
  */
 export const BUSINESS_CONFIG = {
   brandShort: 'KN Fruits',
   legalName: 'Kanhaiya Nishad Vegetables & Fruits Trading L.L.C',
-  // TODO: Update bay/city and live WhatsApp Business details once finalized with client
-  whatsappNumber: '971500000000',
-  phoneDisplay: '+971 50 000 0000',
+  whatsappNumber: '971585039199',
+  whatsappDisplay: '+971 58 503 9199',
+  phoneDisplay: '04 320 9958',
+  phoneHref: 'tel:+97143209958',
   email: 'sales@knproduce-wholesale.example',
   marketAddress: 'Shop No. 158, Block No. 4, Central Fruit & Vegetable Market, Al Aweer, Dubai, UAE',
   googleMapsUrl:
@@ -26,9 +26,9 @@ export function buildWhatsAppUrl(message: string): string {
 
 export function formatGeneralInquiryMessage(): string {
   return [
-    `Hello ${BUSINESS_CONFIG.legalName} team,`,
+    `Hello ${BUSINESS_CONFIG.legalName},`,
     '',
-    'I would like to request today’s wholesale Daily Market Rate sheet and dispatch availability.',
+    'I would like to inquire about today’s availability and wholesale rates.',
     '',
     'Business / Buyer Name:',
     'Delivery Area:',
@@ -41,14 +41,18 @@ export function formatSingleItemInquiry(
   packUnit: PackUnit,
   note?: string,
 ): string {
+  const categoryLabel =
+    item.category === 'fruits'
+      ? 'Fresh Fruits'
+      : item.category === 'eggs'
+        ? 'Fresh Eggs'
+        : 'Fresh Vegetables';
   const lines = [
     `Hello ${BUSINESS_CONFIG.legalName},`,
     '',
-    `Please share today's Daily Market Rate and dispatch availability for:`,
-    `- Produce Item: ${item.name} (${item.category === 'fruits' ? 'Fresh Fruits' : 'Fresh Vegetables'})`,
-    `- Origin / Grade: ${item.origin} · ${item.grade}`,
-    `- Requested Volume: ${quantity} x ${packUnit} (${item.packSpec})`,
-    `- Minimum Order Reference: ${item.moq}`,
+    `I would like to inquire about:`,
+    `- Product: ${item.name} (${categoryLabel})`,
+    `- Requested Quantity: ${quantity} ${packUnit}${quantity > 1 ? 's' : ''}`,
   ];
   if (note?.trim()) {
     lines.push(`- Notes: ${note.trim()}`);
@@ -68,13 +72,13 @@ export function formatQuoteListInquiry(
 ): string {
   const itemRows = lines.map(
     (entry, index) =>
-      `${index + 1}. ${entry.item.name} — ${entry.quantity} ${entry.packUnit}${entry.quantity > 1 ? 's' : ''} (${entry.item.packSpec} · Origin: ${entry.item.origin})`,
+      `${index + 1}. ${entry.item.name} — ${entry.quantity} ${entry.packUnit}${entry.quantity > 1 ? 's' : ''}`,
   );
 
   const message = [
     `Hello ${BUSINESS_CONFIG.legalName},`,
     '',
-    'Please share today’s Daily Market Rates and dispatch schedule for our Quote List:',
+    'I would like to inquire about today’s availability and wholesale rates for:',
     '',
     ...itemRows,
   ];

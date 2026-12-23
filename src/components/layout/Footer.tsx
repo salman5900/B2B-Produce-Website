@@ -91,7 +91,23 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#457A4C]" aria-hidden="true" />
-                <span className="tabular-nums">{BUSINESS_CONFIG.phoneDisplay}</span>
+                <a
+                  href={BUSINESS_CONFIG.phoneHref}
+                  className="tabular-nums hover:text-[#457A4C] transition-colors"
+                >
+                  {BUSINESS_CONFIG.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#457A4C]" aria-hidden="true" />
+                <a
+                  href={buildWhatsAppUrl(formatGeneralInquiryMessage())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tabular-nums hover:text-[#457A4C] transition-colors"
+                >
+                  {BUSINESS_CONFIG.whatsappDisplay}
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#457A4C]" aria-hidden="true" />
