@@ -14,7 +14,6 @@ import {
   BUSINESS_CONFIG,
   formatGeneralInquiryMessage,
 } from '../config/business';
-import { CATALOG_STATS } from '../data/produce';
 
 const COLD_ZONES = [
   {
@@ -90,7 +89,7 @@ export function AboutPage() {
                 to="/products"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#CBE5B0] bg-[#F6FBF0] px-6 py-3 font-display text-sm font-bold text-[#16301B] transition-colors hover:bg-[#EEF7E1]"
               >
-                <span>Browse {CATALOG_STATS.total} Produce Lines</span>
+                <span>Browse Produce Lines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

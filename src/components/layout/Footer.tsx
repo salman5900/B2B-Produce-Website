@@ -6,7 +6,6 @@ import {
   BUSINESS_CONFIG,
   formatGeneralInquiryMessage,
 } from '../../config/business';
-import { CATALOG_STATS } from '../../data/produce';
 import { FacilityGalleryModal } from './FacilityGalleryModal';
 
 export function Footer() {
@@ -43,7 +42,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/products" className="hover:text-[#457A4C] transition-colors">
-                  Produce Catalog ({CATALOG_STATS.total} Items)
+                  Produce Catalog
                 </Link>
               </li>
               <li>

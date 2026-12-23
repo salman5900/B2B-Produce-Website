@@ -14,7 +14,6 @@ import {
   buildWhatsAppUrl,
   formatGeneralInquiryMessage,
 } from '../../config/business';
-import { CATALOG_STATS } from '../../data/produce';
 import { rectFromEvent, type OriginRect } from '../produce/ProduceDetailModal';
 
 interface HeroCardData {
@@ -42,7 +41,7 @@ const HERO_CARDS: HeroCardData[] = [
     alt: 'Crisp green apples on a clean warm cream studio backdrop',
     pillTitle: 'Green Apple',
     title: 'Crisp Export Apples',
-    subtitle: `${CATALOG_STATS.fruits} Fruit Lines`,
+    subtitle: 'Fresh Fruit Lines',
     summary:
       'Uniformly sized Granny Smith and Royal Gala apples — crisp, juicy, and staged daily for hotel breakfast buffets, retail shelves, and catering.',
     highlights: [
@@ -50,7 +49,7 @@ const HERO_CARDS: HeroCardData[] = [
       'Cold-room staged to maintain snap and shelf life',
       'Live market rates confirmed directly on WhatsApp',
     ],
-    ctaLabel: `Browse ${CATALOG_STATS.fruits} Fruit Lines`,
+    ctaLabel: 'Browse Fruit Lines',
     ctaTo: '/products?category=fruits',
     badgeColor: 'bg-[#FFF6DC] text-[#9A4E04]',
     icon: PackageCheck,
@@ -90,11 +89,11 @@ const HERO_CARDS: HeroCardData[] = [
     summary:
       'Sweet ruby pomegranates, mangoes, berries, dragon fruit, and seasonal exotics — sourced around peak harvests for hospitality and retail.',
     highlights: [
-      `Consolidate ${CATALOG_STATS.total} fresh lines into one WhatsApp Quote List`,
+      'Consolidate fresh lines into one WhatsApp Quote List',
       'Deep color and high juice yield selected per batch',
       'Flexible wholesale MOQs across kg, Crate, Carton & Pallet',
     ],
-    ctaLabel: `Open ${CATALOG_STATS.total}-Item Catalog`,
+    ctaLabel: 'Open Full Catalog',
     ctaTo: '/products',
     badgeColor: 'bg-[#EEF7E1] text-[#457A4C]',
     icon: Truck,

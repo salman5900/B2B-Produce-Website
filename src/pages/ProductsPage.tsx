@@ -45,18 +45,6 @@ export function ProductsPage() {
     setSearchParams(updated, { replace: true });
   };
 
-  const categoryCounts = useMemo(() => {
-    let fruits = 0;
-    let vegetables = 0;
-    let eggs = 0;
-    for (const item of PRODUCE_ITEMS) {
-      if (item.category === 'fruits') fruits += 1;
-      else if (item.category === 'vegetables') vegetables += 1;
-      else if (item.category === 'eggs') eggs += 1;
-    }
-    return { all: PRODUCE_ITEMS.length, fruits, vegetables, eggs };
-  }, []);
-
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     return PRODUCE_ITEMS.filter((item) => {
@@ -95,7 +83,7 @@ export function ProductsPage() {
               Wholesale Produce Catalog
             </h1>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-[#3E5C44]">
-              All {PRODUCE_ITEMS.length} active fruit, vegetable, and farm fresh egg lines with verified pack weights, live AED unit rates, and WhatsApp trade dispatch.
+              Active fruit, vegetable, and farm fresh egg lines ready for WhatsApp trade inquiry.
             </p>
           </div>
 
@@ -119,10 +107,10 @@ export function ProductsPage() {
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                ['all', `All Produce (${categoryCounts.all})`],
-                ['fruits', `Fresh Fruits (${categoryCounts.fruits})`],
-                ['vegetables', `Fresh Vegetables (${categoryCounts.vegetables})`],
-                ['eggs', `Eggs (${categoryCounts.eggs})`],
+                ['all', 'All Produce'],
+                ['fruits', 'Fresh Fruits'],
+                ['vegetables', 'Fresh Vegetables'],
+                ['eggs', 'Eggs'],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -192,11 +180,6 @@ export function ProductsPage() {
           </div>
         </motion.div>
 
-        {/* Active Count */}
-        <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#3E5C44] tabular-nums">
-          Showing {filteredItems.length} of {PRODUCE_ITEMS.length} Produce Items
-        </p>
-
         {/* Grid or Empty State */}
         {filteredItems.length === 0 ? (
           <div className="mt-8 rounded-3xl border border-[#CBE5B0] bg-white px-6 py-16 text-center">
@@ -204,7 +187,7 @@ export function ProductsPage() {
               No matching Produce Items found
             </h2>
             <p className="mt-2 text-sm text-[#3E5C44]">
-              Adjust your search keyword or reset category and Pack Unit filters to see all 18 lines.
+              Adjust your search keyword or reset category and Pack Unit filters to see all lines.
             </p>
             <button
               type="button"

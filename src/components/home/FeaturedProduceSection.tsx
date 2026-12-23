@@ -2,7 +2,7 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CATALOG_STATS, PRODUCE_ITEMS, type ProduceItem } from '../../data/produce';
+import { PRODUCE_ITEMS, type ProduceItem } from '../../data/produce';
 import { RevealItem, ScrollBlurSection } from '../motion/ScrollBlurSection';
 import { ProduceCard } from '../produce/ProduceCard';
 import type { OriginRect } from '../produce/ProduceDetailModal';
@@ -256,7 +256,7 @@ export function FeaturedProduceSection({
             to="/products"
             className="btn-wipe-cobalt inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs sm:text-sm font-bold shadow-sm"
           >
-            <span>Browse All {CATALOG_STATS.total} Products</span>
+            <span>Browse All Products</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </RevealItem>

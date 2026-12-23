@@ -1,11 +1,10 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BUSINESS_CONFIG } from '../../config/business';
-import { CATALOG_STATS } from '../../data/produce';
 import { RevealItem, ScrollBlurSection } from '../motion/ScrollBlurSection';
 
 const PILLARS = [
-  `${CATALOG_STATS.total} graded produce lines across temperature-controlled bays`,
+  'Graded produce lines across temperature-controlled bays',
   'Packed in kg, Crate, Carton & full Pallet formats',
   'Direct live market rates quoted on WhatsApp',
 ];
@@ -61,7 +60,7 @@ export function AboutStorySection() {
               to="/products"
               className="inline-flex min-h-11 items-center px-2 font-display text-sm font-bold text-[#457A4C] underline underline-offset-4 hover:text-[#16301B]"
             >
-              View Full {CATALOG_STATS.total}-Item Catalog
+              View Full Catalog
             </Link>
           </RevealItem>
         </div>
