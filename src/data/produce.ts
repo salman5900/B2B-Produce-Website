@@ -50,15 +50,15 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "seasonality": "Peak Dec–Apr · Cold-Room Stock",
     "storageTemp": "4–7 °C",
     "summary": "Fresh Oranges supplied daily from Al Aweer Central Market for hotels, restaurants, catering kitchens, and retail shelves.",
-    "image": "/assets/produce/navel-orange.webp",
+    "image": "/assets/produce/valencia-orange.webp",
     "featured": true,
     "variantItems": [
       {
         "name": "Navel Orange",
         "origin": "Egypt",
-        "grade": "Class 2 · Size 80 Count",
+        "grade": "Wholesale Grade A",
         "summary": "Fresh Navel Orange supplied daily from Al Aweer Central Market for hotels, restaurants, catering kitchens, and retail shelves.",
-        "image": "/assets/produce/navel-orange.webp"
+        "image": "/assets/produce/valencia-orange.webp"
       },
       {
         "name": "Orange Valencia",
