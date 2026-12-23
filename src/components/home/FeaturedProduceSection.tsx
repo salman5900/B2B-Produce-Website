@@ -88,10 +88,10 @@ export function FeaturedProduceSection({
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 sm:w-20 bg-gradient-to-l from-[#E5F4D5] to-transparent"
           />
 
-          <div className="no-scrollbar w-full overflow-x-auto">
+          <div className="no-scrollbar w-full overflow-x-auto overflow-y-hidden">
             <div
               data-paused={isPaused ? 'true' : 'false'}
-              className="produce-marquee-track"
+              className="produce-marquee-track flex flex-row flex-nowrap w-max"
             >
               {[0, 1].map((dupIndex) => (
                 <div

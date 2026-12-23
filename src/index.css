@@ -259,8 +259,11 @@
 
 .produce-marquee-track {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
   width: max-content;
-  animation: produce-marquee-scroll 48s linear infinite;
+  animation: produce-marquee-scroll 46s linear infinite;
   will-change: transform;
 }
 
