@@ -75,7 +75,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "slug": "farm-fresh-table-eggs",
     "name": "Farm Fresh Table Eggs",
     "category": "eggs",
-    "origin": "Egypt · Turkey · India",
+    "origin": "UAE · GCC · Egypt · Turkey · India",
     "grade": "Fresh Table Eggs",
     "defaultPackUnit": "Carton",
     "packSpec": "360-Egg Master Carton (12 Trays)",
@@ -84,7 +84,7 @@ export const PRODUCE_ITEMS: ProduceItem[] = [
     "moqNumeric": 10,
     "seasonality": "Daily Fresh Farm Dispatch",
     "storageTemp": "4–8 °C",
-    "summary": "Quality wholesale table eggs sourced from Egypt, Turkey, and India — packed carefully for hotels, bakeries, restaurants, and retail shelves.",
+    "summary": "Quality wholesale table eggs sourced from UAE, GCC countries, Egypt, Turkey, and India — packed carefully for hotels, bakeries, restaurants, and retail shelves.",
     "image": "/assets/produce/farm-fresh-eggs.webp",
     "featured": true
   },
